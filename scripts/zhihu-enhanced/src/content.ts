@@ -1,5 +1,6 @@
 import { getCardSelector, makeCardFilter } from "./cards"
 import type { BlockedAuthor } from "./preferences"
+import { syncPublishedTime } from "./published-time"
 import type { PageKind } from "./routes"
 import { getExternalTarget } from "./urls"
 
@@ -11,12 +12,15 @@ interface ContentOptions {
   url: URL
   keywords: string[]
   authors: BlockedAuthor[]
+  wideLayout: boolean
 }
 
 export class ContentEnhancer {
   private root: HTMLElement | null = null
-  private cardSelector?: string
+  private itemSelector?: string
   private filter?: ReturnType<typeof makeCardFilter>
+  private showPublishedDates = false
+  private readonly publishedTimes = new Map<HTMLElement, HTMLTimeElement>()
   private readonly hidden = new Map<HTMLElement, HTMLElement>()
   private readonly rewritten = new Map<HTMLAnchorElement, { original: string; target: string }>()
   private readonly observer = new MutationObserver((records) => this.processChanges(records))
@@ -32,8 +36,13 @@ export class ContentEnhancer {
   }
 
   setFilters(options: ContentOptions) {
-    this.cardSelector = getCardSelector(options.kind)
-    this.filter = makeCardFilter(options.kind, options.url, options.keywords, options.authors)
+    const { kind, url, keywords, authors, wideLayout } = options
+    const cards = getCardSelector(kind)
+    this.showPublishedDates =
+      wideLayout && (kind === "question" || kind === "answer" || kind === "article")
+    this.itemSelector = this.showPublishedDates && kind === "article" ? ".Post-Main" : cards
+    this.filter = cards ? makeCardFilter(kind, url, keywords, authors) : undefined
+    if (!this.showPublishedDates) this.clearPublishedTimes()
     this.refresh()
   }
 
@@ -46,6 +55,8 @@ export class ContentEnhancer {
   }
 
   private clear() {
+    this.clearPublishedTimes()
+
     for (const item of this.hidden.values()) item.removeAttribute(hiddenAttribute)
     this.hidden.clear()
 
@@ -53,6 +64,11 @@ export class ContentEnhancer {
       if (link.getAttribute("href") === target) link.setAttribute("href", original)
     }
     this.rewritten.clear()
+  }
+
+  private clearPublishedTimes() {
+    for (const time of this.publishedTimes.values()) time.remove()
+    this.publishedTimes.clear()
   }
 
   private getRoot() {
@@ -75,9 +91,9 @@ export class ContentEnhancer {
         })
       }
     }
-    if (root && this.cardSelector) {
-      for (const card of root.querySelectorAll<HTMLElement>(this.cardSelector))
-        this.updateCard(card)
+    if (root && this.itemSelector) {
+      for (const item of root.querySelectorAll<HTMLElement>(this.itemSelector))
+        this.updateItem(item)
     }
     if (root) {
       for (const link of root.querySelectorAll<HTMLAnchorElement>(wrappedLinks))
@@ -87,17 +103,26 @@ export class ContentEnhancer {
     this.onChange(root, this.hidden.size)
   }
 
-  private updateCard(card: HTMLElement) {
-    const previous = this.hidden.get(card)
-    const next = this.filter?.(card)
+  private updateItem(item: HTMLElement) {
+    if (this.showPublishedDates) {
+      const time = syncPublishedTime(item, this.publishedTimes.get(item))
+      if (time) {
+        this.publishedTimes.set(item, time)
+      } else {
+        this.publishedTimes.delete(item)
+      }
+    }
+
+    const previous = this.hidden.get(item)
+    const next = this.filter?.(item)
     if (previous === next) return
 
     previous?.removeAttribute(hiddenAttribute)
     if (next) {
       next.setAttribute(hiddenAttribute, "")
-      this.hidden.set(card, next)
+      this.hidden.set(item, next)
     } else {
-      this.hidden.delete(card)
+      this.hidden.delete(item)
     }
   }
 
@@ -116,6 +141,12 @@ export class ContentEnhancer {
   }
 
   private prune() {
+    for (const [item, time] of this.publishedTimes) {
+      if (!this.root?.contains(item)) {
+        time.remove()
+        this.publishedTimes.delete(item)
+      }
+    }
     for (const [card, item] of this.hidden) {
       if (!this.root?.contains(card)) {
         item.removeAttribute(hiddenAttribute)
@@ -134,17 +165,17 @@ export class ContentEnhancer {
     const root = this.root
     if (!root?.isConnected) return
 
-    const cards = new Set<HTMLElement>()
+    const items = new Set<HTMLElement>()
     const links = new Set<HTMLAnchorElement>()
     let touched = false
     let removed = false
     const collect = (element: Element, subtree: boolean) => {
-      if (this.cardSelector) {
-        const card = element.closest<HTMLElement>(this.cardSelector)
-        if (card && root.contains(card)) cards.add(card)
+      if (this.itemSelector) {
+        const item = element.closest<HTMLElement>(this.itemSelector)
+        if (item && root.contains(item)) items.add(item)
         if (subtree) {
-          for (const child of element.querySelectorAll<HTMLElement>(this.cardSelector)) {
-            cards.add(child)
+          for (const child of element.querySelectorAll<HTMLElement>(this.itemSelector)) {
+            items.add(child)
           }
         }
       }
@@ -173,7 +204,7 @@ export class ContentEnhancer {
     if (!touched) return
 
     if (removed) this.prune()
-    for (const card of cards) this.updateCard(card)
+    for (const item of items) this.updateItem(item)
     for (const link of links) this.updateLink(link)
     this.onChange(root, this.hidden.size)
   }

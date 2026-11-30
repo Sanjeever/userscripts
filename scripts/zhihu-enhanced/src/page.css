@@ -44,17 +44,6 @@ html[data-zhihu-enhanced-reader] {
 }
 
 @media (min-width: 1200px) {
-  html[data-zhihu-enhanced-layout] {
-    --zhihu-enhanced-reading-width: 760px;
-    --zhihu-enhanced-sidebar-width: 296px;
-    --zhihu-enhanced-gap: 10px;
-    --zhihu-enhanced-gutter: 16px;
-    --zhihu-enhanced-reading-container: calc(
-      var(--zhihu-enhanced-reading-width) + var(--zhihu-enhanced-sidebar-width) +
-        var(--zhihu-enhanced-gap) + 2 * var(--zhihu-enhanced-gutter)
-    );
-  }
-
   html[data-zhihu-enhanced-layout][data-zhihu-enhanced-page="feed"] .Topstory-container,
   html[data-zhihu-enhanced-layout][data-zhihu-enhanced-page="search"] .Search-container {
     box-sizing: border-box;
@@ -71,75 +60,132 @@ html[data-zhihu-enhanced-reader] {
     min-width: 0;
     width: auto !important;
   }
+}
 
-  html[data-zhihu-enhanced-layout]:is(
-      [data-zhihu-enhanced-page="question"],
-      [data-zhihu-enhanced-page="answer"]
-    )
-    .QuestionPage {
-    & .QuestionHeader > .QuestionHeader-content,
-    & .QuestionHeader-footer-inner,
-    & :is(.Question-main, div:has(> .Question-sideColumn)):has(.Question-mainColumn) {
-      box-sizing: border-box;
-      width: min(100%, var(--zhihu-enhanced-reading-container)) !important;
-      margin-inline: auto;
-      padding-inline: var(--zhihu-enhanced-gutter);
+html[data-zhihu-enhanced-layout]:is(
+    [data-zhihu-enhanced-page="question"],
+    [data-zhihu-enhanced-page="answer"],
+    [data-zhihu-enhanced-page="article"]
+  ) {
+  --zhihu-enhanced-reader-gutter: 16px;
+  --zhihu-enhanced-page-width: calc(50rem + 2 * var(--zhihu-enhanced-reader-gutter));
+
+  & time[data-zhihu-enhanced-published] {
+    display: block;
+    margin-block-start: 0.25rem;
+    font-size: 0.8125rem;
+    opacity: 0.8;
+  }
+
+  & :is(.Question-mainColumn .AnswerItem .RichContent-inner .RichText, .Post-RichText) {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+
+    & :is(img, video, figure, iframe) {
+      max-inline-size: 100%;
     }
 
-    & .QuestionHeader-main,
-    & .Question-mainColumn {
-      box-sizing: border-box;
-      width: var(--zhihu-enhanced-reading-width) !important;
-      max-width: 100%;
+    & :is(pre, figure:has(table)) {
+      max-inline-size: 100%;
+      overflow-x: auto;
     }
 
-    & div:has(> .Question-sideColumn) > div:has(.Question-mainColumn) {
-      flex: 1 1 0;
-      min-width: 0;
+    & :is(p, li, td, th, a) {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &
+    :is(
+      .QuestionPage .QuestionHeader > .QuestionHeader-content,
+      .QuestionPage .QuestionHeader-footer-inner,
+      .QuestionPage :is(.Question-main, div:has(> .Question-sideColumn)):has(.Question-mainColumn),
+      .Post-content > div:has(> div > div > .Post-Main),
+      .Post-content > .Post-Sub
+    ) {
+    box-sizing: border-box;
+    inline-size: min(100%, var(--zhihu-enhanced-page-width)) !important;
+    margin-inline: auto;
+    padding-inline: var(--zhihu-enhanced-reader-gutter);
+  }
+
+  & .QuestionPage {
+    & .QuestionHeader {
+      min-inline-size: 0;
+    }
+
+    & :is(.Question-sideColumn, .QuestionHeader-side) {
+      display: none !important;
+    }
+
+    & :is(.QuestionHeader-main, .Question-mainColumn, .QuestionAnswer-content) {
+      box-sizing: border-box;
+      inline-size: 100% !important;
+      min-inline-size: 0;
+    }
+
+    & .QuestionHeader-main {
+      padding-inline: 20px;
+    }
+
+    & .QuestionHeader-footer-main {
+      flex-wrap: wrap;
     }
   }
 
   /* Zhihu renders the fixed question header inside the site header. */
-  html[data-zhihu-enhanced-layout]:is(
-      [data-zhihu-enhanced-page="question"],
-      [data-zhihu-enhanced-page="answer"]
-    )
-    .AppHeader {
+  & .AppHeader:has(.PageHeader > .QuestionHeader-content) {
+    container-type: inline-size;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+
+    & div:has(> div > div > .PageHeader > .QuestionHeader-content) {
+      position: static;
+    }
+
     & div:has(> div > .PageHeader > .QuestionHeader-content) {
-      max-width: var(--zhihu-enhanced-reading-container);
-      width: 100%;
+      inline-size: min(100cqi, var(--zhihu-enhanced-page-width));
+      inset-inline-start: 50%;
       transform: translateX(-50%);
     }
 
-    & .PageHeader > .QuestionHeader-content,
-    & .PageHeader .QuestionHeader-main {
+    & .PageHeader :is(.QuestionHeader-content, .QuestionHeader-main) {
       box-sizing: border-box;
+      min-inline-size: 0;
     }
 
     & .PageHeader > .QuestionHeader-content {
-      width: min(100vw, var(--zhihu-enhanced-reading-container));
+      inline-size: 100% !important;
+      padding-inline: var(--zhihu-enhanced-reader-gutter);
     }
 
     & .PageHeader .QuestionHeader-main {
-      width: var(--zhihu-enhanced-reading-width) !important;
-      max-width: 100%;
+      flex: 1 1 0;
+      inline-size: auto !important;
+      padding-inline: 20px;
     }
   }
 
-  html[data-zhihu-enhanced-layout][data-zhihu-enhanced-page="article"] .Post-content {
-    & > div:has(> div > div > .Post-Main) {
-      box-sizing: border-box;
-      width: min(100%, var(--zhihu-enhanced-reading-container)) !important;
+  & .Post-content {
+    min-inline-size: 0;
 
-      & > div:has(.Post-Main) {
-        flex: 1 1 0;
-        min-width: 0;
-      }
+    &
+      > div:has(> div > div > .Post-Main)
+      > div:has(.AuthorCard, .HotSearchCard):not(:has(.Post-Main)) {
+      display: none !important;
     }
 
     & .Post-Main {
-      min-width: 0;
-      max-width: 100%;
+      max-inline-size: 100%;
     }
+  }
+
+  &
+    :is(
+      .QuestionPage div:has(> .Question-sideColumn) > div:has(.Question-mainColumn),
+      .Post-content > div:has(> div > div > .Post-Main) > div:has(.Post-Main)
+    ) {
+    flex: 1 1 0;
+    min-inline-size: 0;
   }
 }

@@ -20,6 +20,7 @@ interface Messages {
   hideResults: (count: number) => string
   pause: string
   resume: string
+  publishedOn: (date: string) => string
 }
 
 const messages = {
@@ -43,6 +44,7 @@ const messages = {
     hideResults: (count) => `Hide blocked results (${count})`,
     pause: "Pause enhancements on this page",
     resume: "Resume enhancements on this page",
+    publishedOn: (date) => `Published ${date}`,
   },
   "zh-CN": {
     settings: "知乎清爽版设置",
@@ -64,6 +66,7 @@ const messages = {
     hideResults: (count) => `隐藏已屏蔽结果（${count}）`,
     pause: "暂停本页增强",
     resume: "恢复本页增强",
+    publishedOn: (date) => `发布于 ${date}`,
   },
 } satisfies Translations<Messages>
 
