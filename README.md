@@ -15,7 +15,7 @@ Each download link becomes available when the script ships in a [GitHub Release]
 
 ## Develop
 
-Use Node.js 24 LTS and the pnpm version in [`package.json`](package.json).
+Use the Node.js version in [`.node-version`](.node-version) and the pnpm version in [`package.json`](package.json).
 
 ```sh
 pnpm install

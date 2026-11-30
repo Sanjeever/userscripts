@@ -15,7 +15,7 @@
 
 ## 开发
 
-使用 Node.js 24 LTS 和 [`package.json`](package.json) 指定的 pnpm 版本。
+使用 [`.node-version`](.node-version) 指定的 Node.js 版本和 [`package.json`](package.json) 指定的 pnpm 版本。
 
 ```sh
 pnpm install
