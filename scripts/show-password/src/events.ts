@@ -52,45 +52,61 @@ export function listenToPasswordFields(initialMode: RevealMode) {
     }
   }
 
-  document.addEventListener("pointerover", (event) => {
-    if (mode !== "hover" || event.pointerType !== "mouse" || !event.isTrusted) {
-      return
-    }
+  document.addEventListener(
+    "pointerover",
+    (event) => {
+      if (mode !== "hover" || event.pointerType !== "mouse" || !event.isTrusted) {
+        return
+      }
 
-    const field = eventField(event)
+      const field = eventField(event)
 
-    if (field?.type === "password") {
-      watchShadowForm(field)
-      visibility.hover(field)
-    }
-  }, { capture: true })
+      if (field?.type === "password") {
+        watchShadowForm(field)
+        visibility.hover(field)
+      }
+    },
+    { capture: true },
+  )
 
-  document.addEventListener("pointerout", (event) => {
-    if (mode === "hover" && event.pointerType === "mouse") {
+  document.addEventListener(
+    "pointerout",
+    (event) => {
+      if (mode === "hover" && event.pointerType === "mouse") {
+        const field = eventField(event)
+
+        if (field) {
+          visibility.conceal(field)
+        }
+      }
+    },
+    { capture: true },
+  )
+
+  document.addEventListener("click", onClick, { capture: true })
+  document.addEventListener("dblclick", onClick, { capture: true })
+
+  document.addEventListener(
+    "blur",
+    (event) => {
       const field = eventField(event)
 
       if (field) {
         visibility.conceal(field)
       }
-    }
-  }, { capture: true })
+    },
+    { capture: true },
+  )
 
-  document.addEventListener("click", onClick, { capture: true })
-  document.addEventListener("dblclick", onClick, { capture: true })
-
-  document.addEventListener("blur", (event) => {
-    const field = eventField(event)
-
-    if (field) {
-      visibility.conceal(field)
-    }
-  }, { capture: true })
-
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" || (event.key === "Enter" && !event.isComposing)) {
-      visibility.conceal()
-    }
-  }, { capture: true })
+  window.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "Escape" || (event.key === "Enter" && !event.isComposing)) {
+        visibility.conceal()
+      }
+    },
+    { capture: true },
+  )
 
   document.addEventListener("submit", concealOnSubmit, { capture: true })
   document.addEventListener("visibilitychange", () => {

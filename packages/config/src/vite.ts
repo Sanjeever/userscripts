@@ -69,7 +69,10 @@ export function defineUserscript(script: ScriptConfig) {
               this.error("Expected a userscript bundle and its dependency license notices.")
             }
 
-            const projectLicense = readFileSync(new URL("../../../LICENSE", import.meta.url), "utf8")
+            const projectLicense = readFileSync(
+              new URL("../../../LICENSE", import.meta.url),
+              "utf8",
+            )
             const notices = `${projectLicense.trim()}\n\n${licenses.source}`.replaceAll("*/", "* /")
             const comment = `\n/*!\n${notices}\n*/\n`
 

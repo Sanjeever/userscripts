@@ -50,10 +50,12 @@ function renderMenu() {
       setMode(option)
     })
   })
-  menuIds.push(GM_registerMenuCommand(copy.switchLanguage, () => {
-    GM_setValue(localeKey, nextLocale)
-    setLocale(nextLocale)
-  }))
+  menuIds.push(
+    GM_registerMenuCommand(copy.switchLanguage, () => {
+      GM_setValue(localeKey, nextLocale)
+      setLocale(nextLocale)
+    }),
+  )
 }
 
 settings.subscribe((current, previous) => {
