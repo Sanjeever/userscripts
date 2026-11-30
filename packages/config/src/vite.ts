@@ -1,0 +1,86 @@
+import { readFileSync } from "node:fs"
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+import monkey, { type MonkeyUserScript } from "vite-plugin-monkey"
+
+const repository = "https://github.com/Sanjeever/userscripts"
+const releaseAssets = `${repository}/releases/latest/download`
+const licenseAsset = "bundle-licenses.md"
+
+interface ScriptConfig {
+  id: string
+  version: string
+  name: { en: string; "zh-CN": string }
+  description: { en: string; "zh-CN": string }
+  match: string[]
+  grant?: MonkeyUserScript["grant"]
+}
+
+export function defineUserscript(script: ScriptConfig) {
+  const fileName = `${script.id}.user.js`
+  const metaFileName = `${script.id}.meta.js`
+
+  return defineConfig(({ command }) => ({
+    build: {
+      license: { fileName: licenseAsset },
+      minify: true,
+    },
+    plugins: [
+      react(),
+      tailwindcss(),
+      monkey({
+        entry: "src/main.tsx",
+        server: { open: false },
+        userscript: {
+          name: { "": script.name.en, "zh-CN": script.name["zh-CN"] },
+          description: {
+            "": script.description.en,
+            "zh-CN": script.description["zh-CN"],
+          },
+          namespace: repository,
+          version: script.version,
+          license: "MIT",
+          homepageURL: repository,
+          supportURL: `${repository}/issues`,
+          match: script.match,
+          grant: script.grant,
+          "run-at": "document-idle",
+          noframes: true,
+          ...(command === "build" && {
+            updateURL: `${releaseAssets}/${metaFileName}`,
+            downloadURL: `${releaseAssets}/${fileName}`,
+          }),
+        },
+        build: { fileName, metaFileName },
+      }),
+      {
+        name: "userscripts:license-notices",
+        apply: "build",
+        generateBundle: {
+          order: "post",
+          handler(_, bundle) {
+            const userscript = Object.values(bundle).find((file) => file.fileName === fileName)
+            const licenses = bundle[licenseAsset]
+
+            if (!userscript || licenses?.type !== "asset") {
+              this.error("Expected a userscript bundle and its dependency license notices.")
+            }
+
+            const projectLicense = readFileSync(new URL("../../../LICENSE", import.meta.url), "utf8")
+            const notices = `${projectLicense.trim()}\n\n${licenses.source}`.replaceAll("*/", "* /")
+            const comment = `\n/*!\n${notices}\n*/\n`
+
+            if (userscript.type === "chunk") {
+              userscript.code += comment
+            } else {
+              userscript.source = `${userscript.source}${comment}`
+            }
+
+            delete bundle[licenseAsset]
+          },
+        },
+      },
+    ],
+  }))
+}

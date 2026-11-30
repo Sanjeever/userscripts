@@ -1,0 +1,10 @@
+{
+  "name": "@userscripts/core",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./i18n": "./src/i18n.ts",
+    "./mount": "./src/mount.ts"
+  }
+}

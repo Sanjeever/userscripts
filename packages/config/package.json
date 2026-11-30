@@ -1,0 +1,15 @@
+{
+  "name": "@userscripts/config",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./vite": "./src/vite.ts"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-monkey": "catalog:"
+  }
+}

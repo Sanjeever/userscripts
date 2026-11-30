@@ -1,0 +1,56 @@
+# Userscripts
+
+[简体中文](README.zh-CN.md)
+
+A collection of personal Tampermonkey scripts. Each script installs and updates independently.
+
+## Install
+
+| Script | Target | Download |
+| --- | --- | --- |
+| Starter Panel | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
+
+The download link becomes available with the first [GitHub Release](https://github.com/Sanjeever/userscripts/releases). Open the `.user.js` link with Tampermonkey enabled. If your browser saves the file, import it from the Tampermonkey dashboard.
+
+## Develop
+
+Use Node.js 24 LTS and the pnpm version in [`package.json`](package.json).
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Open the local address printed by Vite and follow its install link in Tampermonkey, then visit [Example Domain](https://example.com/). Open **Script settings** and switch to **简体中文**. The script remembers the choice across reloads. The development copy has its own name and loads from the local Vite server.
+
+```sh
+pnpm --filter @userscripts/starter-panel dev
+pnpm --filter @userscripts/starter-panel build
+pnpm check
+```
+
+`pnpm check` runs TypeScript, Vitest, and release builds. Find each script's `.user.js` and `.meta.js` under `scripts/<script-id>/dist/`.
+
+## Add a script
+
+1. Use [`scripts/starter-panel`](scripts/starter-panel) as a starting point. Give the script its own ID, package name, version, entry, match patterns, and grants.
+2. Supply English and Simplified Chinese UI strings and metadata. English is the default and the fallback for an invalid saved language.
+3. Import shared components from [`packages/ui`](packages/ui). Use the shared theme and put the compiled CSS in the script's Shadow DOM. The neutral palette, borders, and compact spacing draw on [Refero Styles](https://styles.refero.design/style/f24daf3a-d43f-4dec-85a9-8ac1d5148a03).
+4. Run `pnpm install` to update the workspace lockfile and run `pnpm check`. Add the script to both README files when it is ready to publish.
+
+Add a shadcn/ui component to the shared package with `pnpm dlx shadcn@4.23.1 add <component> --cwd packages/ui`. For components that use portals, pass the script's Shadow DOM mount container. Any styles added by the component belong in the shared theme.
+
+## Release
+
+Increase the package version of each script that changed at runtime, including changes from shared packages. Once the changes are on `main` and `pnpm check` passes, tag the commit and push the tag.
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+GitHub Actions builds every script and publishes a single GitHub Release with every `.user.js` and `.meta.js` pair. The repository tag identifies the set of assets. Tampermonkey checks each script's own `@version` via its `.meta.js` URL and downloads a new `.user.js` when an update is available. The first release should be checked in Tampermonkey from its GitHub download URL. Check the update path once a second script version is available.
+
+## License
+
+[MIT](LICENSE)

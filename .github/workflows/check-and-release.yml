@@ -1,0 +1,65 @@
+name: Check and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v[0-9]*.[0-9]*.[0-9]*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - name: Collect userscripts
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          for workspace in scripts/*/; do
+            script_id=$(basename "$workspace")
+            cp -- "${workspace}dist/${script_id}.user.js" \
+              "${workspace}dist/${script_id}.meta.js" release-assets/
+          done
+      - name: Upload release assets
+        if: github.ref_type == 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: userscripts
+          path: release-assets/
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: userscripts
+          path: release-assets/
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Expected a stable release tag such as v0.1.0."
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --latest --generate-notes release-assets/*.js

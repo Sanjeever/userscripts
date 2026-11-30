@@ -1,0 +1,56 @@
+# 用户脚本集合
+
+[English](README.md)
+
+个人 Tampermonkey 脚本集合。每个脚本可以独立安装和更新。
+
+## 安装
+
+| 脚本 | 适用网站 | 下载 |
+| --- | --- | --- |
+| 脚本设置示例 | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
+
+首个 [GitHub Release](https://github.com/Sanjeever/userscripts/releases) 发布后，下载链接即可使用。启用 Tampermonkey 后打开 `.user.js` 链接。如果浏览器直接保存了文件，可以在 Tampermonkey 管理面板中导入。
+
+## 开发
+
+使用 Node.js 24 LTS 和 [`package.json`](package.json) 指定的 pnpm 版本。
+
+```sh
+pnpm install
+pnpm dev
+```
+
+打开 Vite 输出的本地地址，通过页面上的链接在 Tampermonkey 中安装开发版，再访问 [Example Domain](https://example.com/)。打开 **Script settings**，将界面语言切换到 **简体中文**。刷新页面后会保留所选语言。开发版有独立名称，从本地 Vite 服务加载。
+
+```sh
+pnpm --filter @userscripts/starter-panel dev
+pnpm --filter @userscripts/starter-panel build
+pnpm check
+```
+
+`pnpm check` 依次运行 TypeScript 检查、Vitest 和发布构建。各脚本的 `.user.js` 和 `.meta.js` 产物位于 `scripts/<script-id>/dist/`。
+
+## 添加脚本
+
+1. 参考 [`scripts/starter-panel`](scripts/starter-panel)，为新脚本设置独立 ID、包名、版本、入口、匹配规则和权限。
+2. 为界面和元数据提供英文、简体中文。默认使用英文，已保存的语言无效时也回退到英文。
+3. 从 [`packages/ui`](packages/ui) 引用共享组件，使用共享主题，将编译后的 CSS 放进脚本自己的 Shadow DOM。中性色、细边框和紧凑间距参考 [Refero Styles](https://styles.refero.design/style/f24daf3a-d43f-4dec-85a9-8ac1d5148a03)。
+4. 运行 `pnpm install` 更新工作区锁文件，再运行 `pnpm check`。脚本准备发布后，在两种语言的 README 中添加安装入口。
+
+使用 `pnpm dlx shadcn@4.23.1 add <component> --cwd packages/ui` 将 shadcn/ui 组件添加到共享包。使用 Portal 的组件要传入脚本在 Shadow DOM 内的容器。组件新增的样式放入共享主题。
+
+## 发布
+
+提高所有运行行为有变化的脚本的包版本，包括共享包引入的变化。变更进入 `main` 且 `pnpm check` 通过后，为该提交打标签并推送标签。
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+GitHub Actions 会构建全部脚本，并在同一个 GitHub Release 中上传每个脚本的 `.user.js` 和 `.meta.js`。仓库标签标识整组产物。Tampermonkey 通过各脚本的 `.meta.js` 检查其独立的 `@version`，发现新版本后下载 `.user.js`。首发后通过 GitHub 下载链接在 Tampermonkey 中验证安装。第二个脚本版本发布后，再验证自动更新。
+
+## 许可证
+
+[MIT 英文原文](LICENSE) · [简体中文译文](LICENSE.zh-CN.md)

@@ -1,0 +1,72 @@
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+
+@theme {
+  --spacing: 4px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  :host {
+    all: initial !important;
+    display: contents !important;
+  }
+
+  .userscript-root {
+    --background: #fff;
+    --foreground: #171717;
+    --primary: #242424;
+    --primary-foreground: #fff;
+    --secondary: #f2f2f2;
+    --destructive: #b51b31;
+    --border: #dedede;
+    --input: #8a8a8a;
+    --ring: #3d63c5;
+
+    color-scheme: light;
+    color: var(--foreground);
+    font: 400 14px / 1.5 system-ui, sans-serif;
+    letter-spacing: normal;
+    text-align: start;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .userscript-root {
+      --background: #171717;
+      --foreground: #f0f0f0;
+      --primary: #f0f0f0;
+      --primary-foreground: #171717;
+      --secondary: #2b2b2b;
+      --destructive: #ff6c7d;
+      --border: #383838;
+      --input: #808080;
+      --ring: #9cb6ff;
+
+      color-scheme: dark;
+    }
+  }
+}
