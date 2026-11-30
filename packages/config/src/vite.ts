@@ -42,6 +42,7 @@ export function defineUserscript(script: ScriptConfig) {
           },
           namespace: repository,
           version: script.version,
+          author: "Sanjeever",
           license: "MIT",
           homepageURL: repository,
           supportURL: `${repository}/issues`,
