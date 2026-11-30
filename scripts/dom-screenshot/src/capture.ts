@@ -80,7 +80,13 @@ export async function renderPng(snapshot: Snapshot, dpr: Density): Promise<Png> 
     blob = await snapshot.toBlob({ format: "png", dpr })
     bitmap = await createImageBitmap(blob)
   } catch (error) {
-    if (error instanceof DOMException && error.name === "EncodingError") {
+    // SnapDOM can reject with a DOMException from its rendering iframe.
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "name" in error &&
+      error.name === "EncodingError"
+    ) {
       throw new CaptureError("decodeFailed")
     }
     throw error
@@ -92,6 +98,7 @@ export async function renderPng(snapshot: Snapshot, dpr: Density): Promise<Png> 
     const thumbnail = document.createElement("canvas")
     thumbnail.width = Math.max(1, Math.round(width * scale))
     thumbnail.height = Math.max(1, Math.round(height * scale))
+    thumbnail.style.width = `${width / dpr}px`
     const context = thumbnail.getContext("2d")
     if (!context) throw new CaptureError("decodeFailed")
     context.drawImage(bitmap, 0, 0, thumbnail.width, thumbnail.height)

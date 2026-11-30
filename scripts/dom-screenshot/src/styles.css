@@ -33,8 +33,9 @@
   -webkit-user-select: none;
 }
 
-.screenshot-surface:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--shot-selection);
+.screenshot-layer:has(.screenshot-surface:focus-visible) .screenshot-controls {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .screenshot-surface[data-mode="element"],
@@ -99,7 +100,7 @@
   display: grid;
   justify-self: center;
   width: max-content;
-  max-width: 100%;
+  max-width: calc(100% - 24px);
   padding: 4px;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
@@ -210,7 +211,6 @@
 }
 
 .screenshot-preview {
-  width: min(52rem, calc(100% - 24px));
   max-width: none;
   max-height: calc(100% - 24px);
   margin: auto;
@@ -264,15 +264,17 @@
   padding: 12px;
   overflow: clip;
   border-block: 1px solid var(--border);
-  background: repeating-conic-gradient(var(--shot-checker) 0% 25%, transparent 0% 50%) 0 0 / 16px
-    16px;
+  background: var(--secondary);
 }
 
 .screenshot-image canvas {
   display: block;
   max-width: 100%;
   max-height: min(56dvh, 540px);
+  height: auto;
   object-fit: contain;
+  background: var(--background)
+    repeating-conic-gradient(var(--shot-checker) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
 }
 
 .screenshot-image[aria-busy="true"] canvas,

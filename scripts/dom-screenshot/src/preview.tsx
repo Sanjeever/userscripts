@@ -113,11 +113,15 @@ export function Preview({
   const status = clipboard === "failed" ? copy.copyFailed : exportFailed ? copy.captureFailed : ""
   const canDouble = output && fitsOutput(snapshotSize(output.snapshot), 2)
   if (output && !canDouble) warnings.unshift(copy.reducedDensity)
+  const frameWidth = output
+    ? Math.min(832, Math.max(540, snapshotSize(output.snapshot).width + 26))
+    : 420
 
   return (
     <dialog
       ref={dialog}
       className="screenshot-preview"
+      style={{ width: `min(${frameWidth}px, calc(100% - 24px))` }}
       aria-labelledby="screenshot-title"
       onCancel={(event) => {
         event.preventDefault()

@@ -92,6 +92,7 @@ export function Picker({ copy, mode, setMode, initialFocus, close, confirm }: Pi
   const [candidate, setCandidate] = useState(() => candidateFor(initialFocus ?? document.body))
   const [region, setRegion] = useState<Rectangle | null>(null)
   const [dragging, setDragging] = useState(false)
+  const [keyboardSelecting, setKeyboardSelecting] = useState(false)
   const locale = usePreferences((state) => state.locale)
   const shortcut = usePreferences((state) => state.shortcut)
   const setLocale = usePreferences((state) => state.setLocale)
@@ -101,8 +102,23 @@ export function Picker({ copy, mode, setMode, initialFocus, close, confirm }: Pi
     const layer = overlay.current
     layer?.showPopover?.()
     surface.current?.focus({ preventScroll: true })
-    return () => layer?.hidePopover?.()
-  }, [])
+    function onEscape(event: globalThis.KeyboardEvent) {
+      if (event.key !== "Escape" || event.isComposing) return
+      event.preventDefault()
+      event.stopPropagation()
+      if (settings.current?.open) {
+        settings.current.open = false
+        settings.current.querySelector("summary")?.focus()
+      } else {
+        close()
+      }
+    }
+    window.addEventListener("keydown", onEscape, true)
+    return () => {
+      window.removeEventListener("keydown", onEscape, true)
+      layer?.hidePopover?.()
+    }
+  }, [close])
 
   useLayoutEffect(() => {
     function refresh() {
@@ -141,6 +157,7 @@ export function Picker({ copy, mode, setMode, initialFocus, close, confirm }: Pi
   function changeMode(next: Target["mode"]) {
     if (mode === next) return
     setMode(next)
+    setKeyboardSelecting(false)
     pointer.current = null
     surface.current?.focus({ preventScroll: true })
   }
@@ -155,6 +172,7 @@ export function Picker({ copy, mode, setMode, initialFocus, close, confirm }: Pi
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
     if (mode === "viewport" || !event.isPrimary) return
+    if (keyboardSelecting) setKeyboardSelecting(false)
     const point = { x: event.clientX, y: event.clientY }
     pointer.current = point
     cancelAnimationFrame(frame.current)
@@ -170,7 +188,8 @@ export function Picker({ copy, mode, setMode, initialFocus, close, confirm }: Pi
   }
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
-    if (mode !== "region" || event.button !== 0 || !event.isPrimary) return
+    if (mode !== "region" || event.button !== 0 || !event.isPrimary || settings.current?.open)
+      return
     const from = { x: event.clientX, y: event.clientY }
     const pointer = event.pointerId
     const right = region && region.x + region.width
@@ -212,13 +231,6 @@ export function Picker({ copy, mode, setMode, initialFocus, close, confirm }: Pi
   }
 
   function onKey(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "Escape") {
-      event.preventDefault()
-      event.stopPropagation()
-      if (settings.current?.open) settings.current.open = false
-      else close()
-      return
-    }
     if (event.target !== surface.current || event.nativeEvent.isComposing) return
     if (event.key === "Enter") {
       event.preventDefault()
@@ -227,13 +239,33 @@ export function Picker({ copy, mode, setMode, initialFocus, close, confirm }: Pi
     }
     if (mode === "element" && candidate && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
       event.preventDefault()
-      let element = event.key === "ArrowUp" ? parentOf(candidate.element) : candidate.leaf
-      while (element && event.key === "ArrowDown" && parentOf(element) !== candidate.element)
-        element = parentOf(element)
-      if (element) setCandidate(candidateFor(candidate.leaf, element) ?? candidate)
+      setKeyboardSelecting(true)
+      if (event.key === "ArrowUp") {
+        for (let element = parentOf(candidate.element); element; element = parentOf(element)) {
+          const next = candidateFor(candidate.leaf, element)
+          if (next) {
+            setCandidate(next)
+            break
+          }
+        }
+      } else if (candidate.element === candidate.leaf) {
+        const children = (candidate.element.shadowRoot ?? candidate.element).children
+        for (const child of children) {
+          const next = candidateFor(child)
+          if (next) {
+            setCandidate(next)
+            break
+          }
+        }
+      } else {
+        let child: Element | null = candidate.leaf
+        while (child && parentOf(child) !== candidate.element) child = parentOf(child)
+        if (child) setCandidate(candidateFor(candidate.leaf, child) ?? candidate)
+      }
     }
     if (mode === "region" && Object.hasOwn(directions, event.key)) {
       event.preventDefault()
+      setKeyboardSelecting(true)
       const bounds = viewportSize()
       const direction = directions[event.key as keyof typeof directions]
       const step = event.altKey ? 10 : 1
@@ -280,6 +312,10 @@ export function Picker({ copy, mode, setMode, initialFocus, close, confirm }: Pi
         onLostPointerCapture={(event) => finishDrag(event, true)}
         onClick={(event) => {
           event.stopPropagation()
+          if (settings.current?.open) {
+            settings.current.open = false
+            return
+          }
           if (mode !== "element" || !surface.current || event.button !== 0) return
           const hit = hitPage(surface.current, { x: event.clientX, y: event.clientY })
           const target = hit === candidate?.leaf ? candidate.element : hit
@@ -299,6 +335,14 @@ export function Picker({ copy, mode, setMode, initialFocus, close, confirm }: Pi
           </span>
         </div>
       )}
+      <span role="status" className="screenshot-sr-only">
+        {keyboardSelecting && rect && (
+          <>
+            {mode === "element" && candidate?.element.localName}{" "}
+            {copy.pixels(Math.round(rect.width), Math.round(rect.height))}
+          </>
+        )}
+      </span>
       <div className="screenshot-controls">
         <div className="screenshot-control-row">
           <div className="screenshot-modes" role="group" aria-label={copy.modes}>
