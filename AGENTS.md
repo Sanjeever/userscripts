@@ -9,6 +9,6 @@
 - Provide English and Simplified Chinese for user-visible text, accessibility labels, menu commands, and userscript metadata. Use typed dictionaries from `@userscripts/core/i18n`. Keep paired English and Simplified Chinese Markdown files in sync.
 - Use Refero Styles as a design reference and reuse the tokens and shadcn/ui components in `packages/ui`. Keep script styles and UI portals within the script's own Shadow DOM.
 - Scope `@match` and GM grants to what each script uses. Store script-wide preferences through the Tampermonkey storage API and use Zustand for reactive state.
-- Run `pnpm check` before opening a PR or tagging a release. Increase the package version of every released script with a runtime change, including changes inherited from shared packages.
+- Run `pnpm check` before opening a PR or tagging a release. Use `pnpm release:version <version>` to set every script's package version for a release.
 - Before tagging `v<version>`, commit `docs/releases/<version>.md` alongside any script version changes. Write user-facing changes by script, with English first and Simplified Chinese second in the same file. GitHub Actions uses the tagged file as the Release body.
 - Keep every published script's asset pair in each stable GitHub Release. See the [release procedure](README.md#release).

@@ -18,6 +18,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:assets": "node packages/config/src/check-assets.ts",
+    "release:version": "node packages/config/src/set-release-version.ts",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm check:assets"
   },
   "devDependencies": {

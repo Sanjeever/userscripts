@@ -39,6 +39,8 @@ jobs:
           cache: true
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+        env:
+          USERSCRIPTS_RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
       - name: Collect userscripts
         shell: bash
         run: |
