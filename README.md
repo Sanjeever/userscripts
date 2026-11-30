@@ -8,6 +8,7 @@ A collection of personal Tampermonkey scripts. Each script installs and updates 
 
 | Script | Target | Download |
 | --- | --- | --- |
+| [DOM Screenshot](scripts/dom-screenshot/README.md) | HTTPS pages | [`dom-screenshot.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js) |
 | [Show Password](scripts/show-password/README.md) | HTTPS pages | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | Starter Panel | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
 | [Zhihu Enhanced](scripts/zhihu-enhanced/README.md) | Zhihu and Zhihu Columns | [`zhihu-enhanced.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/zhihu-enhanced.user.js) |
@@ -24,6 +25,7 @@ pnpm install
 
 | Script | Development command |
 | --- | --- |
+| [DOM Screenshot](scripts/dom-screenshot/README.md) | `pnpm dev:dom-screenshot` |
 | Show Password | `pnpm dev:show-password` |
 | Starter Panel | `pnpm dev:starter-panel` |
 | [Zhihu Enhanced](scripts/zhihu-enhanced/README.md) | `pnpm dev:zhihu-enhanced` |

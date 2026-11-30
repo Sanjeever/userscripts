@@ -8,6 +8,7 @@
 
 | 脚本 | 适用网站 | 下载 |
 | --- | --- | --- |
+| [DOM 截图](scripts/dom-screenshot/README.zh-CN.md) | HTTPS 网页 | [`dom-screenshot.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js) |
 | [显示密码](scripts/show-password/README.zh-CN.md) | HTTPS 网页 | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | 脚本设置示例 | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
 | [知乎清爽版](scripts/zhihu-enhanced/README.zh-CN.md) | 知乎、知乎专栏 | [`zhihu-enhanced.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/zhihu-enhanced.user.js) |
@@ -24,6 +25,7 @@ pnpm install
 
 | 脚本 | 开发命令 |
 | --- | --- |
+| [DOM 截图](scripts/dom-screenshot/README.zh-CN.md) | `pnpm dev:dom-screenshot` |
 | 显示密码 | `pnpm dev:show-password` |
 | 脚本设置示例 | `pnpm dev:starter-panel` |
 | [知乎清爽版](scripts/zhihu-enhanced/README.zh-CN.md) | `pnpm dev:zhihu-enhanced` |
