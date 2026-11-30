@@ -24,6 +24,7 @@ interface Messages {
   pause: string
   resume: string
   publishedOn: (date: string) => string
+  contents: string
 }
 
 const messages = {
@@ -50,6 +51,7 @@ const messages = {
     pause: "Pause enhancements on this page",
     resume: "Resume enhancements on this page",
     publishedOn: (date) => `Published ${date}`,
+    contents: "Contents",
   },
   "zh-CN": {
     settings: "知乎清爽版设置",
@@ -74,6 +76,7 @@ const messages = {
     pause: "暂停本页增强",
     resume: "恢复本页增强",
     publishedOn: (date) => `发布于 ${date}`,
+    contents: "目录",
   },
 } satisfies Translations<Messages>
 

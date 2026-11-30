@@ -1,6 +1,7 @@
 import { getCardSelector, makeCardFilter } from "./cards"
 import type { BlockedAuthor } from "./preferences"
 import { syncPublishedTime } from "./published-time"
+import { removeReadingOutline, syncReadingOutline, type ReadingOutline } from "./reading-outline"
 import type { PageKind } from "./routes"
 import { getExternalTarget } from "./urls"
 
@@ -19,8 +20,9 @@ export class ContentEnhancer {
   private root: HTMLElement | null = null
   private itemSelector?: string
   private filter?: ReturnType<typeof makeCardFilter>
-  private showPublishedDates = false
+  private showReadingDetails = false
   private readonly publishedTimes = new Map<HTMLElement, HTMLTimeElement>()
+  private readonly outlines = new Map<HTMLElement, ReadingOutline>()
   private readonly hidden = new Map<HTMLElement, HTMLElement>()
   private readonly rewritten = new Map<HTMLAnchorElement, { original: string; target: string }>()
   private readonly observer = new MutationObserver((records) => this.processChanges(records))
@@ -38,11 +40,11 @@ export class ContentEnhancer {
   setFilters(options: ContentOptions) {
     const { kind, url, keywords, authors, wideLayout } = options
     const cards = getCardSelector(kind)
-    this.showPublishedDates =
+    this.showReadingDetails =
       wideLayout && (kind === "question" || kind === "answer" || kind === "article")
-    this.itemSelector = this.showPublishedDates && kind === "article" ? ".Post-Main" : cards
+    this.itemSelector = this.showReadingDetails && kind === "article" ? ".Post-Main" : cards
     this.filter = cards ? makeCardFilter(kind, url, keywords, authors) : undefined
-    if (!this.showPublishedDates) this.clearPublishedTimes()
+    if (!this.showReadingDetails) this.clearReadingDetails()
     this.refresh()
   }
 
@@ -55,7 +57,7 @@ export class ContentEnhancer {
   }
 
   private clear() {
-    this.clearPublishedTimes()
+    this.clearReadingDetails()
 
     for (const item of this.hidden.values()) item.removeAttribute(hiddenAttribute)
     this.hidden.clear()
@@ -66,9 +68,11 @@ export class ContentEnhancer {
     this.rewritten.clear()
   }
 
-  private clearPublishedTimes() {
+  private clearReadingDetails() {
     for (const time of this.publishedTimes.values()) time.remove()
     this.publishedTimes.clear()
+    for (const outline of this.outlines.values()) removeReadingOutline(outline)
+    this.outlines.clear()
   }
 
   private getRoot() {
@@ -104,12 +108,18 @@ export class ContentEnhancer {
   }
 
   private updateItem(item: HTMLElement) {
-    if (this.showPublishedDates) {
+    if (this.showReadingDetails) {
       const time = syncPublishedTime(item, this.publishedTimes.get(item))
       if (time) {
         this.publishedTimes.set(item, time)
       } else {
         this.publishedTimes.delete(item)
+      }
+      const outline = syncReadingOutline(item, this.outlines.get(item))
+      if (outline) {
+        this.outlines.set(item, outline)
+      } else {
+        this.outlines.delete(item)
       }
     }
 
@@ -141,6 +151,12 @@ export class ContentEnhancer {
   }
 
   private prune() {
+    for (const [item, outline] of this.outlines) {
+      if (!this.root?.contains(item)) {
+        removeReadingOutline(outline)
+        this.outlines.delete(item)
+      }
+    }
     for (const [item, time] of this.publishedTimes) {
       if (!this.root?.contains(item)) {
         time.remove()

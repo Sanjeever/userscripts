@@ -118,15 +118,63 @@ html[data-zhihu-enhanced-layout]:is(
     display: block;
     margin-block-start: 0.25rem;
     font-size: 0.8125rem;
-    opacity: 0.8;
+    color: var(--zhihu-enhanced-muted, currentColor);
   }
 
   & :is(.Question-mainColumn .AnswerItem .RichContent-inner .RichText, .Post-RichText) {
     font-size: 1.0625rem;
     line-height: 1.8;
 
+    & > :is(p, ul, ol, blockquote, figure, .highlight) {
+      margin-block: 1em;
+    }
+
+    & > :is(h2, h3) {
+      margin-block: 1.6em 0.55em;
+      line-height: 1.4;
+    }
+
+    & > h2 {
+      font-size: 1.25em;
+    }
+
+    & > h3 {
+      font-size: 1.1em;
+    }
+
+    & > :is(ul, ol) {
+      padding-inline-start: 1.6em;
+    }
+
+    & li + li {
+      margin-block-start: 0.25em;
+    }
+
+    & > blockquote {
+      margin-inline: 0;
+      padding-inline-start: 1em;
+      color: var(--zhihu-enhanced-muted, currentColor);
+    }
+
+    & a:is(.internal, .external) {
+      text-decoration-line: underline;
+      text-decoration-thickness: 0.06em;
+      text-underline-offset: 0.16em;
+    }
+
     & :is(img, video, figure, iframe) {
       max-inline-size: 100%;
+    }
+
+    & figure img {
+      block-size: auto;
+    }
+
+    & figcaption {
+      margin-block-start: 0.45em;
+      font-size: 0.85em;
+      line-height: 1.55;
+      color: var(--zhihu-enhanced-muted, currentColor);
     }
 
     & :is(pre, figure:has(table)) {
