@@ -10,6 +10,7 @@
   "scripts": {
     "dev:show-password": "pnpm --filter @userscripts/show-password dev",
     "dev:starter-panel": "pnpm --filter @userscripts/starter-panel dev",
+    "dev:zhihu-enhanced": "pnpm --filter @userscripts/zhihu-enhanced dev",
     "lint": "oxlint",
     "format": "oxfmt --write",
     "format:check": "oxfmt --check",

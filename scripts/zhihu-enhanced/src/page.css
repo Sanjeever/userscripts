@@ -1,0 +1,113 @@
+/* These rules intentionally target Zhihu. Script controls have their own shadow stylesheet. */
+html[data-zhihu-enhanced-page]
+  main
+  :is(
+    .TopstoryItem--advertCard,
+    .Pc-feedAd-new-card,
+    .Card:has(> .KfeCollection-CreateSaltCard),
+    .Business-Card-PcRightBanner-link,
+    .App-downloadApp
+  ) {
+  display: none !important;
+}
+
+@media (min-width: 1200px) {
+  html[data-zhihu-enhanced-layout] {
+    --zhihu-enhanced-reading-width: 760px;
+    --zhihu-enhanced-sidebar-width: 296px;
+    --zhihu-enhanced-gap: 10px;
+    --zhihu-enhanced-gutter: 16px;
+    --zhihu-enhanced-reading-container: calc(
+      var(--zhihu-enhanced-reading-width) + var(--zhihu-enhanced-sidebar-width) +
+        var(--zhihu-enhanced-gap) + 2 * var(--zhihu-enhanced-gutter)
+    );
+  }
+
+  html[data-zhihu-enhanced-layout][data-zhihu-enhanced-page="feed"] .Topstory-container,
+  html[data-zhihu-enhanced-layout][data-zhihu-enhanced-page="search"] .Search-container {
+    box-sizing: border-box;
+    width: min(100%, 1188px) !important;
+  }
+
+  html[data-zhihu-enhanced-layout][data-zhihu-enhanced-page="feed"]
+    .Topstory-container
+    > .Topstory-mainColumn,
+  html[data-zhihu-enhanced-layout][data-zhihu-enhanced-page="search"]
+    .Search-container
+    > .SearchMain {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto !important;
+  }
+
+  html[data-zhihu-enhanced-layout]:is(
+      [data-zhihu-enhanced-page="question"],
+      [data-zhihu-enhanced-page="answer"]
+    )
+    .QuestionPage {
+    & .QuestionHeader > .QuestionHeader-content,
+    & .QuestionHeader-footer-inner,
+    & :is(.Question-main, div:has(> .Question-sideColumn)):has(.Question-mainColumn) {
+      box-sizing: border-box;
+      width: min(100%, var(--zhihu-enhanced-reading-container)) !important;
+      margin-inline: auto;
+      padding-inline: var(--zhihu-enhanced-gutter);
+    }
+
+    & .QuestionHeader-main,
+    & .Question-mainColumn {
+      box-sizing: border-box;
+      width: var(--zhihu-enhanced-reading-width) !important;
+      max-width: 100%;
+    }
+
+    & div:has(> .Question-sideColumn) > div:has(.Question-mainColumn) {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  /* Zhihu renders the fixed question header inside the site header. */
+  html[data-zhihu-enhanced-layout]:is(
+      [data-zhihu-enhanced-page="question"],
+      [data-zhihu-enhanced-page="answer"]
+    )
+    .AppHeader {
+    & div:has(> div > .PageHeader > .QuestionHeader-content) {
+      max-width: var(--zhihu-enhanced-reading-container);
+      width: 100%;
+      transform: translateX(-50%);
+    }
+
+    & .PageHeader > .QuestionHeader-content,
+    & .PageHeader .QuestionHeader-main {
+      box-sizing: border-box;
+    }
+
+    & .PageHeader > .QuestionHeader-content {
+      width: min(100vw, var(--zhihu-enhanced-reading-container));
+    }
+
+    & .PageHeader .QuestionHeader-main {
+      width: var(--zhihu-enhanced-reading-width) !important;
+      max-width: 100%;
+    }
+  }
+
+  html[data-zhihu-enhanced-layout][data-zhihu-enhanced-page="article"] .Post-content {
+    & > div:has(> div > div > .Post-Main) {
+      box-sizing: border-box;
+      width: min(100%, var(--zhihu-enhanced-reading-container)) !important;
+
+      & > div:has(.Post-Main) {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+    }
+
+    & .Post-Main {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+}
