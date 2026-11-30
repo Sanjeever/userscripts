@@ -10,13 +10,18 @@
   "scripts": {
     "dev:show-password": "pnpm --filter @userscripts/show-password dev",
     "dev:starter-panel": "pnpm --filter @userscripts/starter-panel dev",
+    "lint": "oxlint",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
     "build": "pnpm --filter \"./scripts/*\" --fail-if-no-match -r build",
     "typecheck": "pnpm --filter \"./scripts/*\" --fail-if-no-match -r typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "devDependencies": {
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
     "vitest": "catalog:"
   }
 }

@@ -32,7 +32,7 @@ Open the local address printed by Vite and follow its install link in Tampermonk
 pnpm check
 ```
 
-`pnpm check` runs TypeScript, Vitest, and release builds. Find each script's `.user.js` and `.meta.js` under `scripts/<script-id>/dist/`.
+`pnpm check` runs Oxlint, TypeScript, Vitest, and release builds. Run `pnpm lint` for linting alone or `pnpm format` to apply Oxfmt to code and configuration. Find each script's `.user.js` and `.meta.js` under `scripts/<script-id>/dist/`.
 
 ## Add a script
 
