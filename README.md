@@ -25,6 +25,7 @@ pnpm install
 | --- | --- |
 | Show Password | `pnpm dev:show-password` |
 | Starter Panel | `pnpm dev:starter-panel` |
+| [Zhihu Enhanced](scripts/zhihu-enhanced/README.md) | `pnpm dev:zhihu-enhanced` |
 
 Open the local address printed by Vite and follow its install link in Tampermonkey. Test Show Password on an HTTPS page with a password field. For Starter Panel, visit [Example Domain](https://example.com/) and open **Script settings**.
 

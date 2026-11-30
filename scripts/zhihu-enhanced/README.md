@@ -1,0 +1,18 @@
+# Zhihu Enhanced
+
+[简体中文](README.zh-CN.md)
+
+A Tampermonkey script for reading, browsing, and searching on desktop Zhihu. It covers recommendations, followed content, trending topics, search, questions, answers, and columns.
+
+- Wide screens give lists more space and align question headings with answers. Reading columns keep a comfortable line length.
+- Clearly identified promotions are hidden. Regular videos, posts, and articles remain visible.
+- The automatic sign-in prompt on public questions, answers, and articles closes before the first interaction. Zhihu handles sign-in that you initiate.
+- Wrapped HTTP and HTTPS links in the page content open directly through the browser's usual link actions.
+
+Open **Zhihu Enhanced settings** from the Tampermonkey menu to change the reading layout or manage your blocklists. Keywords match titles in recommendations, followed content, trending topics, and search. To block an author, use **Block author** on their profile or paste the profile link in settings. Author filtering uses the account identity when Zhihu exposes it, so some search cards may remain visible. You can still read an answer or article by opening its direct link.
+
+When filters match search results, **Show blocked results** restores them for the current search. **Pause enhancements on this page** in the Tampermonkey menu restores the original page until you resume or navigate away.
+
+## Local installation
+
+Run `pnpm dev:zhihu-enhanced` and open the Vite address to install the development copy. For a standalone file, run `pnpm --filter @userscripts/zhihu-enhanced build` and import `dist/zhihu-enhanced.user.js` from this workspace in Tampermonkey.

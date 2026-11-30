@@ -25,6 +25,7 @@ pnpm install
 | --- | --- |
 | 显示密码 | `pnpm dev:show-password` |
 | 脚本设置示例 | `pnpm dev:starter-panel` |
+| [知乎清爽版](scripts/zhihu-enhanced/README.zh-CN.md) | `pnpm dev:zhihu-enhanced` |
 
 打开 Vite 输出的本地地址，通过页面上的链接在 Tampermonkey 中安装开发版。显示密码可在带有密码框的 HTTPS 网页上测试。测试脚本设置示例时，访问 [Example Domain](https://example.com/) 并打开 **Script settings**。
 
