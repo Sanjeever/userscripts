@@ -19,14 +19,16 @@ Use Node.js 24 LTS and the pnpm version in [`package.json`](package.json).
 
 ```sh
 pnpm install
-pnpm dev
 ```
 
-Open the local address printed by Vite and follow its install link in Tampermonkey, then visit [Example Domain](https://example.com/). Open **Script settings** and switch to **简体中文**. The script remembers the choice across reloads. The development copy has its own name and loads from the local Vite server.
+| Script | Development command |
+| --- | --- |
+| Show Password | `pnpm dev:show-password` |
+| Starter Panel | `pnpm dev:starter-panel` |
+
+Open the local address printed by Vite and follow its install link in Tampermonkey. Test Show Password on an HTTPS page with a password field. For Starter Panel, visit [Example Domain](https://example.com/) and open **Script settings**.
 
 ```sh
-pnpm --filter @userscripts/starter-panel dev
-pnpm --filter @userscripts/starter-panel build
 pnpm check
 ```
 
@@ -37,7 +39,7 @@ pnpm check
 1. Use [`scripts/starter-panel`](scripts/starter-panel) as a starting point. Give the script its own ID, package name, version, entry, match patterns, and grants.
 2. Supply English and Simplified Chinese UI strings and metadata. English is the default and the fallback for an invalid saved language.
 3. Import shared components from [`packages/ui`](packages/ui). Use the shared theme and put the compiled CSS in the script's Shadow DOM. The neutral palette, borders, and compact spacing draw on [Refero Styles](https://styles.refero.design/style/f24daf3a-d43f-4dec-85a9-8ac1d5148a03).
-4. Run `pnpm install` to update the workspace lockfile and run `pnpm check`. Add the script to both README files when it is ready to publish.
+4. Add `dev:<script-id>` to the root `package.json` and both README files. Run `pnpm install` to update the workspace lockfile and run `pnpm check`. Add the download link when the script is ready to publish.
 
 Add a shadcn/ui component to the shared package with `pnpm dlx shadcn@4.23.1 add <component> --cwd packages/ui`. For components that use portals, pass the script's Shadow DOM mount container. Any styles added by the component belong in the shared theme.
 

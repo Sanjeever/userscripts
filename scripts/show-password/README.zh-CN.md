@@ -19,6 +19,6 @@
 
 ## 本地构建
 
-在仓库根目录运行 `pnpm --filter @userscripts/show-password build`，然后将 `scripts/show-password/dist/show-password.user.js` 导入 Tampermonkey。开发时运行 `pnpm --filter @userscripts/show-password dev`，通过 Vite 输出的本地地址打开安装页面。
+在仓库根目录运行 `pnpm --filter @userscripts/show-password build`，然后将 `scripts/show-password/dist/show-password.user.js` 导入 Tampermonkey。开发时运行 `pnpm dev:show-password`，通过 Vite 输出的本地地址打开安装页面。
 
 交互设计参考 [ShowPassword](https://github.com/a161803398/ShowPassword)。

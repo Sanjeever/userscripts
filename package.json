@@ -8,7 +8,8 @@
     "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @userscripts/starter-panel dev",
+    "dev:show-password": "pnpm --filter @userscripts/show-password dev",
+    "dev:starter-panel": "pnpm --filter @userscripts/starter-panel dev",
     "build": "pnpm --filter \"./scripts/*\" --fail-if-no-match -r build",
     "typecheck": "pnpm --filter \"./scripts/*\" --fail-if-no-match -r typecheck",
     "test": "vitest run",

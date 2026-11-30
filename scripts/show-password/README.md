@@ -19,6 +19,6 @@ The script reveals one field at a time. Losing focus, pressing **Esc**, switchin
 
 ## Build locally
 
-From the repository root, run `pnpm --filter @userscripts/show-password build` and import `scripts/show-password/dist/show-password.user.js` into Tampermonkey. For development, run `pnpm --filter @userscripts/show-password dev` and open the local address printed by Vite to find the install link.
+From the repository root, run `pnpm --filter @userscripts/show-password build` and import `scripts/show-password/dist/show-password.user.js` into Tampermonkey. For development, run `pnpm dev:show-password` and open the local address printed by Vite to find the install link.
 
 The interaction design draws on [ShowPassword](https://github.com/a161803398/ShowPassword).

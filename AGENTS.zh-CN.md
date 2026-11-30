@@ -4,7 +4,7 @@
 
 - 代码、注释、标识符和 Conventional Commits 提交信息使用英文。
 - 使用 pnpm workspace，通过 workspace catalog 共用依赖版本。
-- 每个可安装脚本放在 `scripts/<script-id>`。包版本、Vite 入口、匹配规则、权限和翻译放在各自的工作区。
+- 每个可安装脚本放在 `scripts/<script-id>`，并提供根目录 `dev:<script-id>` 命令。包版本、Vite 入口、匹配规则、权限和翻译放在各自的工作区。
 - 使用 `@userscripts/config/vite` 构建脚本。发布后保持脚本 ID、默认 `@name`、`@namespace` 和产物文件名稳定。
 - 用户可见文案、无障碍标签、菜单命令和脚本元数据需要英文和简体中文。使用 `@userscripts/core/i18n` 提供的类型约束，两种语言的 Markdown 文档同步维护。
 - 参考 Refero Styles，复用 `packages/ui` 中的设计变量和 shadcn/ui 组件。脚本样式和 UI Portal 留在脚本自己的 Shadow DOM 内。

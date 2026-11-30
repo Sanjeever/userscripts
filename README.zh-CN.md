@@ -19,14 +19,16 @@
 
 ```sh
 pnpm install
-pnpm dev
 ```
 
-打开 Vite 输出的本地地址，通过页面上的链接在 Tampermonkey 中安装开发版，再访问 [Example Domain](https://example.com/)。打开 **Script settings**，将界面语言切换到 **简体中文**。刷新页面后会保留所选语言。开发版有独立名称，从本地 Vite 服务加载。
+| 脚本 | 开发命令 |
+| --- | --- |
+| 显示密码 | `pnpm dev:show-password` |
+| 脚本设置示例 | `pnpm dev:starter-panel` |
+
+打开 Vite 输出的本地地址，通过页面上的链接在 Tampermonkey 中安装开发版。显示密码可在带有密码框的 HTTPS 网页上测试。测试脚本设置示例时，访问 [Example Domain](https://example.com/) 并打开 **Script settings**。
 
 ```sh
-pnpm --filter @userscripts/starter-panel dev
-pnpm --filter @userscripts/starter-panel build
 pnpm check
 ```
 
@@ -37,7 +39,7 @@ pnpm check
 1. 参考 [`scripts/starter-panel`](scripts/starter-panel)，为新脚本设置独立 ID、包名、版本、入口、匹配规则和权限。
 2. 为界面和元数据提供英文、简体中文。默认使用英文，已保存的语言无效时也回退到英文。
 3. 从 [`packages/ui`](packages/ui) 引用共享组件，使用共享主题，将编译后的 CSS 放进脚本自己的 Shadow DOM。中性色、细边框和紧凑间距参考 [Refero Styles](https://styles.refero.design/style/f24daf3a-d43f-4dec-85a9-8ac1d5148a03)。
-4. 运行 `pnpm install` 更新工作区锁文件，再运行 `pnpm check`。脚本准备发布后，在两种语言的 README 中添加安装入口。
+4. 在根目录 `package.json` 和双语 README 中添加 `dev:<script-id>` 命令。运行 `pnpm install` 更新工作区锁文件，再运行 `pnpm check`。脚本准备发布后，添加下载链接。
 
 使用 `pnpm dlx shadcn@4.23.1 add <component> --cwd packages/ui` 将 shadcn/ui 组件添加到共享包。使用 Portal 的组件要传入脚本在 Shadow DOM 内的容器。组件新增的样式放入共享主题。
 

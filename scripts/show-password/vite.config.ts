@@ -6,6 +6,7 @@ export default defineUserscript({
   version: manifest.version,
   entry: "src/main.ts",
   allFrames: true,
+  ui: false,
   name: {
     en: "Show Password",
     "zh-CN": "显示密码",

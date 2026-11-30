@@ -17,6 +17,7 @@ interface ScriptConfig {
   grant?: MonkeyUserScript["grant"]
   entry?: string
   allFrames?: boolean
+  ui?: boolean
 }
 
 export function defineUserscript(script: ScriptConfig) {
@@ -29,8 +30,7 @@ export function defineUserscript(script: ScriptConfig) {
       minify: true,
     },
     plugins: [
-      react(),
-      tailwindcss(),
+      script.ui !== false && [react(), tailwindcss()],
       monkey({
         entry: script.entry ?? "src/main.tsx",
         server: { open: false },
