@@ -1,4 +1,8 @@
 /* These rules intentionally target Zhihu. Script controls have their own shadow stylesheet. */
+html[data-zhihu-enhanced-page]:not([data-zhihu-enhanced-reveal]) [data-zhihu-enhanced-hidden] {
+  display: none !important;
+}
+
 html[data-zhihu-enhanced-page]
   main
   :is(

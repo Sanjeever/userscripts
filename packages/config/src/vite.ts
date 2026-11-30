@@ -15,7 +15,9 @@ interface ScriptConfig {
   description: { en: string; "zh-CN": string }
   icon: { file: URL; type: `image/${string}` }
   match: string[]
+  connect?: string[]
   grant?: MonkeyUserScript["grant"]
+  runAt?: MonkeyUserScript["run-at"]
   entry?: string
   allFrames?: boolean
   ui?: boolean
@@ -50,8 +52,9 @@ export function defineUserscript(script: ScriptConfig) {
           homepageURL: repository,
           supportURL: `${repository}/issues`,
           match: script.match,
+          connect: script.connect,
           grant: script.grant,
-          "run-at": "document-idle",
+          "run-at": script.runAt ?? "document-idle",
           noframes: !script.allFrames,
           ...(command === "build" && {
             updateURL: `${releaseAssets}/${metaFileName}`,
