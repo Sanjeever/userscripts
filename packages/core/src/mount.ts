@@ -1,4 +1,8 @@
-export function mountUserscript(id: string, style: HTMLStyleElement): HTMLElement | undefined {
+export function mountUserscript(
+  id: string,
+  style: HTMLStyleElement,
+  container: HTMLElement = document.body,
+): HTMLElement | undefined {
   const hostId = `userscripts-${id}`
 
   if (document.getElementById(hostId)) {
@@ -14,7 +18,7 @@ export function mountUserscript(id: string, style: HTMLStyleElement): HTMLElemen
   mount.className = "userscript-root"
 
   shadow.append(style, mount)
-  document.body.append(host)
+  container.append(host)
 
   return mount
 }

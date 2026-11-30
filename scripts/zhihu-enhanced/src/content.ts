@@ -20,18 +20,15 @@ export class ContentEnhancer {
   private readonly hidden = new Map<HTMLElement, HTMLElement>()
   private readonly rewritten = new Map<HTMLAnchorElement, { original: string; target: string }>()
   private readonly observer = new MutationObserver((records) => this.processChanges(records))
+  private readonly rootObserver = new MutationObserver(() => {
+    if (!this.root?.isConnected) this.refresh()
+  })
 
   constructor(private onChange: (root: HTMLElement | null, matched: number) => void) {}
 
   start(options: ContentOptions) {
     this.setFilters(options)
-    this.observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["href", "content", "data-za-extra-module"],
-      characterData: true,
-    })
+    this.rootObserver.observe(document.body, { childList: true, subtree: true })
   }
 
   setFilters(options: ContentOptions) {
@@ -42,6 +39,7 @@ export class ContentEnhancer {
 
   stop() {
     this.observer.disconnect()
+    this.rootObserver.disconnect()
     this.clear()
     this.root = null
     this.onChange(null, 0)
@@ -64,8 +62,18 @@ export class ContentEnhancer {
   private refresh() {
     const root = this.getRoot()
     if (root !== this.root) {
+      this.observer.disconnect()
       this.clear()
       this.root = root
+      if (root) {
+        this.observer.observe(root, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["href", "content", "data-za-extra-module"],
+          characterData: true,
+        })
+      }
     }
     if (root && this.cardSelector) {
       for (const card of root.querySelectorAll<HTMLElement>(this.cardSelector))
@@ -123,12 +131,8 @@ export class ContentEnhancer {
   }
 
   private processChanges(records: MutationRecord[]) {
-    const root = this.getRoot()
-    if (root !== this.root) {
-      this.refresh()
-      return
-    }
-    if (!root) return
+    const root = this.root
+    if (!root?.isConnected) return
 
     const cards = new Set<HTMLElement>()
     const links = new Set<HTMLAnchorElement>()

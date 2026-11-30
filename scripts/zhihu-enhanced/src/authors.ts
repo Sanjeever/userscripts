@@ -33,8 +33,8 @@ export function getProfile(doc: Document, path: string): BlockedAuthor | undefin
 
   const heading = doc.querySelector(".ProfileHeader-name")?.textContent?.trim()
   const name = typeof member?.name === "string" ? member.name : heading
-  if (name) {
-    return { path, name, id: typeof member?.id === "string" && member.id ? member.id : undefined }
+  if (name && typeof member?.id === "string" && member.id) {
+    return { path, name, id: member.id }
   }
 }
 

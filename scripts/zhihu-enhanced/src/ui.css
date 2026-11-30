@@ -1,0 +1,24 @@
+@import "tailwindcss" source(none);
+@import "@userscripts/ui/theme.css";
+
+@source ".";
+@source "../../../packages/ui/src";
+
+.settings-dialog {
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+}
+
+.settings-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.settings-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

@@ -11,6 +11,17 @@ export default defineUserscript({
   },
   icon: { file: new URL("./icon.svg", import.meta.url), type: "image/svg+xml" },
   match: ["https://www.zhihu.com/*", "https://zhuanlan.zhihu.com/p/*"],
-  grant: ["GM_addStyle", "window.onurlchange"],
+  connect: ["www.zhihu.com"],
+  grant: [
+    "GM_addStyle",
+    "GM_addValueChangeListener",
+    "GM_getValue",
+    "GM_registerMenuCommand",
+    "GM_setValue",
+    "GM_unregisterMenuCommand",
+    "GM_xmlhttpRequest",
+    "window.onurlchange",
+  ],
+  runAt: "document-start",
   entry: "src/main.ts",
 })
