@@ -32,12 +32,12 @@ Open the local address printed by Vite and follow its install link in Tampermonk
 pnpm check
 ```
 
-`pnpm check` runs Oxlint, an Oxfmt format check, TypeScript, Vitest, and release builds. It verifies the version and update URLs in each script's `.user.js` and `.meta.js` under `scripts/<script-id>/dist/`. Run `pnpm lint` for linting alone or `pnpm format` to apply Oxfmt to code and configuration.
+`pnpm check` runs Oxlint, an Oxfmt format check, TypeScript, Vitest, and release builds. It verifies the version, update URLs, and embedded Base64 `@icon` in each script's `.user.js` and `.meta.js` under `scripts/<script-id>/dist/`. Run `pnpm lint` for linting alone or `pnpm format` to apply Oxfmt to code and configuration.
 
 ## Add a script
 
 1. Use [`scripts/starter-panel`](scripts/starter-panel) as a starting point. Give the script its own ID, package name, version, entry, match patterns, and grants.
-2. Supply English and Simplified Chinese UI strings and metadata. English is the default and the fallback for an invalid saved language.
+2. Supply English and Simplified Chinese UI strings and metadata. English is the default and the fallback for an invalid saved language. Add an icon image to the workspace and set its file URL and MIME type in the Vite config's `icon` option. The build embeds it as a Base64 `@icon`.
 3. Import shared components from [`packages/ui`](packages/ui). Use the shared theme and put the compiled CSS in the script's Shadow DOM. The neutral palette, borders, and compact spacing draw on [Refero Styles](https://styles.refero.design/style/f24daf3a-d43f-4dec-85a9-8ac1d5148a03).
 4. Add `dev:<script-id>` to the root `package.json` and both README files. Run `pnpm install` to update the workspace lockfile and run `pnpm check`. Add the download link when the script is ready to publish.
 

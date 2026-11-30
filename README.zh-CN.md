@@ -32,12 +32,12 @@ pnpm install
 pnpm check
 ```
 
-`pnpm check` 依次运行 Oxlint、Oxfmt 格式检查、TypeScript 检查、Vitest 和发布构建，并校验 `scripts/<script-id>/dist/` 中 `.user.js` 和 `.meta.js` 的版本与更新地址。可用 `pnpm lint` 单独运行代码检查，或用 `pnpm format` 格式化代码和配置。
+`pnpm check` 依次运行 Oxlint、Oxfmt 格式检查、TypeScript 检查、Vitest 和发布构建，并校验 `scripts/<script-id>/dist/` 中 `.user.js` 和 `.meta.js` 的版本、更新地址和 Base64 内嵌 `@icon`。可用 `pnpm lint` 单独运行代码检查，或用 `pnpm format` 格式化代码和配置。
 
 ## 添加脚本
 
 1. 参考 [`scripts/starter-panel`](scripts/starter-panel)，为新脚本设置独立 ID、包名、版本、入口、匹配规则和权限。
-2. 为界面和元数据提供英文、简体中文。默认使用英文，已保存的语言无效时也回退到英文。
+2. 为界面和元数据提供英文、简体中文。默认使用英文，已保存的语言无效时也回退到英文。在脚本工作区添加图标图片，并在 Vite 配置的 `icon` 选项中指定文件 URL 和 MIME 类型。构建时会将图片作为 Base64 `@icon` 嵌入。
 3. 从 [`packages/ui`](packages/ui) 引用共享组件，使用共享主题，将编译后的 CSS 放进脚本自己的 Shadow DOM。中性色、细边框和紧凑间距参考 [Refero Styles](https://styles.refero.design/style/f24daf3a-d43f-4dec-85a9-8ac1d5148a03)。
 4. 在根目录 `package.json` 和双语 README 中添加 `dev:<script-id>` 命令。运行 `pnpm install` 更新工作区锁文件，再运行 `pnpm check`。脚本准备发布后，添加下载链接。
 

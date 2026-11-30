@@ -12,6 +12,7 @@ export default defineUserscript({
     en: "Open a sample settings panel with a persistent language preference on Example Domain.",
     "zh-CN": "在 Example Domain 上打开示例设置面板并保存语言偏好。",
   },
+  icon: { file: new URL("./icon.svg", import.meta.url), type: "image/svg+xml" },
   match: ["https://example.com/*"],
   grant: ["GM_getValue", "GM_setValue"],
 })

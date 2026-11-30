@@ -13,6 +13,7 @@ interface ScriptConfig {
   version: string
   name: { en: string; "zh-CN": string }
   description: { en: string; "zh-CN": string }
+  icon: { file: URL; type: `image/${string}` }
   match: string[]
   grant?: MonkeyUserScript["grant"]
   entry?: string
@@ -23,6 +24,7 @@ interface ScriptConfig {
 export function defineUserscript(script: ScriptConfig) {
   const fileName = `${script.id}.user.js`
   const metaFileName = `${script.id}.meta.js`
+  const icon = `data:${script.icon.type};base64,${readFileSync(script.icon.file).toString("base64")}`
 
   return defineConfig(({ command }) => ({
     build: {
@@ -44,6 +46,7 @@ export function defineUserscript(script: ScriptConfig) {
           version: script.version,
           author: "Sanjeever",
           license: "MIT",
+          icon,
           homepageURL: repository,
           supportURL: `${repository}/issues`,
           match: script.match,
