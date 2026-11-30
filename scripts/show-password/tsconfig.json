@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "vite-plugin-monkey/client"]
+  },
+  "include": ["src", "vite.config.ts"]
+}

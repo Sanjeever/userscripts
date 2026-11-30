@@ -15,6 +15,8 @@ interface ScriptConfig {
   description: { en: string; "zh-CN": string }
   match: string[]
   grant?: MonkeyUserScript["grant"]
+  entry?: string
+  allFrames?: boolean
 }
 
 export function defineUserscript(script: ScriptConfig) {
@@ -30,7 +32,7 @@ export function defineUserscript(script: ScriptConfig) {
       react(),
       tailwindcss(),
       monkey({
-        entry: "src/main.tsx",
+        entry: script.entry ?? "src/main.tsx",
         server: { open: false },
         userscript: {
           name: { "": script.name.en, "zh-CN": script.name["zh-CN"] },
@@ -46,7 +48,7 @@ export function defineUserscript(script: ScriptConfig) {
           match: script.match,
           grant: script.grant,
           "run-at": "document-idle",
-          noframes: true,
+          noframes: !script.allFrames,
           ...(command === "build" && {
             updateURL: `${releaseAssets}/${metaFileName}`,
             downloadURL: `${releaseAssets}/${fileName}`,
