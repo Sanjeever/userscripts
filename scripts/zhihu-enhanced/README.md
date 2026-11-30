@@ -7,6 +7,7 @@ A Tampermonkey script for reading, browsing, and searching on desktop Zhihu. It 
 - Recommendations, followed content, trending topics, and search results use a centered column.
 - Questions, answers, and articles use a centered reading column with larger type and consistent spacing for paragraphs, lists, quotes, and captions. The publication date appears near the author when available. A collapsible table of contents appears when an answer or article has at least three section headings. Article recommendations remain below the article.
 - Appearance follows the system by default. Choose Light or Dark to set a fixed theme across Zhihu and Zhihu Columns, including code blocks, comments, and the script settings.
+- Click the page margins to collapse inline comments, expanded question descriptions, answers, and article previews. Comments with an unsent draft and their parent cards stay open.
 - AI Works, Zhida, Kanshan, and search result AI summaries are hidden along with common creation shortcuts. Regular search results and existing comments remain accessible.
 - Clearly identified promotions are hidden. Regular videos, posts, and articles remain visible.
 - The automatic sign-in prompt on public questions, answers, and articles closes before the first interaction. Zhihu handles sign-in that you initiate.

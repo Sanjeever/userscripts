@@ -1,5 +1,6 @@
 import { GM_addStyle, GM_registerMenuCommand, GM_unregisterMenuCommand, monkeyWindow } from "$"
 import { startPageAppearance } from "./appearance"
+import { collapseOnBlankClick } from "./collapse"
 import { ContentEnhancer } from "./content"
 import { watchAutomaticLogin } from "./login"
 import { copy } from "./messages"
@@ -57,6 +58,11 @@ function start() {
     const readerUi = supportsReaderUi(url) && !paused
     root.toggleAttribute("data-zhihu-enhanced-reader", readerUi)
     updateAppearance(readerUi)
+    if (readerUi) {
+      document.addEventListener("click", collapseOnBlankClick)
+    } else {
+      document.removeEventListener("click", collapseOnBlankClick)
+    }
     if (active()) {
       root.dataset.zhihuEnhancedPage = kind
       root.toggleAttribute("data-zhihu-enhanced-reveal", kind === "search" && revealed)
