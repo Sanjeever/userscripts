@@ -3,8 +3,15 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "exports": {
     "./i18n": "./src/i18n.ts",
     "./mount": "./src/mount.ts"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

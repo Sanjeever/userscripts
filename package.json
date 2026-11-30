@@ -14,7 +14,7 @@
     "format": "oxfmt --write",
     "format:check": "oxfmt --check",
     "build": "pnpm --filter \"./scripts/*\" --fail-if-no-match -r build",
-    "typecheck": "pnpm --filter \"./scripts/*\" --fail-if-no-match -r typecheck",
+    "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build"
