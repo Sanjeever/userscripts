@@ -32,7 +32,7 @@ pnpm install
 pnpm check
 ```
 
-`pnpm check` 依次运行 Oxlint、Oxfmt 格式检查、TypeScript 检查、Vitest 和发布构建。可用 `pnpm lint` 单独运行代码检查，或用 `pnpm format` 格式化代码和配置。各脚本的 `.user.js` 和 `.meta.js` 产物位于 `scripts/<script-id>/dist/`。
+`pnpm check` 依次运行 Oxlint、Oxfmt 格式检查、TypeScript 检查、Vitest 和发布构建，并校验 `scripts/<script-id>/dist/` 中 `.user.js` 和 `.meta.js` 的版本与更新地址。可用 `pnpm lint` 单独运行代码检查，或用 `pnpm format` 格式化代码和配置。
 
 ## 添加脚本
 
