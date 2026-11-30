@@ -33,7 +33,7 @@ html[data-zhihu-enhanced-theme] {
       .Modal-content,
       .CornerButton
     ),
-  & div:has(> .Modal-content .CommentContent) {
+  & div:has(> .Modal-content :is(.css-tpyajk, .CommentContent)) {
     background-color: var(--zhihu-enhanced-surface);
     color: var(--zhihu-enhanced-ink);
     border-color: var(--zhihu-enhanced-border);
@@ -102,6 +102,104 @@ html[data-zhihu-enhanced-theme="dark"] {
 
   & :is(.ContentItem-actions, .ContentItem-action.Button--plain) {
     color: var(--zhihu-enhanced-muted);
+  }
+
+  /* Zhihu's generated comment styles include literal light-theme colors. */
+  & :is(.Comments-container, .Modal-content:has(:is(.css-tpyajk, .CommentContent))) {
+    & :is(.css-r4op92, .css-10u695f) {
+      color: var(--zhihu-enhanced-ink);
+    }
+
+    &
+      :is(
+        .css-1a5a57m,
+        .css-1ij6qqc,
+        .css-1vd72tl,
+        .css-wu78cf,
+        .public-DraftEditorPlaceholder-root
+      ) {
+      color: var(--zhihu-enhanced-muted);
+    }
+
+    & :is(.css-10u695f, .css-1ij6qqc, .css-1vd72tl, .css-wu78cf):hover {
+      color: var(--zhihu-enhanced-accent);
+    }
+
+    & .css-u76jt1,
+    & :is(.css-1onritu, .css-wu78cf, .css-16xeo9u)::before {
+      border-color: var(--zhihu-enhanced-border);
+    }
+
+    & .css-97fdvh {
+      background-color: var(--zhihu-enhanced-raised);
+      border-color: var(--zhihu-enhanced-raised);
+    }
+
+    & .css-97fdvh > div {
+      color: var(--zhihu-enhanced-muted);
+    }
+
+    & .css-97fdvh > .css-m0zh86 {
+      background-color: var(--zhihu-enhanced-surface);
+      color: var(--zhihu-enhanced-ink);
+      outline: 1px solid var(--zhihu-enhanced-input);
+      outline-offset: -1px;
+    }
+
+    & .css-kt4t4n {
+      background-color: var(--zhihu-enhanced-surface);
+    }
+
+    & .css-14zbeoe {
+      background-color: var(--zhihu-enhanced-raised);
+      border-color: var(--zhihu-enhanced-input);
+
+      &:focus-within {
+        border-color: var(--zhihu-enhanced-accent);
+      }
+    }
+
+    & button.css-1503iqi {
+      background-color: var(--zhihu-enhanced-raised);
+      color: var(--zhihu-enhanced-muted);
+
+      &:hover {
+        color: var(--zhihu-enhanced-ink);
+      }
+    }
+
+    & button:focus-visible {
+      outline: 2px solid var(--zhihu-enhanced-accent);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+  }
+
+  & .QuestionHeader-main > a:has(.topicMetaTitle) {
+    background-color: var(--zhihu-enhanced-raised);
+    border-color: var(--zhihu-enhanced-border);
+    color: var(--zhihu-enhanced-ink);
+
+    & :is(.css-18go93s, .css-1jof3xg, .css-19giw7g, .css-jaevqf) {
+      color: var(--zhihu-enhanced-muted);
+    }
+
+    & .topicMetaTitle {
+      color: var(--zhihu-enhanced-ink);
+    }
+
+    & .css-18vstyc {
+      color: var(--zhihu-enhanced-accent);
+    }
+
+    & button {
+      background-color: var(--zhihu-enhanced-surface);
+      border-color: var(--zhihu-enhanced-border);
+
+      &:is(:hover, :focus-visible) {
+        color: var(--zhihu-enhanced-accent);
+      }
+    }
   }
 
   & .RichText .highlight pre {
