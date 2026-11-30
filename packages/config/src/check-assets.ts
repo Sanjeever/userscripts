@@ -7,6 +7,11 @@ const releaseAssets = "https://github.com/Sanjeever/userscripts/releases/latest/
 const releaseTag = process.env.USERSCRIPTS_RELEASE_TAG
 const workspaces = readScriptWorkspaces()
 
+function readMetadata(header: string, field: string) {
+  const directive = new RegExp(`^//[ \\t]+@${field}(?:[ \\t]+([^\\r\\n]*))?$`, "gm")
+  return Array.from(header.matchAll(directive), ([, value]) => value?.trim())
+}
+
 for (const {
   id,
   directory,
@@ -24,7 +29,7 @@ for (const {
     downloadURL: `${releaseAssets}/${userAsset}`,
   }
 
-  for (const asset of [userAsset, metaAsset]) {
+  const [userIcon, metaIcon] = [userAsset, metaAsset].map((asset) => {
     const source = readFileSync(join(directory, "dist", asset), "utf8")
     const header = /^\/\/ ==UserScript==\r?\n([\s\S]*?)\r?\n\/\/ ==\/UserScript==(?=\r?\n|$)/.exec(
       source,
@@ -32,13 +37,21 @@ for (const {
     assert.ok(header, `${asset}: expected a userscript metadata header.`)
 
     for (const [field, expected] of Object.entries(expectedMetadata)) {
-      const directive = new RegExp(`^//[ \\t]+@${field}[ \\t]+([^\\r\\n]*)`, "gm")
-      const values: (string | undefined)[] = Array.from(header.matchAll(directive), ([, value]) =>
-        value?.trim(),
-      )
+      const values = readMetadata(header, field)
       assert.deepEqual(values, [expected], `${asset}: expected exactly one @${field} ${expected}`)
     }
-  }
+
+    const [icon, ...duplicateIcons] = readMetadata(header, "icon")
+    assert.ok(icon && duplicateIcons.length === 0, `${asset}: expected exactly one @icon.`)
+    const payload = /^data:image\/[a-z0-9][a-z0-9.+-]*;base64,([a-z0-9+/]+=*)$/i.exec(icon)?.[1]
+    assert.ok(
+      payload && Buffer.from(payload, "base64").toString("base64") === payload,
+      `${asset}: expected @icon to be a Base64 image data URL.`,
+    )
+    return icon
+  })
+
+  assert.ok(userIcon === metaIcon, `${id}: the @icon must match in both release assets.`)
 }
 
 console.log(`Verified metadata for ${workspaces.length} userscript asset pairs.`)
