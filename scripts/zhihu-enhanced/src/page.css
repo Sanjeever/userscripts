@@ -15,6 +15,34 @@ html[data-zhihu-enhanced-page]
   display: none !important;
 }
 
+html[data-zhihu-enhanced-reader] {
+  &
+    :is(.AppHeader, .ColumnPageHeader)
+    :is(
+      nav a:is([href="/project-square"], [href="https://www.zhihu.com/project-square"]),
+      .SearchBar a[href^="https://zhida.zhihu.com/"],
+      a:is([href="/creator"], [href="https://www.zhihu.com/creator"]),
+      .SearchBar-askDropdownButton
+    ),
+  & .CornerButtons .CornerAnimayedFlex--kanshanEntry,
+  & main :is(.Topstory .WriteArea, .GlobalSideBar-creator),
+  &
+    .QuestionPage
+    :is(.QuestionButtonGroup a[href$="/write"], .QuestionHeaderActions button:has(.Zi--Invite)) {
+    display: none !important;
+  }
+
+  & .SearchTabs-actions .Tabs-item:has(> a:is([href$="&type=zhida"], [href*="&type=zhida&"])),
+  &
+    .SearchMain
+    [data-za-detail-view-path-module="SearchResultList"]
+    > div:has([data-testid="Button:zhida_message_block_jump_entrance_top"]):not(
+      :has(.SearchResult-Card)
+    ) {
+    display: none !important;
+  }
+}
+
 @media (min-width: 1200px) {
   html[data-zhihu-enhanced-layout] {
     --zhihu-enhanced-reading-width: 760px;

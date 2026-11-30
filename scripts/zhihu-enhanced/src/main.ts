@@ -43,6 +43,10 @@ function start() {
     return kind !== "other" && !paused
   }
 
+  function supportsReaderCleanup() {
+    return !/^\/(?:signin|signup|account|creator)(?:\/|$)/.test(url.pathname)
+  }
+
   function applyLayout() {
     root.toggleAttribute(
       "data-zhihu-enhanced-layout",
@@ -52,6 +56,7 @@ function start() {
 
   function updateEnhancements() {
     content.stop()
+    root.toggleAttribute("data-zhihu-enhanced-reader", supportsReaderCleanup() && !paused)
     if (active()) {
       root.dataset.zhihuEnhancedPage = kind
       root.toggleAttribute("data-zhihu-enhanced-reveal", kind === "search" && revealed)
@@ -67,7 +72,7 @@ function start() {
   function updatePauseMenu() {
     if (pauseMenu !== undefined) GM_unregisterMenuCommand(pauseMenu)
     pauseMenu = undefined
-    if (kind === "other") return
+    if (kind === "other" && !supportsReaderCleanup()) return
 
     pauseMenu = GM_registerMenuCommand(paused ? copy.resume : copy.pause, () => {
       paused = !paused
