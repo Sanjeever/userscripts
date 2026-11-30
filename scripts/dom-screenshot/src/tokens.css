@@ -1,0 +1,11 @@
+:host {
+  --shot-selection: #71d9ff;
+  --shot-selection-ink: #162831;
+  --shot-overlay: rgb(0 0 0 / 42%);
+  --shot-shadow: rgb(0 0 0 / 16%);
+  --shot-fg-inverse: #fff;
+}
+
+.screenshot-app {
+  --shot-checker: color-mix(in srgb, var(--foreground) 7%, transparent);
+}

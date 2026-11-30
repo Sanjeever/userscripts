@@ -3,6 +3,8 @@ packages:
   - "scripts/*"
 
 catalog:
+  "@zumer/snapdom": 3.8.3
+  "@zumer/snapdom-plugins": 6.0.0
   "@tailwindcss/vite": ^4.3.5
   "@types/node": ^24.0.0
   "@types/react": ^19.3.3

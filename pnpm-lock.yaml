@@ -179,6 +179,12 @@ catalogs:
     '@vitejs/plugin-react':
       specifier: ^6.3.0
       version: 6.3.0
+    '@zumer/snapdom':
+      specifier: 3.8.3
+      version: 3.8.3
+    '@zumer/snapdom-plugins':
+      specifier: 6.0.0
+      version: 6.0.0
     oxfmt:
       specifier: 0.80.0
       version: 0.80.0
@@ -282,6 +288,55 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
+
+  scripts/dom-screenshot:
+    dependencies:
+      '@userscripts/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@userscripts/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@zumer/snapdom':
+        specifier: 'catalog:'
+        version: 3.8.3
+      '@zumer/snapdom-plugins':
+        specifier: 'catalog:'
+        version: 6.0.0(@zumer/snapdom@3.8.3)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      zustand:
+        specifier: 'catalog:'
+        version: 5.1.0(@types/react@19.3.3)(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.4
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      '@userscripts/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.3.5
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.0(@types/node@24.19.4)(jiti@2.7.0)
+      vite-plugin-monkey:
+        specifier: 'catalog:'
+        version: 8.1.1(postcss@8.5.34)(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0))
 
   scripts/show-password:
     dependencies:
@@ -1066,6 +1121,18 @@ packages:
 
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
+
+  '@zumer/snapdom-plugins@6.0.0':
+    resolution: {integrity: sha512-j62IexrGDjb7MIpEXKQ8GJCtCWtp8urExJzWi/tq0+b+TySKcJoh1rQbXuzybbSw7WsopRHb/DhgYsnU/qQcRw==}
+    peerDependencies:
+      '@zumer/snapdom': ^3.4.0
+      jpegxl: ^8.4.0
+    peerDependenciesMeta:
+      jpegxl:
+        optional: true
+
+  '@zumer/snapdom@3.8.3':
+    resolution: {integrity: sha512-WW/T0i3S2pYqjzLOsBrOO/lTaHGS/EEu1DQyC+XCWpR+N7sBxlOmWLwy35GAuH29UA37GC1nv7kOgvrKLe8bJg==}
 
   acorn-walk@8.3.5:
     resolution: {integrity: sha512-HEHNfbars9v4pgpW6SO1KSPkfoS0xVOM/9UzkJltjlsHZmJasxg8aXkuZa7SMf8vKGIBhpUsPluQSqhJFCqebw==}
@@ -1975,6 +2042,12 @@ snapshots:
       vite: 8.4.0(@types/node@24.19.4)(jiti@2.7.0)
 
   '@vitest/spy@5.1.2': {}
+
+  '@zumer/snapdom-plugins@6.0.0(@zumer/snapdom@3.8.3)':
+    dependencies:
+      '@zumer/snapdom': 3.8.3
+
+  '@zumer/snapdom@3.8.3': {}
 
   acorn-walk@8.3.5:
     dependencies:

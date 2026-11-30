@@ -1,0 +1,316 @@
+/* Hallmark v2.0.0 | shape: app screen | theme: userscripts | signature: in-page selection and PNG preview */
+/* Critique: the captured page supplies the visual detail, while the controls stay quiet. */
+@import "tailwindcss" source(none);
+@import "@userscripts/ui/theme.css";
+@import "./tokens.css";
+
+@source ".";
+@source "../../../packages/ui/src";
+
+.screenshot-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: clip;
+  color: var(--foreground);
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+
+.screenshot-surface {
+  position: absolute;
+  inset: 0;
+  outline: none;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.screenshot-surface:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--shot-selection);
+}
+
+.screenshot-surface[data-mode="element"],
+.screenshot-surface[data-mode="region"] {
+  cursor: crosshair;
+}
+
+.screenshot-surface[data-mode="region"] {
+  touch-action: none;
+}
+
+.screenshot-selection {
+  position: absolute;
+  border: 1px solid var(--shot-selection);
+  box-shadow:
+    0 0 0 1px var(--shot-selection-ink),
+    inset 0 0 0 1px var(--shot-selection-ink);
+  pointer-events: none;
+}
+
+.screenshot-selection[data-region="true"] {
+  box-shadow: 0 0 0 200vmax var(--shot-overlay);
+}
+
+.screenshot-selection[data-region="true"]::after {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--shot-selection-ink);
+  background: var(--shot-selection);
+  content: "";
+}
+
+.screenshot-measure {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 0;
+  display: flex;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: var(--shot-fg-inverse);
+  background: var(--shot-selection-ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.screenshot-measure[data-inside="true"] {
+  top: 3px;
+  bottom: auto;
+  left: 3px;
+}
+
+.screenshot-controls,
+.screenshot-progress {
+  position: fixed;
+  inset: auto 12px max(14px, env(safe-area-inset-bottom));
+  z-index: 2147483647;
+  display: grid;
+  justify-self: center;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--background);
+  box-shadow: 0 4px 20px var(--shot-shadow);
+  pointer-events: auto;
+}
+
+.screenshot-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline-start: 12px;
+}
+
+.screenshot-control-row,
+.screenshot-modes,
+.screenshot-actions,
+.screenshot-output,
+.screenshot-density {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.screenshot-control-row,
+.screenshot-actions,
+.screenshot-output {
+  flex-wrap: wrap;
+}
+
+.screenshot-modes,
+.screenshot-density {
+  padding: 2px;
+  border-radius: var(--radius-lg);
+  background: var(--secondary);
+}
+
+.screenshot-modes button,
+.screenshot-density button {
+  padding-inline: 8px;
+}
+
+.screenshot-modes button[aria-pressed="true"],
+.screenshot-density button[aria-pressed="true"] {
+  background: var(--background);
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.screenshot-hint {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.screenshot-settings {
+  position: relative;
+}
+
+.screenshot-settings summary,
+.screenshot-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  list-style: none;
+}
+
+.screenshot-settings summary::-webkit-details-marker {
+  display: none;
+}
+
+.screenshot-settings summary:hover,
+.screenshot-settings[open] summary {
+  background: var(--secondary);
+}
+
+.screenshot-settings-sheet {
+  position: absolute;
+  inset: auto 0 calc(100% + 13px) auto;
+  display: grid;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100dvi - 30px);
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 16px var(--shot-shadow);
+}
+
+.screenshot-settings-sheet label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.screenshot-settings-sheet select {
+  min-height: 32px;
+  padding-inline: 8px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background: var(--background);
+}
+
+.screenshot-preview {
+  width: min(52rem, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--background);
+  color: var(--foreground);
+  overscroll-behavior: contain;
+}
+
+.screenshot-preview::backdrop {
+  overflow: hidden;
+  background: var(--shot-overlay);
+  overscroll-behavior: contain;
+}
+
+.screenshot-preview-header,
+.screenshot-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 12px;
+}
+
+.screenshot-preview-header h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.screenshot-preview-footer {
+  flex-wrap: wrap;
+}
+
+.screenshot-output {
+  gap: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.screenshot-image {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: min(32dvh, 220px);
+  padding: 12px;
+  overflow: clip;
+  border-block: 1px solid var(--border);
+  background: repeating-conic-gradient(var(--shot-checker) 0% 25%, transparent 0% 50%) 0 0 / 16px
+    16px;
+}
+
+.screenshot-image canvas {
+  display: block;
+  max-width: 100%;
+  max-height: min(56dvh, 540px);
+  object-fit: contain;
+}
+
+.screenshot-image[aria-busy="true"] canvas,
+.screenshot-actions a[aria-disabled="true"] {
+  opacity: 0.55;
+}
+
+.screenshot-warning {
+  margin: 0 12px 8px;
+  font-size: 12px;
+}
+
+.screenshot-error {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 8px 12px 16px;
+}
+
+.screenshot-app :is(button, summary, a[data-slot="button"]):active {
+  opacity: 0.72;
+}
+
+.screenshot-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: clip;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .screenshot-app button,
+  .screenshot-app summary,
+  .screenshot-app a[data-slot="button"] {
+    min-height: 44px;
+  }
+}
