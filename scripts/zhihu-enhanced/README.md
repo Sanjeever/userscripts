@@ -4,12 +4,13 @@
 
 A Tampermonkey script for reading, browsing, and searching on desktop Zhihu. It covers recommendations, followed content, trending topics, search, questions, answers, and columns.
 
-- Wide screens give lists more space and align question headings with answers. Reading columns keep a comfortable line length.
+- Wide screens give lists more space. Questions, answers, and articles use a centered reading column with larger type and the publication date near the author when available. Article recommendations remain below the article.
+- AI Works, Zhida, Kanshan, and search result AI summaries are hidden along with common creation shortcuts. Regular search results and existing comments remain accessible.
 - Clearly identified promotions are hidden. Regular videos, posts, and articles remain visible.
 - The automatic sign-in prompt on public questions, answers, and articles closes before the first interaction. Zhihu handles sign-in that you initiate.
 - Wrapped HTTP and HTTPS links in the page content open directly through the browser's usual link actions.
 
-Open **Zhihu Enhanced settings** from the Tampermonkey menu to change the reading layout or manage your blocklists. Keywords match titles in recommendations, followed content, trending topics, and search. To block an author, use **Block author** on their profile or paste the profile link in settings. Author filtering uses the account identity when Zhihu exposes it, so some search cards may remain visible. You can still read an answer or article by opening its direct link.
+Open **Zhihu Enhanced settings** from the Tampermonkey menu to change the reading layout or manage your blocklists. Turning off the reading layout restores the original columns while keeping the cleaner navigation. Keywords match titles in recommendations, followed content, trending topics, and search. To block an author, use **Block author** on their profile or paste the profile link in settings. Author filtering uses the account identity when Zhihu exposes it, so some search cards may remain visible. You can still read an answer or article by opening its direct link.
 
 When filters match search results, **Show blocked results** restores them for the current search. **Pause enhancements on this page** in the Tampermonkey menu restores the original page until you resume or navigate away.
 
