@@ -8,9 +8,10 @@
 
 | 脚本 | 适用网站 | 下载 |
 | --- | --- | --- |
+| [显示密码](scripts/show-password/README.zh-CN.md) | HTTPS 网页 | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | 脚本设置示例 | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
 
-首个 [GitHub Release](https://github.com/Sanjeever/userscripts/releases) 发布后，下载链接即可使用。启用 Tampermonkey 后打开 `.user.js` 链接。如果浏览器直接保存了文件，可以在 Tampermonkey 管理面板中导入。
+脚本随 [GitHub Release](https://github.com/Sanjeever/userscripts/releases) 发布后，即可使用对应的下载链接。启用 Tampermonkey 后打开 `.user.js` 链接。如果浏览器直接保存了文件，可以在 Tampermonkey 管理面板中导入。
 
 ## 开发
 

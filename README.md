@@ -8,9 +8,10 @@ A collection of personal Tampermonkey scripts. Each script installs and updates 
 
 | Script | Target | Download |
 | --- | --- | --- |
+| [Show Password](scripts/show-password/README.md) | HTTPS pages | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | Starter Panel | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
 
-The download link becomes available with the first [GitHub Release](https://github.com/Sanjeever/userscripts/releases). Open the `.user.js` link with Tampermonkey enabled. If your browser saves the file, import it from the Tampermonkey dashboard.
+Each download link becomes available when the script ships in a [GitHub Release](https://github.com/Sanjeever/userscripts/releases). Open the `.user.js` link with Tampermonkey enabled. If your browser saves the file, import it from the Tampermonkey dashboard.
 
 ## Develop
 
