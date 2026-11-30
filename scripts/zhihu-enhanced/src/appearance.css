@@ -1,0 +1,137 @@
+html[data-zhihu-enhanced-theme] {
+  --zhihu-enhanced-scheme: light;
+  --zhihu-enhanced-canvas: #f3f5f8;
+  --zhihu-enhanced-surface: #fff;
+  --zhihu-enhanced-raised: #f6f8fb;
+  --zhihu-enhanced-ink: #22272e;
+  --zhihu-enhanced-muted: #535e70;
+  --zhihu-enhanced-border: #d7dfe8;
+  --zhihu-enhanced-input: #798697;
+  --zhihu-enhanced-accent: #1957ae;
+  --zhihu-enhanced-accent-fill: #235ab1;
+  --zhihu-enhanced-danger: #ad293f;
+  --GBK10C: var(--zhihu-enhanced-canvas);
+  --GBK99A: var(--zhihu-enhanced-surface);
+  --GBK02A: var(--zhihu-enhanced-ink);
+
+  color-scheme: var(--zhihu-enhanced-scheme);
+  background-color: var(--zhihu-enhanced-canvas);
+
+  & body {
+    background-color: var(--zhihu-enhanced-canvas);
+    color: var(--zhihu-enhanced-ink);
+  }
+
+  &
+    :is(
+      .QuestionHeader,
+      .QuestionHeader-footer,
+      .SearchTabs,
+      .Popover-content,
+      .Menu,
+      .Modal,
+      .Modal-content,
+      .CornerButton
+    ),
+  & div:has(> .Modal-content .CommentContent) {
+    background-color: var(--zhihu-enhanced-surface);
+    color: var(--zhihu-enhanced-ink);
+    border-color: var(--zhihu-enhanced-border);
+  }
+
+  & :is(.AppHeader, .ColumnPageHeader),
+  & .AppHeader .PageHeader {
+    background-color: var(--zhihu-enhanced-surface) !important;
+    color: var(--zhihu-enhanced-ink);
+    border-color: var(--zhihu-enhanced-border);
+  }
+
+  & :is(.AppHeader nav a, .AppHeader-profileEntry, .CornerButton, .ContentItem-time) {
+    color: var(--zhihu-enhanced-muted);
+  }
+
+  & .AppHeader nav a:is(:hover, :focus-visible, [aria-current="page"]) {
+    color: var(--zhihu-enhanced-ink);
+  }
+
+  & :is(.SearchBar-input, .InputLike.Editable) {
+    background-color: var(--zhihu-enhanced-raised);
+    color: var(--zhihu-enhanced-ink);
+    border-color: var(--zhihu-enhanced-border);
+  }
+
+  & .InputLike.Editable .RichText {
+    color: inherit;
+  }
+
+  & :is(.QuestionRichText, .RichContent-inner .RichText, .Post-RichText, .CommentContent) {
+    color: var(--zhihu-enhanced-ink);
+
+    & a {
+      color: var(--zhihu-enhanced-accent);
+    }
+
+    & :is(pre, code:not(pre code), th) {
+      background-color: var(--zhihu-enhanced-raised);
+      color: var(--zhihu-enhanced-ink);
+    }
+
+    & :is(blockquote, hr, th, td) {
+      border-color: var(--zhihu-enhanced-border);
+    }
+  }
+
+  & .Button--primary.Button--blue {
+    background-color: var(--zhihu-enhanced-accent-fill);
+    color: #fff;
+  }
+}
+
+html[data-zhihu-enhanced-theme="dark"] {
+  --zhihu-enhanced-scheme: dark;
+  --zhihu-enhanced-canvas: #13161a;
+  --zhihu-enhanced-surface: #1d2127;
+  --zhihu-enhanced-raised: #272d36;
+  --zhihu-enhanced-ink: #e8ecf1;
+  --zhihu-enhanced-muted: #adb7c5;
+  --zhihu-enhanced-border: #3d4653;
+  --zhihu-enhanced-input: #758197;
+  --zhihu-enhanced-accent: #8eb8ff;
+  --zhihu-enhanced-accent-fill: #365fb0;
+  --zhihu-enhanced-danger: #ffa8b5;
+
+  & :is(.ContentItem-actions, .ContentItem-action.Button--plain) {
+    color: var(--zhihu-enhanced-muted);
+  }
+
+  & .RichText .highlight pre {
+    & span {
+      color: var(--zhihu-enhanced-ink);
+    }
+
+    & :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt) {
+      color: #c9b4ff;
+    }
+
+    & :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss) {
+      color: #a8db9e;
+    }
+
+    & :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs) {
+      color: #b3bfce;
+    }
+
+    & :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .o, .ow) {
+      color: #ffcb96;
+    }
+
+    & :is(.na, .nb, .nc, .nf) {
+      color: #91c9fa;
+    }
+
+    & .err {
+      background-color: transparent;
+      color: var(--zhihu-enhanced-danger);
+    }
+  }
+}

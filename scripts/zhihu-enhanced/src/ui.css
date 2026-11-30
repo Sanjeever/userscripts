@@ -4,6 +4,19 @@
 @source ".";
 @source "../../../packages/ui/src";
 
+.userscript-root {
+  --userscript-ui-scheme: var(--zhihu-enhanced-scheme);
+  --userscript-ui-background: var(--zhihu-enhanced-surface);
+  --userscript-ui-foreground: var(--zhihu-enhanced-ink);
+  --userscript-ui-primary: var(--zhihu-enhanced-ink);
+  --userscript-ui-primary-foreground: var(--zhihu-enhanced-surface);
+  --userscript-ui-secondary: var(--zhihu-enhanced-raised);
+  --userscript-ui-destructive: var(--zhihu-enhanced-danger);
+  --userscript-ui-border: var(--zhihu-enhanced-border);
+  --userscript-ui-input: var(--zhihu-enhanced-input);
+  --userscript-ui-ring: var(--zhihu-enhanced-accent);
+}
+
 .settings-dialog {
   box-sizing: border-box;
   width: min(30rem, calc(100% - 2rem));

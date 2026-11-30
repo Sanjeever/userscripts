@@ -1,8 +1,11 @@
 import { resolveLocale, type Translations } from "@userscripts/core/i18n"
+import type { AppearanceMode } from "./preferences"
 
 interface Messages {
   settings: string
   close: string
+  appearance: string
+  appearanceOptions: Record<AppearanceMode, string>
   wideLayout: string
   keywords: string
   keywordInput: string
@@ -27,6 +30,8 @@ const messages = {
   en: {
     settings: "Zhihu Enhanced settings",
     close: "Close",
+    appearance: "Appearance",
+    appearanceOptions: { system: "Follow system", light: "Light", dark: "Dark" },
     wideLayout: "Wider reading layout",
     keywords: "Blocked keywords",
     keywordInput: "Keyword in titles",
@@ -49,6 +54,8 @@ const messages = {
   "zh-CN": {
     settings: "知乎清爽版设置",
     close: "关闭",
+    appearance: "外观",
+    appearanceOptions: { system: "跟随系统", light: "白天", dark: "夜间" },
     wideLayout: "舒展阅读布局",
     keywords: "屏蔽词",
     keywordInput: "标题关键词",

@@ -9,10 +9,18 @@ export interface BlockedAuthor {
   id?: string
 }
 
+export const appearanceModes = ["system", "light", "dark"] as const
+export type AppearanceMode = (typeof appearanceModes)[number]
+
 interface Preferences {
+  appearance: AppearanceMode
   wideLayout: boolean
   keywords: string[]
   authors: BlockedAuthor[]
+}
+
+export function resolveAppearanceMode(value: unknown): AppearanceMode {
+  return value === "light" || value === "dark" ? value : "system"
 }
 
 function readKeywords(value: unknown): string[] {
@@ -45,13 +53,24 @@ function readAuthors(value: unknown): BlockedAuthor[] {
   return [...authors.values()]
 }
 
-const keys = { wideLayout: "wideLayout", keywords: "keywords", authors: "authors" } as const
+const keys = {
+  appearance: "appearance",
+  wideLayout: "wideLayout",
+  keywords: "keywords",
+  authors: "authors",
+} as const
 
 export const usePreferences = create<Preferences>(() => ({
+  appearance: resolveAppearanceMode(GM_getValue(keys.appearance)),
   wideLayout: GM_getValue(keys.wideLayout) !== false,
   keywords: readKeywords(GM_getValue(keys.keywords)),
   authors: readAuthors(GM_getValue(keys.authors)),
 }))
+
+export function setAppearance(appearance: AppearanceMode) {
+  GM_setValue(keys.appearance, appearance)
+  usePreferences.setState({ appearance })
+}
 
 export function setWideLayout(wideLayout: boolean) {
   GM_setValue(keys.wideLayout, wideLayout)
@@ -87,6 +106,9 @@ export function removeAuthor(path: string) {
   usePreferences.setState({ authors: next })
 }
 
+GM_addValueChangeListener(keys.appearance, (_key, _old, value, remote) => {
+  if (remote) usePreferences.setState({ appearance: resolveAppearanceMode(value) })
+})
 GM_addValueChangeListener(keys.wideLayout, (_key, _old, value, remote) => {
   if (remote) usePreferences.setState({ wideLayout: value !== false })
 })

@@ -5,8 +5,11 @@ import { copy, locale } from "./messages"
 import {
   addAuthor,
   addKeyword,
+  appearanceModes,
   removeAuthor,
   removeKeyword,
+  resolveAppearanceMode,
+  setAppearance,
   setWideLayout,
   usePreferences,
 } from "./preferences"
@@ -34,7 +37,7 @@ export function Settings() {
   const keywordTitleId = useId()
   const authorTitleId = useId()
   const authorErrorId = useId()
-  const { wideLayout, keywords, authors } = usePreferences()
+  const { appearance, wideLayout, keywords, authors } = usePreferences()
   const [keyword, setKeyword] = useState("")
   const [profile, setProfile] = useState("")
   const [error, setError] = useState("")
@@ -84,12 +87,26 @@ export function Settings() {
             </Button>
           </form>
         </header>
-        <label className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-medium">
-          {copy.wideLayout}
-          <input
+        <label className="flex items-center justify-between gap-4 px-5 py-3 font-medium">
+          {copy.appearance}
+          <select
             ref={(node) => {
               if (node) node.autofocus = true
             }}
+            className="focus-ring h-9 max-w-full rounded-md border border-solid border-input bg-background px-2 text-sm"
+            value={appearance}
+            onChange={(event) => setAppearance(resolveAppearanceMode(event.currentTarget.value))}
+          >
+            {appearanceModes.map((mode) => (
+              <option key={mode} value={mode}>
+                {copy.appearanceOptions[mode]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-medium">
+          {copy.wideLayout}
+          <input
             className="focus-ring size-4 accent-primary"
             type="checkbox"
             checked={wideLayout}

@@ -1,14 +1,16 @@
 import { GM_addStyle, GM_registerMenuCommand, GM_unregisterMenuCommand, monkeyWindow } from "$"
+import { startPageAppearance } from "./appearance"
 import { ContentEnhancer } from "./content"
 import { watchAutomaticLogin } from "./login"
 import { copy } from "./messages"
 import pageCss from "./page.css?raw"
 import { usePreferences } from "./preferences"
-import { getPageKind } from "./routes"
+import { getPageKind, supportsReaderUi } from "./routes"
 import { createUi } from "./ui"
 import { getProfilePath } from "./urls"
 
 const updateLogin = watchAutomaticLogin()
+const updateAppearance = startPageAppearance(supportsReaderUi(new URL(location.href)))
 
 function start() {
   const root = document.documentElement
@@ -43,10 +45,6 @@ function start() {
     return kind !== "other" && !paused
   }
 
-  function supportsReaderCleanup() {
-    return !/^\/(?:signin|signup|account|creator)(?:\/|$)/.test(url.pathname)
-  }
-
   function applyLayout() {
     root.toggleAttribute(
       "data-zhihu-enhanced-layout",
@@ -56,7 +54,9 @@ function start() {
 
   function updateEnhancements() {
     content.stop()
-    root.toggleAttribute("data-zhihu-enhanced-reader", supportsReaderCleanup() && !paused)
+    const readerUi = supportsReaderUi(url) && !paused
+    root.toggleAttribute("data-zhihu-enhanced-reader", readerUi)
+    updateAppearance(readerUi)
     if (active()) {
       root.dataset.zhihuEnhancedPage = kind
       root.toggleAttribute("data-zhihu-enhanced-reveal", kind === "search" && revealed)
@@ -72,7 +72,7 @@ function start() {
   function updatePauseMenu() {
     if (pauseMenu !== undefined) GM_unregisterMenuCommand(pauseMenu)
     pauseMenu = undefined
-    if (kind === "other" && !supportsReaderCleanup()) return
+    if (kind === "other" && !supportsReaderUi(url)) return
 
     pauseMenu = GM_registerMenuCommand(paused ? copy.resume : copy.pause, () => {
       paused = !paused
@@ -105,9 +105,16 @@ function start() {
   updateEnhancements()
   updatePauseMenu()
   monkeyWindow.addEventListener("urlchange", navigate)
-  usePreferences.subscribe((state) => {
-    applyLayout()
-    if (active()) content.setFilters({ kind, url, ...state })
+  usePreferences.subscribe((state, previous) => {
+    if (state.wideLayout !== previous.wideLayout) applyLayout()
+    if (
+      active() &&
+      (state.wideLayout !== previous.wideLayout ||
+        state.keywords !== previous.keywords ||
+        state.authors !== previous.authors)
+    ) {
+      content.setFilters({ kind, url, ...state })
+    }
   })
 }
 

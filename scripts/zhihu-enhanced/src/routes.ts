@@ -1,5 +1,9 @@
 export type PageKind = "feed" | "search" | "question" | "answer" | "article" | "profile" | "other"
 
+export function supportsReaderUi(url: URL): boolean {
+  return !/^\/(?:signin|signup|account|creator)(?:\/|$)/.test(url.pathname)
+}
+
 export function getPageKind(url: URL): PageKind {
   const path = url.pathname
 

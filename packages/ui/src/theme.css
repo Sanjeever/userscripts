@@ -37,17 +37,17 @@
   }
 
   .userscript-root {
-    --background: #fff;
-    --foreground: #171717;
-    --primary: #242424;
-    --primary-foreground: #fff;
-    --secondary: #f2f2f2;
-    --destructive: #b51b31;
-    --border: #dedede;
-    --input: #8a8a8a;
-    --ring: #3d63c5;
+    --background: var(--userscript-ui-background, #fff);
+    --foreground: var(--userscript-ui-foreground, #171717);
+    --primary: var(--userscript-ui-primary, #242424);
+    --primary-foreground: var(--userscript-ui-primary-foreground, #fff);
+    --secondary: var(--userscript-ui-secondary, #f2f2f2);
+    --destructive: var(--userscript-ui-destructive, #b51b31);
+    --border: var(--userscript-ui-border, #dedede);
+    --input: var(--userscript-ui-input, #8a8a8a);
+    --ring: var(--userscript-ui-ring, #3d63c5);
 
-    color-scheme: light;
+    color-scheme: var(--userscript-ui-scheme, light);
     color: var(--foreground);
     font:
       400 14px / 1.5 system-ui,
@@ -58,17 +58,17 @@
 
   @media (prefers-color-scheme: dark) {
     .userscript-root {
-      --background: #171717;
-      --foreground: #f0f0f0;
-      --primary: #f0f0f0;
-      --primary-foreground: #171717;
-      --secondary: #2b2b2b;
-      --destructive: #ff6c7d;
-      --border: #383838;
-      --input: #808080;
-      --ring: #9cb6ff;
+      --background: var(--userscript-ui-background, #171717);
+      --foreground: var(--userscript-ui-foreground, #f0f0f0);
+      --primary: var(--userscript-ui-primary, #f0f0f0);
+      --primary-foreground: var(--userscript-ui-primary-foreground, #171717);
+      --secondary: var(--userscript-ui-secondary, #2b2b2b);
+      --destructive: var(--userscript-ui-destructive, #ff6c7d);
+      --border: var(--userscript-ui-border, #383838);
+      --input: var(--userscript-ui-input, #808080);
+      --ring: var(--userscript-ui-ring, #9cb6ff);
 
-      color-scheme: dark;
+      color-scheme: var(--userscript-ui-scheme, dark);
     }
   }
 }
