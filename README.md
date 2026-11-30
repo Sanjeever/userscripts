@@ -43,14 +43,14 @@ Add a shadcn/ui component to the shared package with `pnpm dlx shadcn@4.23.1 add
 
 ## Release
 
-Increase the package version of each script that changed at runtime, including changes from shared packages. Once the changes are on `main` and `pnpm check` passes, tag the commit and push the tag.
+Increase the package version of each script that changed at runtime, including changes from shared packages. Write `docs/releases/<version>.md` for the repository tag, with English first and Simplified Chinese second. List user-facing changes by script and include each script's version. Commit the notes with the version changes. Once the commit is on `main` and `pnpm check` passes, tag the commit and push the tag.
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
+git tag -a v1.0.0 -m "Release v1.0.0"
+git push origin v1.0.0
 ```
 
-GitHub Actions builds every script and publishes a single GitHub Release with every `.user.js` and `.meta.js` pair. The repository tag identifies the set of assets. Tampermonkey checks each script's own `@version` via its `.meta.js` URL and downloads a new `.user.js` when an update is available. The first release should be checked in Tampermonkey from its GitHub download URL. Check the update path once a second script version is available.
+GitHub Actions requires a non-empty notes file in the tagged commit and uses it as the Release body. Every `.user.js` and `.meta.js` pair is included to keep download links available. The repository tag identifies the set of assets. Tampermonkey checks each script's own `@version` via its `.meta.js` URL and downloads a new `.user.js` when an update is available. Check first installation from the GitHub download URL and check the update path once a newer script version is available.
 
 ## License
 

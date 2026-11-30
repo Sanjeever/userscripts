@@ -10,4 +10,5 @@
 - 参考 Refero Styles，复用 `packages/ui` 中的设计变量和 shadcn/ui 组件。脚本样式和 UI Portal 留在脚本自己的 Shadow DOM 内。
 - 根据实际用途设置 `@match` 和 GM 权限。使用 Tampermonkey 存储 API 持久化脚本偏好，使用 Zustand 管理响应式状态。
 - 提交 PR 或打发布标签前运行 `pnpm check`。脚本运行行为有变化时提高该脚本的包版本，共享包带来的运行变化也包括在内。
+- 打 `v<version>` 标签前，将 `docs/releases/<version>.md` 和脚本版本变更一并提交。按脚本记录用户能感知的变化，同一文件中英文在前、简体中文在后。GitHub Actions 使用标签对应的日志作为 Release 正文。
 - 每个稳定 GitHub Release 都要附上全部已发布脚本的产物对。参见 [发布流程](README.zh-CN.md#发布)。

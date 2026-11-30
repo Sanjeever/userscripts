@@ -43,14 +43,14 @@ pnpm check
 
 ## 发布
 
-提高所有运行行为有变化的脚本的包版本，包括共享包引入的变化。变更进入 `main` 且 `pnpm check` 通过后，为该提交打标签并推送标签。
+提高所有运行行为有变化的脚本的包版本，包括共享包引入的变化。为仓库标签编写 `docs/releases/<version>.md`，英文在前、简体中文在后。按脚本记录用户能感知的变化，并标注各脚本的版本。日志和版本变更一起提交。该提交进入 `main` 且 `pnpm check` 通过后，打标签并推送标签。
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
+git tag -a v1.0.0 -m "Release v1.0.0"
+git push origin v1.0.0
 ```
 
-GitHub Actions 会构建全部脚本，并在同一个 GitHub Release 中上传每个脚本的 `.user.js` 和 `.meta.js`。仓库标签标识整组产物。Tampermonkey 通过各脚本的 `.meta.js` 检查其独立的 `@version`，发现新版本后下载 `.user.js`。首发后通过 GitHub 下载链接在 Tampermonkey 中验证安装。第二个脚本版本发布后，再验证自动更新。
+GitHub Actions 校验标签所指提交中的日志文件，并使用其正文创建 Release。每次发布都附带全部脚本的 `.user.js` 和 `.meta.js`，以保持下载地址可用。仓库标签标识整组产物。Tampermonkey 通过各脚本的 `.meta.js` 检查其独立的 `@version`，发现新版本后下载 `.user.js`。首发后通过 GitHub 下载链接验证安装，新版脚本发布后再验证更新。
 
 ## 许可证
 
