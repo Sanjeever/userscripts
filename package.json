@@ -17,7 +17,7 @@
     "typecheck": "pnpm --filter \"./scripts/*\" --fail-if-no-match -r typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build"
   },
   "devDependencies": {
     "oxfmt": "catalog:",
