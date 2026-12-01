@@ -134,13 +134,29 @@
     :is(
       [data-testid="tweetButtonInline"],
       button[data-slot="xds-button"][data-testid="tweetButton"]
-    ) {
+    ):not(:disabled, [aria-disabled="true"]) {
     background-color: var(--x-enhanced-classic-blue) !important;
     color: var(--x-enhanced-classic-ink) !important;
   }
 
-  & main [data-testid="tweet"],
-  & main [data-href*="/status/"] > article > article {
-    padding-block: 0.5rem !important;
+  /* The legacy article's spacing lives in its spacer and body. */
+  &
+    main
+    article[data-testid="tweet"]
+    > div
+    > div
+    > div:has(+ div [data-testid="User-Name"])
+    > div
+    > div:empty {
+    padding-block-start: 8px !important;
+  }
+
+  & main article[data-testid="tweet"] > div > div > div > div:has(> div [data-testid="User-Name"]) {
+    padding-block-end: 8px !important;
+  }
+
+  & main [data-href*="/status/"] > article[class~="py-3"],
+  & main [data-href*="/status/"] > article > article[class~="py-3"] {
+    padding-block: 8px !important;
   }
 }
