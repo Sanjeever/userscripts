@@ -3,6 +3,7 @@ import { Button } from "@userscripts/ui/components/button"
 import { useState, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 import { labels } from "./messages"
+import { Navigation, readingSections } from "./navigation"
 import { prepareReading } from "./reading"
 import { codeText, collectSnippets, markdown, type Snippet } from "./snippets"
 import pageStyles from "./page.css?inline"
@@ -21,36 +22,6 @@ function mountBefore(target: Element, content: ReactNode) {
   shadow.append(container)
   createRoot(container).render(content)
   return host
-}
-
-function CodeIndex({ snippets }: { snippets: Snippet[] }) {
-  return (
-    <details className="code-index">
-      <summary>
-        {labels.code} ({snippets.length})
-      </summary>
-      <nav aria-label={labels.code}>
-        {snippets.map((snippet, index) => (
-          <div key={index}>
-            {snippet.section && snippet.section !== snippets[index - 1]?.section && (
-              <strong>{snippet.section}</strong>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                snippet.pre.tabIndex = -1
-                snippet.pre.focus({ preventScroll: true })
-                snippet.pre.scrollIntoView({ block: "center" })
-              }}
-            >
-              {snippet.language && <small>{snippet.language} · </small>}
-              {snippet.preview}
-            </button>
-          </div>
-        ))}
-      </nav>
-    </details>
-  )
 }
 
 function Actions({ snippet }: { snippet: Snippet }) {
@@ -94,32 +65,9 @@ if (article) {
   GM_addStyle(pageStyles)
   prepareReading(article)
   const snippets = collectSnippets(article)
-  const headings = Array.from(article.querySelectorAll<HTMLElement>("h1,h2,h3,h4,h5,h6")).filter(
-    (heading) => !heading.closest(".toc,[data-csdn-duplicate-title]") && heading.textContent.trim(),
-  )
-  if (headings.length > 1) {
-    mountBefore(
-      article,
-      <details className="code-index">
-        <summary>{labels.contents}</summary>
-        <nav aria-label={labels.contents}>
-          {headings.map((heading, index) => {
-            const anchor =
-              heading.id ||
-              heading.querySelector("a[id]")?.id ||
-              heading.querySelector("a[name]")?.getAttribute("name")
-            if (!anchor) heading.id = `csdn-enhanced-section-${index}`
-            return (
-              <a key={index} href={`#${encodeURIComponent(anchor || heading.id)}`}>
-                {heading.textContent.trim()}
-              </a>
-            )
-          })}
-        </nav>
-      </details>,
-    )
-  }
-  if (snippets.length > 1) mountBefore(article, <CodeIndex snippets={snippets} />)
+  const sections = readingSections(article)
+  if (sections.length > 1 || snippets.length > 1)
+    mountBefore(article, <Navigation sections={sections} snippets={snippets} />)
   const commentTrigger = document.querySelector<HTMLElement>(".go-side-comment")
   if (commentTrigger) {
     const host = mountBefore(

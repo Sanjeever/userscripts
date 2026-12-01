@@ -22,41 +22,65 @@ summary {
   z-index: 4;
 }
 
-.code-index {
+.outline {
+  margin-block-end: 1rem;
+  color: var(--foreground);
   background: var(--background);
-  border-bottom: 1px solid var(--border);
 }
-.code-index nav {
-  max-height: min(40vh, 24rem);
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 0 8px 6px;
-}
-.code-index strong {
-  display: block;
-  margin-top: 6px;
-}
-.code-index button {
-  width: 100%;
-  min-height: 28px;
-  overflow: hidden;
-  text-align: start;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.outline button {
   cursor: pointer;
 }
-.code-index button:hover,
-.code-index button:focus-visible {
+.outline-toggle,
+.outline-switch button {
+  padding: 0.35rem 0.5rem;
+}
+#outline-body:not(.expanded) {
+  display: none;
+}
+.outline-switch {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.outline-switch [aria-pressed="true"] {
+  font-weight: 600;
+  border-bottom: 2px solid currentColor;
+}
+.outline-list {
+  overflow: auto;
+  max-height: 44vh;
+  overscroll-behavior: contain;
+}
+.outline-list :is(a, button, strong) {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  text-align: start;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.outline-list button {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.outline-list :is(a, button):hover {
   background: var(--secondary);
 }
-
-.code-index nav a {
-  display: block;
-  padding-block: 4px;
-  color: var(--foreground);
-  text-decoration: none;
-}
-.code-index nav a:hover,
-.code-index nav a:focus-visible {
-  text-decoration: underline;
+@media (min-width: 84rem) {
+  .outline {
+    position: fixed;
+    top: 3rem;
+    left: calc(50% + 26rem);
+    width: min(16rem, calc(50% - 27rem));
+  }
+  .outline-toggle {
+    display: none;
+  }
+  #outline-body:not(.expanded) {
+    display: block;
+  }
+  .outline-list {
+    max-height: calc(100dvh - 8rem);
+  }
 }
