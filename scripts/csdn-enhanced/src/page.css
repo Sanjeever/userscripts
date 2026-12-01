@@ -1,3 +1,29 @@
+.home_wrap:has(.article_content > .article) {
+  box-sizing: border-box;
+  width: min(100%, 52rem);
+  margin-inline: auto;
+}
+.home_wrap .content_box:has(> .article_content > .article) > .right_content {
+  display: none;
+}
+.home_wrap .content_box > .article_content:has(> .article) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.content_box .article_content > .article p {
+  line-height: 1.8 !important;
+  overflow-wrap: anywhere;
+}
+.article_content > .article :is(pre, table) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.article_content > .article table {
+  display: block;
+}
+
 .recommend-box,
 .passport-login-container:has(> #passportbox),
 .passport-login-tip-container,

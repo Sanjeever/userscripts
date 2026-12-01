@@ -60,12 +60,14 @@ function Actions({ snippet }: { snippet: Snippet }) {
   )
 }
 
-const article = document.querySelector<HTMLElement>("#content_views")
+const article = document.querySelector<HTMLElement>(
+  "#content_views, .content_box > .article_content > .article",
+)
 if (article) {
   GM_addStyle(pageStyles)
   prepareReading(article)
-  const snippets = collectSnippets(article)
   const sections = readingSections(article)
+  const snippets = collectSnippets(article)
   if (sections.length > 1 || snippets.length > 1)
     mountBefore(article, <Navigation sections={sections} snippets={snippets} />)
   const commentTrigger = document.querySelector<HTMLElement>(".go-side-comment")

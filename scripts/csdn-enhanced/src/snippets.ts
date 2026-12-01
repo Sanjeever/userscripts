@@ -9,7 +9,7 @@ export interface Snippet {
 export function codeText(pre: HTMLPreElement) {
   const source = (pre.querySelector(":scope > code") ?? pre).cloneNode(true) as HTMLElement
   for (const extra of source.querySelectorAll(
-    ".pre-numbering,.line-numbers-rows,.opt-box,.hljs-ln-numbers",
+    ".pre-numbering,.line-numbers-rows,.opt-box,.hljs-ln-numbers,.hide-preCode-box",
   ))
     extra.remove()
   const lines = source.querySelectorAll(".hljs-ln-code, ol.linenums > li")
@@ -52,7 +52,10 @@ export function markdown(snippet: Snippet) {
   )
   const url = new URL(location.pathname, location.origin)
   url.hash = snippet.anchor
-  const title = document.querySelector("h1")?.textContent.trim() || document.title
+  const title =
+    document
+      .querySelector("#article-header-box h1, .article_content > .title")
+      ?.textContent.trim() || document.title
   const label = [title, snippet.section]
     .filter(Boolean)
     .join(" · ")

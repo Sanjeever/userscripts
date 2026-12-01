@@ -10,6 +10,6 @@ export default defineUserscript({
     "zh-CN": "净化 CSDN 文章，按章节浏览代码，一键复制代码或带出处的 Markdown。",
   },
   icon: { file: new URL("./icon.svg", import.meta.url), type: "image/svg+xml" },
-  match: ["https://blog.csdn.net/*/article/details/*"],
+  match: ["https://blog.csdn.net/*/article/details/*", "https://www.csdn.net/article/*"],
   grant: ["GM_addStyle"],
 })
