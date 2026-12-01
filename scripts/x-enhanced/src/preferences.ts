@@ -15,29 +15,26 @@ export const defaults = {
 }
 
 export type Preferences = typeof defaults
-type PreferenceKey = keyof Preferences
+export type PreferenceKey = keyof Preferences
 const keys = Object.keys(defaults) as PreferenceKey[]
-const storageKey = "preferences"
 
-function readPreferences(value: unknown): Preferences {
-  const preferences = { ...defaults }
-  if (!value || typeof value !== "object") return preferences
-
-  const saved = value as Partial<Preferences>
-  for (const key of keys) {
-    if (typeof saved[key] === "boolean") preferences[key] = saved[key]
-  }
-  return preferences
+function readPreference(key: PreferenceKey, value: unknown) {
+  return typeof value === "boolean" ? value : defaults[key]
 }
 
-export const preferences = createStore<Preferences>(() => readPreferences(GM_getValue(storageKey)))
+export const preferences = createStore<Preferences>(() => {
+  const saved = { ...defaults }
+  for (const key of keys) saved[key] = readPreference(key, GM_getValue(key))
+  return saved
+})
 
 export function setPreference(key: PreferenceKey, enabled: boolean) {
-  const next = { ...readPreferences(GM_getValue(storageKey)), [key]: enabled }
-  GM_setValue(storageKey, next)
-  preferences.setState(next)
+  GM_setValue(key, enabled)
+  preferences.setState({ [key]: enabled })
 }
 
-GM_addValueChangeListener(storageKey, (_key, _old, value, remote) => {
-  if (remote) preferences.setState(readPreferences(value))
-})
+for (const key of keys) {
+  GM_addValueChangeListener(key, (_key, _old, value, remote) => {
+    if (remote) preferences.setState({ [key]: readPreference(key, value) })
+  })
+}

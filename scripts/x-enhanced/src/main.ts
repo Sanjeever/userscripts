@@ -1,6 +1,8 @@
-import { GM_addStyle, monkeyWindow } from "$"
+import { GM_addStyle, GM_registerMenuCommand, monkeyWindow } from "$"
 import pageCss from "./page.css?raw"
 import { preferences } from "./preferences"
+import { copy } from "./messages"
+import { openSettings } from "./settings"
 import { startTimeline } from "./timeline"
 
 GM_addStyle(pageCss)
@@ -24,3 +26,4 @@ function applyPreferences() {
 applyPreferences()
 preferences.subscribe(applyPreferences)
 monkeyWindow.addEventListener("urlchange", updateTimeline)
+GM_registerMenuCommand(copy.settings, openSettings)

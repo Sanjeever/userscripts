@@ -19,6 +19,7 @@ export default defineUserscript({
     "GM_getValue",
     "GM_setValue",
     "GM_addValueChangeListener",
+    "GM_registerMenuCommand",
     "window.onurlchange",
   ],
   entry: "src/main.ts",

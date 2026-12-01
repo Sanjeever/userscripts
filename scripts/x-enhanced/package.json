@@ -10,11 +10,18 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@userscripts/core": "workspace:*",
+    "@userscripts/ui": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "zustand": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "@userscripts/config": "workspace:*",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plugin-monkey": "catalog:"

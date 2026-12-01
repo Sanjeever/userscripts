@@ -408,6 +408,18 @@ importers:
 
   scripts/x-enhanced:
     dependencies:
+      '@userscripts/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@userscripts/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
       zustand:
         specifier: 'catalog:'
         version: 5.1.0(@types/react@19.3.3)(react@19.3.1)
@@ -415,9 +427,18 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.4
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
       '@userscripts/config':
         specifier: workspace:*
         version: link:../../packages/config
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.3.5
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

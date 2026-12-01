@@ -1,0 +1,25 @@
+@import "tailwindcss" source(none);
+@import "@userscripts/ui/theme.css";
+
+@source ".";
+@source "../../../packages/ui/src";
+
+.userscript-root {
+  --x-enhanced-backdrop: rgb(0 0 0 / 45%);
+}
+
+.settings-dialog {
+  width: min(27rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  font: inherit;
+}
+
+.settings-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.settings-dialog::backdrop {
+  background: var(--x-enhanced-backdrop);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
