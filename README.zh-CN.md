@@ -8,6 +8,7 @@
 
 | 脚本 | 适用网站 | 下载 |
 | --- | --- | --- |
+| CSDN 增强 | CSDN 博客文章 | [`csdn-enhanced.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/csdn-enhanced.user.js) |
 | [DOM 截图](scripts/dom-screenshot/README.zh-CN.md) | HTTPS 网页 | [`dom-screenshot.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js) |
 | [显示密码](scripts/show-password/README.zh-CN.md) | HTTPS 网页 | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | 脚本设置示例 | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |

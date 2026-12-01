@@ -8,6 +8,7 @@ A collection of personal Tampermonkey scripts. Each script installs and updates 
 
 | Script | Target | Download |
 | --- | --- | --- |
+| CSDN Enhanced | CSDN blog articles | [`csdn-enhanced.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/csdn-enhanced.user.js) |
 | [DOM Screenshot](scripts/dom-screenshot/README.md) | HTTPS pages | [`dom-screenshot.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js) |
 | [Show Password](scripts/show-password/README.md) | HTTPS pages | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | Starter Panel | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
