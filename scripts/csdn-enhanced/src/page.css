@@ -29,10 +29,11 @@
 #mainBox > aside,
 #simple-sticky-userbar,
 .simple-ad-bg,
+.simple-ad-slot,
 .simple-blue-card,
 .simple-recommend,
 #simple-article-nav,
-.article-aside-container > .sidebar,
+.article-aside-container,
 #article-header-box
   :is(
     .simple-moyan-member-wrap,
@@ -51,7 +52,7 @@
   display: none !important;
 }
 
-body:has(#content_views) {
+html body:has(#csdn-main-father-root #content_views) {
   min-width: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
@@ -68,6 +69,17 @@ body:has(#content_views) {
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
+  overflow: visible !important;
+}
+
+#content_views :is(.new-words-blog, .words-blog)[data-tit] {
+  color: inherit !important;
+  background: none !important;
+  text-decoration: none !important;
+  pointer-events: none;
+}
+#content_views :is(.new-words-blog, .words-blog)[data-tit] i {
+  display: none !important;
 }
 
 #mainBox > main {

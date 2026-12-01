@@ -92,19 +92,41 @@ const article = document.querySelector<HTMLElement>("#content_views")
 if (article) {
   GM_addStyle(pageStyles)
   const snippets = collectSnippets(article)
-  if (snippets.length > 1) {
-    const host = mountBefore(article, <CodeIndex snippets={snippets} />)
-    const directory = document.querySelector<HTMLElement>(".toc-box")
-    if (directory) {
-      const place = () => {
-        const target =
-          directory.getBoundingClientRect().width && window.innerWidth >= 1000 ? directory : article
-        if (host.nextElementSibling !== target) target.before(host)
-      }
-      place()
-      new ResizeObserver(place).observe(directory)
-      matchMedia("(min-width: 1000px)").addEventListener("change", place)
-    }
+  const headings = Array.from(article.querySelectorAll<HTMLElement>("h1,h2,h3,h4,h5,h6")).filter(
+    (heading) => !heading.closest(".toc") && heading.textContent.trim(),
+  )
+  if (headings.length > 1) {
+    mountBefore(
+      article,
+      <details className="code-index">
+        <summary>{labels.contents}</summary>
+        <nav aria-label={labels.contents}>
+          {headings.map((heading, index) => {
+            const anchor =
+              heading.id ||
+              heading.querySelector("a[id]")?.id ||
+              heading.querySelector("a[name]")?.getAttribute("name")
+            if (!anchor) heading.id = `csdn-enhanced-section-${index}`
+            return (
+              <a key={index} href={`#${encodeURIComponent(anchor || heading.id)}`}>
+                {heading.textContent.trim()}
+              </a>
+            )
+          })}
+        </nav>
+      </details>,
+    )
+  }
+  if (snippets.length > 1) mountBefore(article, <CodeIndex snippets={snippets} />)
+  const commentTrigger = document.querySelector<HTMLElement>(".go-side-comment")
+  if (commentTrigger) {
+    const host = mountBefore(
+      article,
+      <Button variant="outline" size="sm" onClick={() => commentTrigger.click()}>
+        {labels.comments}
+      </Button>,
+    )
+    article.after(host)
   }
   for (const snippet of snippets) {
     snippet.pre.querySelector('code[onclick*="mdcp.signin"]')?.removeAttribute("onclick")

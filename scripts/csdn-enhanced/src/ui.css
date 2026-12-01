@@ -49,3 +49,14 @@ summary {
 .code-index button:focus-visible {
   background: var(--secondary);
 }
+
+.code-index nav a {
+  display: block;
+  padding-block: 4px;
+  color: var(--foreground);
+  text-decoration: none;
+}
+.code-index nav a:hover,
+.code-index nav a:focus-visible {
+  text-decoration: underline;
+}

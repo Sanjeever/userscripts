@@ -7,6 +7,8 @@ const en = {
   ok: "Copied",
   error: "Copy failed",
   code: "Code",
+  contents: "Contents",
+  comments: "View comments",
 }
 const messages: Translations<typeof en> = {
   en,
@@ -17,6 +19,8 @@ const messages: Translations<typeof en> = {
     ok: "已复制",
     error: "复制失败",
     code: "代码",
+    contents: "文章目录",
+    comments: "查看评论",
   },
 }
 export const labels = messages[navigator.language.toLowerCase().startsWith("zh") ? "zh-CN" : "en"]
