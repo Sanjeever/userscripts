@@ -14,7 +14,7 @@ export const defaults = {
   hidePremium: true,
   hideFollowSuggestions: true,
   hideViews: true,
-  hideEngagementCounts: true,
+  hideEngagementCounts: false,
   wideTimeline: true,
   classicStyle: false,
 }
