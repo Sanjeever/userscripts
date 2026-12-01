@@ -19,6 +19,37 @@ function mountBefore(target: Element, content: ReactNode) {
   container.className = "userscript-root"
   shadow.append(container)
   createRoot(container).render(content)
+  return host
+}
+
+function CodeIndex({ snippets }: { snippets: Snippet[] }) {
+  return (
+    <details className="code-index">
+      <summary>
+        {labels.code} ({snippets.length})
+      </summary>
+      <nav aria-label={labels.code}>
+        {snippets.map((snippet, index) => (
+          <div key={index}>
+            {snippet.section && snippet.section !== snippets[index - 1]?.section && (
+              <strong>{snippet.section}</strong>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                snippet.pre.tabIndex = -1
+                snippet.pre.focus({ preventScroll: true })
+                snippet.pre.scrollIntoView({ block: "center" })
+              }}
+            >
+              {snippet.language && <small>{snippet.language} · </small>}
+              {snippet.preview}
+            </button>
+          </div>
+        ))}
+      </nav>
+    </details>
+  )
 }
 
 function Actions({ snippet }: { snippet: Snippet }) {
@@ -61,6 +92,20 @@ const article = document.querySelector<HTMLElement>("#content_views")
 if (article) {
   GM_addStyle(pageStyles)
   const snippets = collectSnippets(article)
+  if (snippets.length > 1) {
+    const host = mountBefore(article, <CodeIndex snippets={snippets} />)
+    const directory = document.querySelector<HTMLElement>(".toc-box")
+    if (directory) {
+      const place = () => {
+        const target =
+          directory.getBoundingClientRect().width && window.innerWidth >= 1000 ? directory : article
+        if (host.nextElementSibling !== target) target.before(host)
+      }
+      place()
+      new ResizeObserver(place).observe(directory)
+      matchMedia("(min-width: 1000px)").addEventListener("change", place)
+    }
+  }
   for (const snippet of snippets) {
     snippet.pre.querySelector('code[onclick*="mdcp.signin"]')?.removeAttribute("onclick")
     snippet.pre.dataset.csdnEnhanced = ""

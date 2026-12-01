@@ -14,3 +14,11 @@
 #content_views pre[data-csdn-enhanced] > .opt-box {
   display: none !important;
 }
+
+#content_views pre[data-csdn-enhanced].set-code-hide {
+  height: auto !important;
+  max-height: none !important;
+}
+#content_views pre[data-csdn-enhanced] > .hide-preCode-box {
+  display: none !important;
+}

@@ -21,3 +21,31 @@ summary {
   inset: 100% 0 auto auto;
   z-index: 4;
 }
+
+.code-index {
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+.code-index nav {
+  max-height: min(40vh, 24rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 8px 6px;
+}
+.code-index strong {
+  display: block;
+  margin-top: 6px;
+}
+.code-index button {
+  width: 100%;
+  min-height: 28px;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.code-index button:hover,
+.code-index button:focus-visible {
+  background: var(--secondary);
+}
