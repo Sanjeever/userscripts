@@ -1,10 +1,12 @@
+import { createAuthorMatcher, readPostAuthor } from "./author-filter"
 import type { Preferences } from "./preferences"
 
 const hiddenTab = "data-x-enhanced-for-you"
 const postKind = "data-x-enhanced-post"
+const filteredAuthor = "data-x-enhanced-filtered-author"
 const followSuggestions = "data-x-enhanced-follow-suggestions"
 const cell = '[data-testid="cellInnerDiv"]'
-const candidate = `${cell}, [data-href]:has(> article), article[data-testid="tweet"], [${postKind}]`
+const candidate = `${cell}, [data-href]:has(> article), article[data-testid="tweet"], [${postKind}], [${filteredAuthor}]`
 const legacyQuote = /^(?:quote|quote tweet|quoted post|引用|引用推文|引用帖子|引用貼文)$/iu
 const suggestionHeading = /^(?:who to follow|推荐关注|为你推荐关注|推薦關注|跟隨誰)$/iu
 const legacyRepost =
@@ -91,6 +93,7 @@ export function startTimeline(readPreferences: () => Preferences) {
   let concealedTab: HTMLElement | undefined
   let tabsChanged = true
   let frame = 0
+  let matchesAuthor: ReturnType<typeof createAuthorMatcher>
 
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update)
@@ -161,6 +164,12 @@ export function startTimeline(readPreferences: () => Preferences) {
       if (options.hideFollowSuggestions) {
         row.toggleAttribute(followSuggestions, isFollowSuggestion(row))
       }
+      if (matchesAuthor) {
+        const author = readPostAuthor(row)
+        row.toggleAttribute(filteredAuthor, !!author && matchesAuthor(author))
+      } else {
+        row.removeAttribute(filteredAuthor)
+      }
     }
     rows.clear()
   }
@@ -171,8 +180,10 @@ export function startTimeline(readPreferences: () => Preferences) {
       return
     }
     const options = readPreferences()
-    const classify = options.hideReposts || options.hideQuotes || options.hideFollowSuggestions
-    for (const { target, addedNodes } of records) {
+    const classify =
+      matchesAuthor || options.hideReposts || options.hideQuotes || options.hideFollowSuggestions
+    for (const { target, addedNodes, attributeName } of records) {
+      if (!matchesAuthor && (attributeName === "href" || attributeName === "alt")) continue
       const element = target instanceof Element ? target : target.parentElement
       if (!element || !column.contains(element)) continue
 
@@ -197,15 +208,18 @@ export function startTimeline(readPreferences: () => Preferences) {
     characterData: true,
     attributes: true,
     attributeFilter: [
+      "alt",
       "aria-selected",
       "data-href",
       "data-icon",
       "data-pinned-timeline",
       "data-slot",
+      "href",
     ],
   })
   return () => {
     if (frame) cancelAnimationFrame(frame)
+    matchesAuthor = createAuthorMatcher(readPreferences())
     tabsChanged = true
     attemptedTab = undefined
     if (column) addCandidates(column, rows)

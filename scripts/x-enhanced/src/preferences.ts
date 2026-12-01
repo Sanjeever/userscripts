@@ -5,6 +5,11 @@ export const defaults = {
   followingOnly: true,
   hideReposts: true,
   hideQuotes: true,
+  filterAuthors: false,
+  authorPresetMtf: false,
+  authorPresetTransWoman: false,
+  authorPresetChinese: false,
+  authorPresetTransFlag: false,
   hideGrok: true,
   hidePremium: true,
   hideFollowSuggestions: true,
@@ -14,18 +19,22 @@ export const defaults = {
   classicStyle: false,
 }
 
-export type Preferences = typeof defaults
-export type PreferenceKey = keyof Preferences
+export type Preferences = typeof defaults & { authorRules: string }
+export type PreferenceKey = keyof typeof defaults
 const keys = Object.keys(defaults) as PreferenceKey[]
 
 function readPreference(key: PreferenceKey, value: unknown) {
   return typeof value === "boolean" ? value : defaults[key]
 }
 
+function readAuthorRules(value: unknown) {
+  return typeof value === "string" ? value : ""
+}
+
 export const preferences = createStore<Preferences>(() => {
   const saved = { ...defaults }
   for (const key of keys) saved[key] = readPreference(key, GM_getValue(key))
-  return saved
+  return { ...saved, authorRules: readAuthorRules(GM_getValue("authorRules")) }
 })
 
 export function setPreference(key: PreferenceKey, enabled: boolean) {
@@ -33,8 +42,17 @@ export function setPreference(key: PreferenceKey, enabled: boolean) {
   preferences.setState({ [key]: enabled })
 }
 
+export function setAuthorRules(authorRules: string) {
+  GM_setValue("authorRules", authorRules)
+  preferences.setState({ authorRules })
+}
+
 for (const key of keys) {
   GM_addValueChangeListener(key, (_key, _old, value, remote) => {
     if (remote) preferences.setState({ [key]: readPreference(key, value) })
   })
 }
+
+GM_addValueChangeListener("authorRules", (_key, _old, value, remote) => {
+  if (remote) preferences.setState({ authorRules: readAuthorRules(value) })
+})

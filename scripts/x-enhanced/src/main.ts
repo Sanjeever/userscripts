@@ -1,4 +1,5 @@
 import { GM_addStyle, GM_registerMenuCommand, monkeyWindow } from "$"
+import { authorPresetKeys } from "./author-filter"
 import { copy } from "./messages"
 import pageCss from "./page.css?raw"
 import { preferences } from "./preferences"
@@ -12,6 +13,7 @@ function applyPreferences(options = preferences.getState()) {
   const root = document.documentElement
   root.toggleAttribute("data-x-enhanced-hide-reposts", options.hideReposts)
   root.toggleAttribute("data-x-enhanced-hide-quotes", options.hideQuotes)
+  root.toggleAttribute("data-x-enhanced-filter-authors", options.filterAuthors)
   root.toggleAttribute("data-x-enhanced-hide-grok", options.hideGrok)
   root.toggleAttribute("data-x-enhanced-hide-premium", options.hidePremium)
   root.toggleAttribute("data-x-enhanced-hide-suggestions", options.hideFollowSuggestions)
@@ -29,7 +31,10 @@ preferences.subscribe((options, previous) => {
     options.followingOnly !== previous.followingOnly ||
     options.hideReposts !== previous.hideReposts ||
     options.hideQuotes !== previous.hideQuotes ||
-    options.hideFollowSuggestions !== previous.hideFollowSuggestions
+    options.hideFollowSuggestions !== previous.hideFollowSuggestions ||
+    options.filterAuthors !== previous.filterAuthors ||
+    options.authorRules !== previous.authorRules ||
+    authorPresetKeys.some((key) => options[key] !== previous[key])
   ) {
     updateTimeline()
   }

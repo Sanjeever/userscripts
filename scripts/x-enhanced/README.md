@@ -6,11 +6,14 @@ A Tampermonkey script for reading the Following timeline on desktop X.
 
 - Open Following on Home and hide For you once Following is active.
 - Hide reposts and quote posts on Home with independent switches.
+- Hide posts on Home by exact `@username` or display name keyword. Author filtering is off by default.
 - Hide Grok, Premium promotions, and follow suggestions in supported parts of the interface.
 - Hide view counts and visible interaction counts. Reply, repost, like, and bookmark buttons remain available.
 - Widen the Home timeline on large screens. The optional classic styling uses blue accents and tighter spacing.
 
 Open **X Enhanced settings** in the Tampermonkey menu. Changes apply immediately and persist across tabs. Classic styling is off by default.
+
+Turn on **Filter by author**, enter one custom rule per line, and select **Save rules**. Display name rules match text without regard to case. Filtering runs in the browser and uses the original post author for reposts and the quoting author for quote posts.
 
 ## Local installation
 
