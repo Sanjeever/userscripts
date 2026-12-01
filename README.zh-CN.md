@@ -6,7 +6,7 @@
 
 ## 安装
 
-**用户脚本合集（All in One）** 在 HTTPS 网页上提供 DOM 截图和显示密码，并在匹配页面启用 CSDN、X 和知乎增强。本地试用时，运行 `pnpm install` 和 `pnpm --filter @userscripts/all-in-one build`，再将 `scripts/all-in-one/dist/all-in-one.user.js` 导入 Tampermonkey。
+[安装用户脚本合集（All in One）](https://github.com/Sanjeever/userscripts/releases/latest/download/all-in-one.user.js)，即可在 HTTPS 网页上使用 DOM 截图和显示密码，并在匹配页面启用 CSDN、X 和知乎增强。
 
 从独立版切换时，请停用已安装的同功能脚本，并刷新已打开的标签页。合集单独保存偏好设置。脚本设置示例供开发参考，可以单独安装。
 

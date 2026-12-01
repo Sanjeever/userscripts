@@ -6,7 +6,7 @@ A collection of personal Tampermonkey scripts, available together or individuall
 
 ## Install
 
-**All in One** includes DOM Screenshot and Show Password on HTTPS pages and enables the CSDN, X, and Zhihu enhancements on matching pages. To try it locally, run `pnpm install` and `pnpm --filter @userscripts/all-in-one build`, then import `scripts/all-in-one/dist/all-in-one.user.js` into Tampermonkey.
+[Install All in One](https://github.com/Sanjeever/userscripts/releases/latest/download/all-in-one.user.js) to use DOM Screenshot and Show Password on HTTPS pages and enable the CSDN, X, and Zhihu enhancements on matching pages.
 
 If you switch from individual scripts, disable their copies and reload open tabs. The combined script has its own preferences. Starter Panel is a development example available separately.
 
