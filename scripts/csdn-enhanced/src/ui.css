@@ -84,3 +84,30 @@ summary {
     max-height: calc(100dvh - 8rem);
   }
 }
+
+.actions {
+  background: #282c34;
+  color: #d5dae3;
+  padding-inline: 0.5rem;
+  border-radius: 5px 5px 0 0;
+}
+.actions > button:hover,
+.actions summary:hover {
+  background: #383e49;
+  color: white;
+}
+.actions summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+}
+.actions summary::-webkit-details-marker {
+  display: none;
+}
+.comment-action {
+  margin-block: 1.25rem 0.75rem;
+}
+.actions > button {
+  color: inherit;
+}

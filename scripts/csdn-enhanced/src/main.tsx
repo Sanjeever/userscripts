@@ -41,7 +41,7 @@ function Actions({ snippet }: { snippet: Snippet }) {
         {labels.copy}
       </Button>
       <details>
-        <summary aria-label={labels.more}>···</summary>
+        <summary aria-label={labels.more}>…</summary>
         <Button
           type="button"
           size="sm"
@@ -72,7 +72,12 @@ if (article) {
   if (commentTrigger) {
     const host = mountBefore(
       article,
-      <Button variant="outline" size="sm" onClick={() => commentTrigger.click()}>
+      <Button
+        className="comment-action"
+        variant="outline"
+        size="sm"
+        onClick={() => commentTrigger.click()}
+      >
         {labels.comments}
       </Button>,
     )

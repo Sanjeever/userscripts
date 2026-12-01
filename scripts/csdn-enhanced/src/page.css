@@ -148,9 +148,20 @@ html body:has(#csdn-main-father-root #content_views) {
   display: none !important;
 }
 #article-header-box .simple-meta-text,
-#mainBox .simple-article-license {
+#mainBox .simple-article-license__detail,
+#mainBox .simple-article-license__detail a {
   color: #62666b !important;
 }
 #mainBox .simple-article-meta {
   padding-block-start: 1rem;
+}
+
+#content_views pre[data-csdn-enhanced] {
+  margin-top: 0 !important;
+  padding-top: 0.375rem !important;
+  border-start-start-radius: 0 !important;
+  border-start-end-radius: 0 !important;
+}
+#content_views pre[data-csdn-enhanced] > .pre-numbering {
+  top: 0.375rem !important;
 }
