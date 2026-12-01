@@ -1,0 +1,23 @@
+@import "tailwindcss" source(none);
+@import "@userscripts/ui/theme.css";
+@source ".";
+@source "../../../packages/ui/src";
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  position: relative;
+  background: var(--background);
+}
+summary {
+  cursor: pointer;
+  min-block-size: 28px;
+  padding: 3px 8px;
+}
+.actions details button {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  z-index: 4;
+}

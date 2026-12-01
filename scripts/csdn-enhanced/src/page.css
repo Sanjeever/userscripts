@@ -10,3 +10,7 @@
 #content_views pre code {
   user-select: text !important;
 }
+
+#content_views pre[data-csdn-enhanced] > .opt-box {
+  display: none !important;
+}
