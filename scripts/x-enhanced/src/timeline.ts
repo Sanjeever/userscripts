@@ -8,7 +8,7 @@ const candidate = `${cell}, [data-href]:has(> article), article[data-testid="twe
 const legacyQuote = /^(?:quote|quote tweet|quoted post|引用|引用推文|引用帖子|引用貼文)$/iu
 const suggestionHeading = /^(?:who to follow|推荐关注|为你推荐关注|推薦關注|跟隨誰)$/iu
 const legacyRepost =
-  /(?:\b(?:reposted|retweeted)$|(?:转发了?|已转发|轉發了?|已轉發)(?:这条推文|此貼文)?$)/iu
+  /(?:\b(?:reposted|retweeted)|已?(?:转发|转帖|轉發|轉貼|轉推)(?:了|过|過)?(?:这条推文|此貼文)?)$/iu
 
 function getTimelineTabs(main: HTMLElement) {
   const tablists = main.querySelectorAll<HTMLElement>('[role="tablist"]')
