@@ -11,6 +11,7 @@
     "dev:dom-screenshot": "pnpm --filter @userscripts/dom-screenshot dev",
     "dev:show-password": "pnpm --filter @userscripts/show-password dev",
     "dev:starter-panel": "pnpm --filter @userscripts/starter-panel dev",
+    "dev:x-enhanced": "pnpm --filter @userscripts/x-enhanced dev",
     "dev:zhihu-enhanced": "pnpm --filter @userscripts/zhihu-enhanced dev",
     "lint": "oxlint",
     "format": "oxfmt --write",

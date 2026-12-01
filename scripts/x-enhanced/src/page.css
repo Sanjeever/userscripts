@@ -1,0 +1,6 @@
+[data-x-enhanced-home] [data-x-enhanced-for-you],
+[data-x-enhanced-home] [role="tablist"] > div:has(> [data-x-enhanced-for-you]),
+[data-x-enhanced-home][data-x-enhanced-hide-reposts] [data-x-enhanced-post~="repost"],
+[data-x-enhanced-home][data-x-enhanced-hide-quotes] [data-x-enhanced-post~="quote"] {
+  display: none !important;
+}
