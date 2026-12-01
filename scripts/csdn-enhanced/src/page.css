@@ -122,3 +122,35 @@ html body:has(#csdn-main-father-root #content_views) {
   max-inline-size: 100%;
   overflow-x: auto;
 }
+
+#content_views [data-csdn-duplicate-title] {
+  position: relative;
+  block-size: 0 !important;
+  overflow: clip;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+#article-header-box .simple-article-info {
+  display: flex !important;
+  flex-flow: row wrap !important;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block-end: 1rem;
+}
+#article-header-box .simple-article-info > :is(.simple-author-row, .simple-meta-row) {
+  order: initial;
+  width: auto !important;
+  flex: 0 1 auto;
+  margin: 0;
+}
+#article-header-box .simple-author-details {
+  display: none !important;
+}
+#article-header-box .simple-meta-text,
+#mainBox .simple-article-license {
+  color: #62666b !important;
+}
+#mainBox .simple-article-meta {
+  padding-block-start: 1rem;
+}

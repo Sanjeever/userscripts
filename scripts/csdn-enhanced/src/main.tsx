@@ -3,6 +3,7 @@ import { Button } from "@userscripts/ui/components/button"
 import { useState, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 import { labels } from "./messages"
+import { prepareReading } from "./reading"
 import { codeText, collectSnippets, markdown, type Snippet } from "./snippets"
 import pageStyles from "./page.css?inline"
 import styles from "./ui.css?inline"
@@ -91,9 +92,10 @@ function Actions({ snippet }: { snippet: Snippet }) {
 const article = document.querySelector<HTMLElement>("#content_views")
 if (article) {
   GM_addStyle(pageStyles)
+  prepareReading(article)
   const snippets = collectSnippets(article)
   const headings = Array.from(article.querySelectorAll<HTMLElement>("h1,h2,h3,h4,h5,h6")).filter(
-    (heading) => !heading.closest(".toc") && heading.textContent.trim(),
+    (heading) => !heading.closest(".toc,[data-csdn-duplicate-title]") && heading.textContent.trim(),
   )
   if (headings.length > 1) {
     mountBefore(
