@@ -2,9 +2,15 @@
 
 [English](README.md)
 
-个人 Tampermonkey 脚本集合。每个脚本可以独立安装和更新。
+个人 Tampermonkey 脚本集合，支持整套安装，也可以按需单独安装。
 
 ## 安装
+
+**用户脚本合集（All in One）** 在 HTTPS 网页上提供 DOM 截图和显示密码，并在匹配页面启用 CSDN、X 和知乎增强。本地试用时，运行 `pnpm install` 和 `pnpm --filter @userscripts/all-in-one build`，再将 `scripts/all-in-one/dist/all-in-one.user.js` 导入 Tampermonkey。
+
+从独立版切换时，请停用已安装的同功能脚本，并刷新已打开的标签页。合集单独保存偏好设置。脚本设置示例供开发参考，可以单独安装。
+
+### 按需安装
 
 | 脚本 | 适用网站 | 下载 |
 | --- | --- | --- |
@@ -27,6 +33,7 @@ pnpm install
 
 | 脚本 | 开发命令 |
 | --- | --- |
+| 用户脚本合集 | `pnpm dev:all-in-one` |
 | [CSDN 增强](scripts/csdn-enhanced/README.zh-CN.md) | `pnpm dev:csdn-enhanced` |
 | [DOM 截图](scripts/dom-screenshot/README.zh-CN.md) | `pnpm dev:dom-screenshot` |
 | 显示密码 | `pnpm dev:show-password` |

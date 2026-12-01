@@ -2,9 +2,15 @@
 
 [简体中文](README.zh-CN.md)
 
-A collection of personal Tampermonkey scripts. Each script installs and updates independently.
+A collection of personal Tampermonkey scripts, available together or individually.
 
 ## Install
+
+**All in One** includes DOM Screenshot and Show Password on HTTPS pages and enables the CSDN, X, and Zhihu enhancements on matching pages. To try it locally, run `pnpm install` and `pnpm --filter @userscripts/all-in-one build`, then import `scripts/all-in-one/dist/all-in-one.user.js` into Tampermonkey.
+
+If you switch from individual scripts, disable their copies and reload open tabs. The combined script has its own preferences. Starter Panel is a development example available separately.
+
+### Individual scripts
 
 | Script | Target | Download |
 | --- | --- | --- |
@@ -27,6 +33,7 @@ pnpm install
 
 | Script | Development command |
 | --- | --- |
+| All in One | `pnpm dev:all-in-one` |
 | [CSDN Enhanced](scripts/csdn-enhanced/README.md) | `pnpm dev:csdn-enhanced` |
 | [DOM Screenshot](scripts/dom-screenshot/README.md) | `pnpm dev:dom-screenshot` |
 | Show Password | `pnpm dev:show-password` |
