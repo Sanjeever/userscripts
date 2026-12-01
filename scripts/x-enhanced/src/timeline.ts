@@ -134,8 +134,13 @@ export function startTimeline(readPreferences: () => Preferences) {
     const options = readPreferences()
     const home = location.pathname === "/home" || location.pathname === "/"
     const main = home ? document.querySelector<HTMLElement>("main") : null
-    const next =
-      main?.querySelector<HTMLElement>('[data-testid="primaryColumn"]') ?? main ?? undefined
+    // X changes the URL while its photo viewer overlays the mounted timeline.
+    const photo = /^\/[\w]+\/status\/\d+\/photo\/\d+\/?$/u.test(location.pathname)
+    const next = main
+      ? (main.querySelector<HTMLElement>('[data-testid="primaryColumn"]') ?? main)
+      : photo && column?.isConnected
+        ? column
+        : undefined
     root.toggleAttribute("data-x-enhanced-home", !!next)
     if (next !== column) {
       column = next
@@ -176,7 +181,7 @@ export function startTimeline(readPreferences: () => Preferences) {
 
   const observer = new MutationObserver((records) => {
     if (!column?.isConnected) {
-      if (location.pathname === "/home" || location.pathname === "/") schedule()
+      if (column || location.pathname === "/home" || location.pathname === "/") schedule()
       return
     }
     const options = readPreferences()
