@@ -8,9 +8,16 @@ const updateTimeline = startTimeline(preferences.getState)
 
 function applyPreferences() {
   const root = document.documentElement
-  const { hideReposts, hideQuotes } = preferences.getState()
-  root.toggleAttribute("data-x-enhanced-hide-reposts", hideReposts)
-  root.toggleAttribute("data-x-enhanced-hide-quotes", hideQuotes)
+  const options = preferences.getState()
+  root.toggleAttribute("data-x-enhanced-hide-reposts", options.hideReposts)
+  root.toggleAttribute("data-x-enhanced-hide-quotes", options.hideQuotes)
+  root.toggleAttribute("data-x-enhanced-hide-grok", options.hideGrok)
+  root.toggleAttribute("data-x-enhanced-hide-premium", options.hidePremium)
+  root.toggleAttribute("data-x-enhanced-hide-suggestions", options.hideFollowSuggestions)
+  root.toggleAttribute("data-x-enhanced-hide-views", options.hideViews)
+  root.toggleAttribute("data-x-enhanced-hide-counts", options.hideEngagementCounts)
+  root.toggleAttribute("data-x-enhanced-wide", options.wideTimeline)
+  root.toggleAttribute("data-x-enhanced-classic", options.classicStyle)
   updateTimeline()
 }
 

@@ -2,9 +2,11 @@ import type { Preferences } from "./preferences"
 
 const hiddenTab = "data-x-enhanced-for-you"
 const postKind = "data-x-enhanced-post"
+const followSuggestions = "data-x-enhanced-follow-suggestions"
 const cell = '[data-testid="cellInnerDiv"]'
 const candidate = `${cell}, [data-href]:has(> article), article[data-testid="tweet"]`
 const legacyQuote = /^(?:quote|quote tweet|quoted post|引用|引用推文|引用帖子|引用貼文)$/iu
+const suggestionHeading = /^(?:who to follow|推荐关注|为你推荐关注|你可能喜欢|推薦關注|跟隨誰)$/iu
 const legacyRepost =
   /(?:\b(?:reposted|retweeted)$|(?:转发了?|已转发|轉發了?|已轉發)(?:这条推文|此貼文)?$)/iu
 
@@ -12,18 +14,24 @@ function getTimelineTabs(main: HTMLElement) {
   const tablists = main.querySelectorAll<HTMLElement>('[role="tablist"]')
   for (const tablist of tablists) {
     const tabs = [...tablist.querySelectorAll<HTMLElement>('[role="tab"]')]
-    const following = tabs.find(
-      (tab) =>
-        tab.dataset.pinnedTimeline === "following" ||
+    const following =
+      tabs.find((tab) => tab.dataset.pinnedTimeline === "following") ??
+      tabs.find((tab) =>
         /^(?:following|正在关注|关注|正在關注|關注|跟隨中)$/iu.test(tab.textContent.trim()),
-    )
-    const forYou = tabs.find(
-      (tab) =>
-        tab.dataset.pinnedTimeline === "for-you" ||
+      )
+    const forYou =
+      tabs.find((tab) => tab.dataset.pinnedTimeline === "for-you") ??
+      tabs.find((tab) =>
         /^(?:for you|为你推荐|為你推薦|为你|為你|推薦給你)$/iu.test(tab.textContent.trim()),
-    )
+      )
     if (following && forYou) return { tablist, following, forYou }
   }
+}
+
+function isFollowSuggestion(row: HTMLElement) {
+  if (!row.matches(cell) || row.querySelector("article")) return false
+  const heading = row.querySelector("h2, [role=heading]")
+  return !!heading && suggestionHeading.test(heading.textContent.trim())
 }
 
 function getPostKind(row: HTMLElement) {
@@ -143,12 +151,15 @@ export function startTimeline(readPreferences: () => Preferences) {
       }
     }
 
-    if (options.hideReposts || options.hideQuotes) {
-      for (const row of rows) {
-        if (!column?.contains(row)) continue
+    for (const row of rows) {
+      if (!column?.contains(row)) continue
+      if (options.hideReposts || options.hideQuotes) {
         const kind = getPostKind(row)
         if (kind) row.setAttribute(postKind, kind)
         else row.removeAttribute(postKind)
+      }
+      if (options.hideFollowSuggestions) {
+        row.toggleAttribute(followSuggestions, isFollowSuggestion(row))
       }
     }
     rows.clear()
@@ -159,7 +170,8 @@ export function startTimeline(readPreferences: () => Preferences) {
       if (location.pathname === "/home" || location.pathname === "/") schedule()
       return
     }
-    const classify = readPreferences().hideReposts || readPreferences().hideQuotes
+    const options = readPreferences()
+    const classify = options.hideReposts || options.hideQuotes || options.hideFollowSuggestions
     for (const { target, addedNodes } of records) {
       const element = target instanceof Element ? target : target.parentElement
       if (!element || !column.contains(element)) continue

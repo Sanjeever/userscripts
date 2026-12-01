@@ -4,3 +4,143 @@
 [data-x-enhanced-home][data-x-enhanced-hide-quotes] [data-x-enhanced-post~="quote"] {
   display: none !important;
 }
+
+/* Match destinations and controls inside X's UI landmarks. */
+[data-x-enhanced-hide-grok] {
+  &
+    :is(nav, [role="menu"])
+    a:is([href="/i/grok"], [href^="/i/grok?"], [href="https://x.com/i/grok"]),
+  & :is(nav, [role="menu"], article) button:has([data-icon="icon-logo-grok"]),
+  & [data-testid="GrokDrawer"],
+  & [data-slot="xds-dock-window"]:has([data-icon="icon-logo-grok"]),
+  & :is([data-testid="sidebarColumn"], main ~ aside) [role="complementary"][aria-label*="Grok"],
+  & article [data-testid^="followups_"] {
+    display: none !important;
+  }
+}
+
+[data-x-enhanced-hide-premium] {
+  &
+    :is(nav, [role="menu"])
+    a:is(
+      [href="/i/premium"],
+      [href^="/i/premium_sign_up"],
+      [href^="https://x.com/i/premium_sign_up"]
+    ),
+  & [data-testid="premium-signup-tab"],
+  &
+    :is([data-testid="sidebarColumn"], main ~ aside)
+    section:has(a:is([href^="/i/premium_sign_up"], [href^="https://x.com/i/premium_sign_up"])),
+  & [data-testid="premium-bundle-cta"] {
+    display: none !important;
+  }
+}
+
+[data-x-enhanced-hide-suggestions] {
+  &
+    :is([data-testid="sidebarColumn"], main ~ aside)
+    :is(aside, section):has(
+      :is([data-testid="UserCell"], [data-testid="userItem"], [data-who-to-follow])
+    ):not(:has(article, form, input)),
+  & :is([data-testid="sidebarColumn"], main ~ aside) [data-testid="WhoToFollow"],
+  &[data-x-enhanced-home]
+    main
+    [data-testid="cellInnerDiv"]:has(
+      :is([data-testid="UserCell"], [data-testid="WhoToFollow"], [data-who-to-follow])
+    ):not(:has(article, form, input)),
+  &[data-x-enhanced-home] main [data-who-to-follow]:not(:has(article, form, input)),
+  &[data-x-enhanced-home] main [data-x-enhanced-follow-suggestions] {
+    display: none !important;
+  }
+}
+
+[data-x-enhanced-hide-views] {
+  & article [data-testid="tweet-detail-metric-view"],
+  & article a:is([href$="/analytics"], .x-engagement-button:has(use[href="#icon-bar-chart"])),
+  & article [role="group"] > div:has(> a[href$="/analytics"]:only-child),
+  & article [aria-hidden="true"]:has(+ a[href$="/analytics"]) {
+    display: none !important;
+  }
+}
+
+[data-x-enhanced-hide-counts] {
+  &
+    article
+    :is(
+      [data-engagement-action="reply"],
+      [data-engagement-action="retweet"],
+      [data-engagement-action="like"],
+      [data-engagement-action="bookmark"]
+    )
+    :is(.x-animated-count-visual, .x-engagement-pill > span:has(.x-animated-count-visual)),
+  &
+    article
+    [role="group"]
+    button:is(
+      [data-testid="reply"],
+      [data-testid="retweet"],
+      [data-testid="unretweet"],
+      [data-testid="like"],
+      [data-testid="unlike"],
+      [data-testid="bookmark"],
+      [data-testid="removeBookmark"]
+    )
+    [data-testid="app-text-transition-container"],
+  &
+    article
+    :is(a[href$="/quotes"], a[href$="/retweets"], a[href$="/reposts"], a[href$="/likes"])
+    > [data-testid="app-text-transition-container"] {
+    display: none !important;
+  }
+}
+
+/* Keep both rails on desktop and let the native layout handle smaller windows. */
+@media (min-width: 1440px) {
+  [data-x-enhanced-home][data-x-enhanced-wide] {
+    --x-enhanced-timeline-width: 760px;
+
+    & main:has([data-testid="primaryColumn"]) > div:has([data-testid="primaryColumn"]) {
+      width: 1150px !important;
+      max-width: 100%;
+    }
+
+    & main [data-testid="primaryColumn"] {
+      max-width: var(--x-enhanced-timeline-width) !important;
+    }
+
+    & main:has(header[data-page-header]) {
+      --x-timeline-max-width: var(--x-enhanced-timeline-width) !important;
+      max-width: var(--x-enhanced-timeline-width) !important;
+      min-width: 0;
+    }
+
+    & div:has(> main:has(header[data-page-header]) + aside) {
+      grid-template-columns: minmax(0, var(--x-enhanced-timeline-width)) minmax(0, auto) !important;
+    }
+  }
+}
+
+[data-x-enhanced-home][data-x-enhanced-classic] {
+  --x-enhanced-classic-blue: #1d9bf0;
+  --x-enhanced-classic-ink: #101820;
+
+  & main [data-pinned-timeline-indicator],
+  & main [role="tab"][aria-selected="true"] > :is(span[class~="h-[3px]"], div:last-child:empty) {
+    background-color: var(--x-enhanced-classic-blue) !important;
+  }
+
+  &
+    main
+    :is(
+      [data-testid="tweetButtonInline"],
+      button[data-slot="xds-button"][data-testid="tweetButton"]
+    ) {
+    background-color: var(--x-enhanced-classic-blue) !important;
+    color: var(--x-enhanced-classic-ink) !important;
+  }
+
+  & main [data-testid="tweet"],
+  & main [data-href*="/status/"] > article > article {
+    padding-block: 0.5rem !important;
+  }
+}

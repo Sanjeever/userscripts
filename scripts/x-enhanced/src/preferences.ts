@@ -5,6 +5,13 @@ export const defaults = {
   followingOnly: true,
   hideReposts: true,
   hideQuotes: true,
+  hideGrok: true,
+  hidePremium: true,
+  hideFollowSuggestions: true,
+  hideViews: true,
+  hideEngagementCounts: true,
+  wideTimeline: true,
+  classicStyle: false,
 }
 
 export type Preferences = typeof defaults
