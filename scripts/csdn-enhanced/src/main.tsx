@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client"
 import { labels } from "./messages"
 import { Navigation, readingSections } from "./navigation"
 import { prepareReading } from "./reading"
+import { applyTheme, ThemeSelect } from "./theme"
 import { codeText, collectSnippets, markdown, type Snippet } from "./snippets"
 import pageStyles from "./page.css?inline"
 import styles from "./ui.css?inline"
@@ -64,8 +65,10 @@ const article = document.querySelector<HTMLElement>(
   "#content_views, .content_box > .article_content > .article",
 )
 if (article) {
+  applyTheme()
   GM_addStyle(pageStyles)
   prepareReading(article)
+  mountBefore(article, <ThemeSelect />)
   const sections = readingSections(article)
   const snippets = collectSnippets(article)
   if (sections.length > 1 || snippets.length > 1)

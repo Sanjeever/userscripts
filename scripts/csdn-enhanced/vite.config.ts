@@ -11,5 +11,5 @@ export default defineUserscript({
   },
   icon: { file: new URL("./icon.svg", import.meta.url), type: "image/svg+xml" },
   match: ["https://blog.csdn.net/*/article/details/*", "https://www.csdn.net/article/*"],
-  grant: ["GM_addStyle"],
+  grant: ["GM_addStyle", "GM_getValue", "GM_setValue", "GM_addValueChangeListener"],
 })

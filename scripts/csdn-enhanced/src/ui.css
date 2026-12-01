@@ -67,22 +67,18 @@ summary {
 .outline-list :is(a, button):hover {
   background: var(--secondary);
 }
-@media (min-width: 84rem) {
-  .outline {
-    position: fixed;
-    top: 3rem;
-    left: calc(50% + 26rem);
-    width: min(16rem, calc(50% - 27rem));
-  }
-  .outline-toggle {
-    display: none;
-  }
-  #outline-body:not(.expanded) {
-    display: block;
-  }
-  .outline-list {
-    max-height: calc(100dvh - 8rem);
-  }
+.theme-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+.theme-choice select {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.15rem 0.35rem;
 }
 
 .actions {
