@@ -114,7 +114,7 @@
       min-width: 0;
     }
 
-    & div:has(> main:has(header[data-page-header]) + aside) {
+    & div:has(> main + aside):has(> main header[data-page-header]) {
       grid-template-columns: minmax(0, var(--x-enhanced-timeline-width)) minmax(0, auto) !important;
     }
   }

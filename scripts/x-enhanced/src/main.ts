@@ -1,16 +1,15 @@
 import { GM_addStyle, GM_registerMenuCommand, monkeyWindow } from "$"
+import { copy } from "./messages"
 import pageCss from "./page.css?raw"
 import { preferences } from "./preferences"
-import { copy } from "./messages"
 import { openSettings } from "./settings"
 import { startTimeline } from "./timeline"
 
 GM_addStyle(pageCss)
 const updateTimeline = startTimeline(preferences.getState)
 
-function applyPreferences() {
+function applyPreferences(options = preferences.getState()) {
   const root = document.documentElement
-  const options = preferences.getState()
   root.toggleAttribute("data-x-enhanced-hide-reposts", options.hideReposts)
   root.toggleAttribute("data-x-enhanced-hide-quotes", options.hideQuotes)
   root.toggleAttribute("data-x-enhanced-hide-grok", options.hideGrok)
@@ -20,10 +19,20 @@ function applyPreferences() {
   root.toggleAttribute("data-x-enhanced-hide-counts", options.hideEngagementCounts)
   root.toggleAttribute("data-x-enhanced-wide", options.wideTimeline)
   root.toggleAttribute("data-x-enhanced-classic", options.classicStyle)
-  updateTimeline()
 }
 
 applyPreferences()
-preferences.subscribe(applyPreferences)
+updateTimeline()
+preferences.subscribe((options, previous) => {
+  applyPreferences(options)
+  if (
+    options.followingOnly !== previous.followingOnly ||
+    options.hideReposts !== previous.hideReposts ||
+    options.hideQuotes !== previous.hideQuotes ||
+    options.hideFollowSuggestions !== previous.hideFollowSuggestions
+  ) {
+    updateTimeline()
+  }
+})
 monkeyWindow.addEventListener("urlchange", updateTimeline)
 GM_registerMenuCommand(copy.settings, openSettings)
