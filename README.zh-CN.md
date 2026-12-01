@@ -11,6 +11,7 @@
 | [DOM 截图](scripts/dom-screenshot/README.zh-CN.md) | HTTPS 网页 | [`dom-screenshot.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js) |
 | [显示密码](scripts/show-password/README.zh-CN.md) | HTTPS 网页 | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | 脚本设置示例 | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
+| [X 增强](scripts/x-enhanced/README.zh-CN.md) | `x.com` | [`x-enhanced.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/x-enhanced.user.js) |
 | [知乎清爽版](scripts/zhihu-enhanced/README.zh-CN.md) | 知乎、知乎专栏 | [`zhihu-enhanced.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/zhihu-enhanced.user.js) |
 
 脚本随 [GitHub Release](https://github.com/Sanjeever/userscripts/releases) 发布后，即可使用对应的下载链接。启用 Tampermonkey 后打开 `.user.js` 链接。如果浏览器直接保存了文件，可以在 Tampermonkey 管理面板中导入。
