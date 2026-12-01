@@ -1,0 +1,20 @@
+import { defineUserscript } from "@userscripts/config/vite"
+import manifest from "./package.json" with { type: "json" }
+import { features } from "./src/features.ts"
+
+export default defineUserscript({
+  id: "all-in-one",
+  version: manifest.version,
+  name: { en: "All in One", "zh-CN": "用户脚本合集" },
+  description: {
+    en: "Use DOM Screenshot and Show Password on HTTPS pages, with enhancements for CSDN, X, and Zhihu.",
+    "zh-CN": "在 HTTPS 网页上截图和显示密码，并按网站启用 CSDN、X 和知乎增强。",
+  },
+  icon: { file: new URL("./icon.svg", import.meta.url), type: "image/svg+xml" },
+  entry: "src/main.ts",
+  match: ["https://*/*"],
+  allFrames: true,
+  runAt: "document-start",
+  grant: [...new Set(features.flatMap(({ scope }) => scope.grant ?? []))],
+  connect: [...new Set(features.flatMap(({ scope }) => scope.connect ?? []))],
+})

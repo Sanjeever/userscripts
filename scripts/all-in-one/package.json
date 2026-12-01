@@ -1,0 +1,26 @@
+{
+  "name": "@userscripts/all-in-one",
+  "version": "1.0.13",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@userscripts/csdn-enhanced": "workspace:*",
+    "@userscripts/dom-screenshot": "workspace:*",
+    "@userscripts/show-password": "workspace:*",
+    "@userscripts/x-enhanced": "workspace:*",
+    "@userscripts/zhihu-enhanced": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@userscripts/config": "workspace:*",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-monkey": "catalog:"
+  }
+}

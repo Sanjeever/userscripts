@@ -8,6 +8,7 @@
     "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
+    "dev:all-in-one": "pnpm --filter @userscripts/all-in-one dev",
     "dev:csdn-enhanced": "pnpm --filter @userscripts/csdn-enhanced dev",
     "dev:dom-screenshot": "pnpm --filter @userscripts/dom-screenshot dev",
     "dev:show-password": "pnpm --filter @userscripts/show-password dev",

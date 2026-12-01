@@ -1,5 +1,5 @@
 import { defineUserscript } from "@userscripts/config/vite"
-import { scope } from "./scope"
+import { scope } from "./scope.ts"
 import manifest from "./package.json" with { type: "json" }
 
 export default defineUserscript({

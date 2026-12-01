@@ -11,7 +11,7 @@ const licenseAsset = "bundle-licenses.md"
 export interface ScriptScope {
   match: string[]
   connect?: string[]
-  grant?: MonkeyUserScript["grant"]
+  grant?: Extract<MonkeyUserScript["grant"], unknown[]>
   runAt?: MonkeyUserScript["run-at"]
   allFrames?: boolean
 }
@@ -34,6 +34,7 @@ export function defineUserscript(script: ScriptConfig) {
   return defineConfig(({ command }) => ({
     define: { __USERSCRIPT_ID__: JSON.stringify(script.id) },
     build: {
+      rolldownOptions: { output: { codeSplitting: false } },
       license: { fileName: licenseAsset },
       minify: true,
     },
@@ -65,7 +66,7 @@ export function defineUserscript(script: ScriptConfig) {
             downloadURL: `${releaseAssets}/${fileName}`,
           }),
         },
-        build: { fileName, metaFileName, systemjs: "inline" },
+        build: { fileName, metaFileName },
       }),
       {
         name: "userscripts:license-notices",
