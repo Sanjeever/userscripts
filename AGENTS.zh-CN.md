@@ -5,6 +5,7 @@
 - 代码、注释、标识符和 Conventional Commits 提交信息使用英文。
 - 使用 pnpm workspace，通过 workspace catalog 共用依赖版本。
 - 每个可安装脚本放在 `scripts/<script-id>`，并提供根目录 `dev:<script-id>` 命令。包版本、Vite 入口、匹配规则、权限和翻译放在各自的工作区。
+- 新增供用户使用的脚本时，在 `scripts/all-in-one/src/features.ts` 中登记，复用该脚本工作区的入口和运行范围。`starter-panel` 等开发示例单独保留。修改网址匹配规则、权限、iframe 支持或启动时机时，同时验证独立版和合集的行为。
 - 使用 `@userscripts/config/vite` 构建脚本。发布后保持脚本 ID、默认 `@name`、`@namespace` 和产物文件名稳定。
 - 每个发布的脚本都要有自己的图标。将图标源文件放在脚本工作区，并在两份发布产物的 `@icon` 中嵌入 Base64 图片数据 URL。
 - 用户可见文案、无障碍标签、菜单命令和脚本元数据需要英文和简体中文。使用 `@userscripts/core/i18n` 提供的类型约束，两种语言的 Markdown 文档同步维护。
