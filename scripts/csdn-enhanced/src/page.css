@@ -1,4 +1,5 @@
 .recommend-box,
+.passport-login-container:has(> #passportbox),
 .passport-login-tip-container,
 #asideHotArticle,
 #asideNewNps,
