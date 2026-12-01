@@ -1,8 +1,10 @@
 import { defineUserscript } from "@userscripts/config/vite"
+import { scope } from "./scope"
 import manifest from "./package.json" with { type: "json" }
 
 export default defineUserscript({
   id: "dom-screenshot",
+  ...scope,
   version: manifest.version,
   name: { en: "DOM Screenshot", "zh-CN": "DOM 截图" },
   description: {
@@ -10,6 +12,4 @@ export default defineUserscript({
     "zh-CN": "截取网页元素、可见区域或框选范围，并复制或下载 PNG。",
   },
   icon: { file: new URL("./icon.svg", import.meta.url), type: "image/svg+xml" },
-  match: ["https://*/*"],
-  grant: ["GM_registerMenuCommand", "GM_getValue", "GM_setValue"],
 })

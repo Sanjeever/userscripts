@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "exports": {
+    "./entry": "./src/main.tsx",
+    "./scope": "./scope.ts"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -8,18 +8,21 @@ const repository = "https://github.com/Sanjeever/userscripts"
 const releaseAssets = `${repository}/releases/latest/download`
 const licenseAsset = "bundle-licenses.md"
 
-interface ScriptConfig {
+export interface ScriptScope {
+  match: string[]
+  connect?: string[]
+  grant?: MonkeyUserScript["grant"]
+  runAt?: MonkeyUserScript["run-at"]
+  allFrames?: boolean
+}
+
+interface ScriptConfig extends ScriptScope {
   id: string
   version: string
   name: { en: string; "zh-CN": string }
   description: { en: string; "zh-CN": string }
   icon: { file: URL; type: `image/${string}` }
-  match: string[]
-  connect?: string[]
-  grant?: MonkeyUserScript["grant"]
-  runAt?: MonkeyUserScript["run-at"]
   entry?: string
-  allFrames?: boolean
   ui?: boolean
 }
 
@@ -62,7 +65,7 @@ export function defineUserscript(script: ScriptConfig) {
             downloadURL: `${releaseAssets}/${fileName}`,
           }),
         },
-        build: { fileName, metaFileName },
+        build: { fileName, metaFileName, systemjs: "inline" },
       }),
       {
         name: "userscripts:license-notices",
