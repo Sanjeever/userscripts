@@ -306,6 +306,12 @@ importers:
       '@userscripts/zhihu-enhanced':
         specifier: workspace:*
         version: link:../zhihu-enhanced
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'

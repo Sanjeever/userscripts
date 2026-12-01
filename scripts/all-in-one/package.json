@@ -14,7 +14,9 @@
     "@userscripts/dom-screenshot": "workspace:*",
     "@userscripts/show-password": "workspace:*",
     "@userscripts/x-enhanced": "workspace:*",
-    "@userscripts/zhihu-enhanced": "workspace:*"
+    "@userscripts/zhihu-enhanced": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
