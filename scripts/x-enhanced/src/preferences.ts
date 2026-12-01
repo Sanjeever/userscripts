@@ -1,3 +1,4 @@
+import { storageKey } from "@userscripts/core/storage"
 import { GM_addValueChangeListener, GM_getValue, GM_setValue } from "$"
 import { createStore } from "zustand/vanilla"
 
@@ -23,6 +24,8 @@ export type Preferences = typeof defaults & { authorRules: string }
 export type PreferenceKey = keyof typeof defaults
 const keys = Object.keys(defaults) as PreferenceKey[]
 
+const preferenceKey = (key: string) => storageKey("x-enhanced", key)
+
 function readPreference(key: PreferenceKey, value: unknown) {
   return typeof value === "boolean" ? value : defaults[key]
 }
@@ -33,26 +36,26 @@ function readAuthorRules(value: unknown) {
 
 export const preferences = createStore<Preferences>(() => {
   const saved = { ...defaults }
-  for (const key of keys) saved[key] = readPreference(key, GM_getValue(key))
-  return { ...saved, authorRules: readAuthorRules(GM_getValue("authorRules")) }
+  for (const key of keys) saved[key] = readPreference(key, GM_getValue(preferenceKey(key)))
+  return { ...saved, authorRules: readAuthorRules(GM_getValue(preferenceKey("authorRules"))) }
 })
 
 export function setPreference(key: PreferenceKey, enabled: boolean) {
-  GM_setValue(key, enabled)
+  GM_setValue(preferenceKey(key), enabled)
   preferences.setState({ [key]: enabled })
 }
 
 export function setAuthorRules(authorRules: string) {
-  GM_setValue("authorRules", authorRules)
+  GM_setValue(preferenceKey("authorRules"), authorRules)
   preferences.setState({ authorRules })
 }
 
 for (const key of keys) {
-  GM_addValueChangeListener(key, (_key, _old, value, remote) => {
+  GM_addValueChangeListener(preferenceKey(key), (_key, _old, value, remote) => {
     if (remote) preferences.setState({ [key]: readPreference(key, value) })
   })
 }
 
-GM_addValueChangeListener("authorRules", (_key, _old, value, remote) => {
+GM_addValueChangeListener(preferenceKey("authorRules"), (_key, _old, value, remote) => {
   if (remote) preferences.setState({ authorRules: readAuthorRules(value) })
 })

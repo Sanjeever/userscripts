@@ -1,12 +1,14 @@
+import { storageKey } from "@userscripts/core/storage"
 import { GM_addValueChangeListener, GM_getValue, GM_setValue } from "$"
 import { create } from "zustand"
 import { labels } from "./messages"
 
+const themeKey = storageKey("csdn-enhanced", "theme")
 const modes = ["system", "light", "dark"] as const
 function mode(value: unknown) {
   return value === "light" || value === "dark" ? value : "system"
 }
-const useTheme = create(() => ({ mode: mode(GM_getValue("theme")) }))
+const useTheme = create(() => ({ mode: mode(GM_getValue(themeKey)) }))
 
 export function applyTheme() {
   const system = matchMedia("(prefers-color-scheme: dark)")
@@ -18,7 +20,7 @@ export function applyTheme() {
   update()
   system.addEventListener("change", update)
   useTheme.subscribe(update)
-  GM_addValueChangeListener("theme", (_key, _old, value, remote) => {
+  GM_addValueChangeListener(themeKey, (_key, _old, value, remote) => {
     if (remote) useTheme.setState({ mode: mode(value) })
   })
 }
@@ -32,7 +34,7 @@ export function ThemeSelect() {
         value={choice}
         onChange={(event) => {
           const next = mode(event.currentTarget.value)
-          GM_setValue("theme", next)
+          GM_setValue(themeKey, next)
           useTheme.setState({ mode: next })
         }}
       >

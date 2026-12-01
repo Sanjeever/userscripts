@@ -1,3 +1,4 @@
+import { storageKey } from "@userscripts/core/storage"
 import {
   GM_addValueChangeListener,
   GM_getValue,
@@ -11,8 +12,8 @@ import { listenToPasswordFields } from "./events"
 import { messages } from "./messages"
 import { resolveRevealMode, revealModes, type RevealMode } from "./visibility"
 
-const modeKey = "mode"
-const localeKey = "locale"
+const modeKey = storageKey("show-password", "mode")
+const localeKey = storageKey("show-password", "locale")
 const settings = createStore(() => ({
   mode: resolveRevealMode(GM_getValue(modeKey)),
   locale: resolveLocale(GM_getValue(localeKey)),

@@ -1,3 +1,4 @@
+import { storageKey } from "@userscripts/core/storage"
 import { GM_addValueChangeListener, GM_getValue, GM_setValue } from "$"
 import { create } from "zustand"
 import { normalizeKeyword } from "./keywords"
@@ -55,11 +56,11 @@ function readAuthors(value: unknown): BlockedAuthor[] {
 }
 
 const keys = {
-  appearance: "appearance",
-  wideLayout: "wideLayout",
-  collapseOnBlankClick: "collapseOnBlankClick",
-  keywords: "keywords",
-  authors: "authors",
+  appearance: storageKey("zhihu-enhanced", "appearance"),
+  wideLayout: storageKey("zhihu-enhanced", "wideLayout"),
+  collapseOnBlankClick: storageKey("zhihu-enhanced", "collapseOnBlankClick"),
+  keywords: storageKey("zhihu-enhanced", "keywords"),
+  authors: storageKey("zhihu-enhanced", "authors"),
 } as const
 
 export const usePreferences = create<Preferences>(() => ({

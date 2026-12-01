@@ -29,6 +29,7 @@ export function defineUserscript(script: ScriptConfig) {
   const icon = `data:${script.icon.type};base64,${readFileSync(script.icon.file).toString("base64")}`
 
   return defineConfig(({ command }) => ({
+    define: { __USERSCRIPT_ID__: JSON.stringify(script.id) },
     build: {
       license: { fileName: licenseAsset },
       minify: true,

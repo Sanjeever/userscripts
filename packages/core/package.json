@@ -8,7 +8,8 @@
   },
   "exports": {
     "./i18n": "./src/i18n.ts",
-    "./mount": "./src/mount.ts"
+    "./mount": "./src/mount.ts",
+    "./storage": "./src/storage.ts"
   },
   "devDependencies": {
     "typescript": "catalog:",
