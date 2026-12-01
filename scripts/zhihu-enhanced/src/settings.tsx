@@ -10,6 +10,7 @@ import {
   removeKeyword,
   resolveAppearanceMode,
   setAppearance,
+  setCollapseOnBlankClick,
   setWideLayout,
   usePreferences,
 } from "./preferences"
@@ -37,7 +38,7 @@ export function Settings() {
   const keywordTitleId = useId()
   const authorTitleId = useId()
   const authorErrorId = useId()
-  const { appearance, wideLayout, keywords, authors } = usePreferences()
+  const { appearance, wideLayout, collapseOnBlankClick, keywords, authors } = usePreferences()
   const [keyword, setKeyword] = useState("")
   const [profile, setProfile] = useState("")
   const [error, setError] = useState("")
@@ -111,6 +112,15 @@ export function Settings() {
             type="checkbox"
             checked={wideLayout}
             onChange={(event) => setWideLayout(event.currentTarget.checked)}
+          />
+        </label>
+        <label className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-medium">
+          {copy.collapseOnBlankClick}
+          <input
+            className="focus-ring size-4 accent-primary"
+            type="checkbox"
+            checked={collapseOnBlankClick}
+            onChange={(event) => setCollapseOnBlankClick(event.currentTarget.checked)}
           />
         </label>
         <section aria-labelledby={keywordTitleId} className="space-y-3 px-5 py-4">

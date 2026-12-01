@@ -53,16 +53,20 @@ function start() {
     )
   }
 
+  function applyBlankClickCollapse() {
+    if (usePreferences.getState().collapseOnBlankClick && supportsReaderUi(url) && !paused) {
+      document.addEventListener("click", collapseOnBlankClick)
+    } else {
+      document.removeEventListener("click", collapseOnBlankClick)
+    }
+  }
+
   function updateEnhancements() {
     content.stop()
     const readerUi = supportsReaderUi(url) && !paused
     root.toggleAttribute("data-zhihu-enhanced-reader", readerUi)
     updateAppearance(readerUi)
-    if (readerUi) {
-      document.addEventListener("click", collapseOnBlankClick)
-    } else {
-      document.removeEventListener("click", collapseOnBlankClick)
-    }
+    applyBlankClickCollapse()
     if (active()) {
       root.dataset.zhihuEnhancedPage = kind
       root.toggleAttribute("data-zhihu-enhanced-reveal", kind === "search" && revealed)
@@ -113,6 +117,7 @@ function start() {
   monkeyWindow.addEventListener("urlchange", navigate)
   usePreferences.subscribe((state, previous) => {
     if (state.wideLayout !== previous.wideLayout) applyLayout()
+    if (state.collapseOnBlankClick !== previous.collapseOnBlankClick) applyBlankClickCollapse()
     if (
       active() &&
       (state.wideLayout !== previous.wideLayout ||

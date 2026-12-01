@@ -7,6 +7,7 @@ interface Messages {
   appearance: string
   appearanceOptions: Record<AppearanceMode, string>
   wideLayout: string
+  collapseOnBlankClick: string
   keywords: string
   keywordInput: string
   authors: string
@@ -34,6 +35,7 @@ const messages = {
     appearance: "Appearance",
     appearanceOptions: { system: "Follow system", light: "Light", dark: "Dark" },
     wideLayout: "Wider reading layout",
+    collapseOnBlankClick: "Collapse content on blank clicks",
     keywords: "Blocked keywords",
     keywordInput: "Keyword in titles",
     authors: "Blocked authors",
@@ -59,6 +61,7 @@ const messages = {
     appearance: "外观",
     appearanceOptions: { system: "跟随系统", light: "白天", dark: "夜间" },
     wideLayout: "舒展阅读布局",
+    collapseOnBlankClick: "点击空白处折叠",
     keywords: "屏蔽词",
     keywordInput: "标题关键词",
     authors: "屏蔽作者",

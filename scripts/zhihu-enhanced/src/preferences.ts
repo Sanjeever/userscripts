@@ -15,6 +15,7 @@ export type AppearanceMode = (typeof appearanceModes)[number]
 interface Preferences {
   appearance: AppearanceMode
   wideLayout: boolean
+  collapseOnBlankClick: boolean
   keywords: string[]
   authors: BlockedAuthor[]
 }
@@ -56,6 +57,7 @@ function readAuthors(value: unknown): BlockedAuthor[] {
 const keys = {
   appearance: "appearance",
   wideLayout: "wideLayout",
+  collapseOnBlankClick: "collapseOnBlankClick",
   keywords: "keywords",
   authors: "authors",
 } as const
@@ -63,6 +65,7 @@ const keys = {
 export const usePreferences = create<Preferences>(() => ({
   appearance: resolveAppearanceMode(GM_getValue(keys.appearance)),
   wideLayout: GM_getValue(keys.wideLayout) !== false,
+  collapseOnBlankClick: GM_getValue(keys.collapseOnBlankClick) === true,
   keywords: readKeywords(GM_getValue(keys.keywords)),
   authors: readAuthors(GM_getValue(keys.authors)),
 }))
@@ -75,6 +78,11 @@ export function setAppearance(appearance: AppearanceMode) {
 export function setWideLayout(wideLayout: boolean) {
   GM_setValue(keys.wideLayout, wideLayout)
   usePreferences.setState({ wideLayout })
+}
+
+export function setCollapseOnBlankClick(collapseOnBlankClick: boolean) {
+  GM_setValue(keys.collapseOnBlankClick, collapseOnBlankClick)
+  usePreferences.setState({ collapseOnBlankClick })
 }
 
 export function addKeyword(value: string) {
@@ -111,6 +119,9 @@ GM_addValueChangeListener(keys.appearance, (_key, _old, value, remote) => {
 })
 GM_addValueChangeListener(keys.wideLayout, (_key, _old, value, remote) => {
   if (remote) usePreferences.setState({ wideLayout: value !== false })
+})
+GM_addValueChangeListener(keys.collapseOnBlankClick, (_key, _old, value, remote) => {
+  if (remote) usePreferences.setState({ collapseOnBlankClick: value === true })
 })
 GM_addValueChangeListener(keys.keywords, (_key, _old, value, remote) => {
   if (remote) usePreferences.setState({ keywords: readKeywords(value) })
