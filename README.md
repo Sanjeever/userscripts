@@ -26,6 +26,7 @@ pnpm install
 
 | Script | Development command |
 | --- | --- |
+| CSDN Enhanced | `pnpm dev:csdn-enhanced` |
 | [DOM Screenshot](scripts/dom-screenshot/README.md) | `pnpm dev:dom-screenshot` |
 | Show Password | `pnpm dev:show-password` |
 | Starter Panel | `pnpm dev:starter-panel` |

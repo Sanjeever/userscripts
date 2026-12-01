@@ -26,6 +26,7 @@ pnpm install
 
 | 脚本 | 开发命令 |
 | --- | --- |
+| CSDN 增强 | `pnpm dev:csdn-enhanced` |
 | [DOM 截图](scripts/dom-screenshot/README.zh-CN.md) | `pnpm dev:dom-screenshot` |
 | 显示密码 | `pnpm dev:show-password` |
 | 脚本设置示例 | `pnpm dev:starter-panel` |

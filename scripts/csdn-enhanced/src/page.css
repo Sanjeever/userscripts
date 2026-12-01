@@ -1,0 +1,12 @@
+.recommend-box,
+.passport-login-tip-container,
+#asideHotArticle,
+#asideNewNps,
+.blog-footer-bottom {
+  display: none !important;
+}
+
+#content_views pre,
+#content_views pre code {
+  user-select: text !important;
+}
