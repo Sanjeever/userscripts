@@ -22,3 +22,91 @@
 #content_views pre[data-csdn-enhanced] > .hide-preCode-box {
   display: none !important;
 }
+
+#csdn-toolbar,
+#toolbarBox,
+#csdn-blog-sidebar,
+#mainBox > aside,
+#simple-sticky-userbar,
+.simple-ad-bg,
+.simple-blue-card,
+.simple-recommend,
+#simple-article-nav,
+.article-aside-container > .sidebar,
+#article-header-box
+  :is(
+    .simple-moyan-member-wrap,
+    .simple-level-badge,
+    .simple-author-detail,
+    .simple-article-follow-btn,
+    #metaSlot
+  ),
+#quality-guide-article-end,
+.csdn-side-toolbar,
+.blog_container_aside,
+.left-toolbox,
+.more-toolbox-new,
+.template-box,
+#toolBarBox {
+  display: none !important;
+}
+
+body:has(#content_views) {
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #fff !important;
+}
+
+#csdn-main-father-root,
+#mainBox {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+#mainBox > main {
+  box-sizing: border-box !important;
+  float: none !important;
+  width: min(100%, 52rem) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) !important;
+}
+
+#mainBox main :is(.blog-content-box, #article-header-box, #article_content, #content_views),
+#mainBox main article.baidu_pl {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin-inline: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#article-header-box .title-article {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+#mainBox #content_views :is(p, li:not(pre li)) {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+#content_views img {
+  max-inline-size: 100% !important;
+  height: auto;
+}
+#content_views table {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
