@@ -180,30 +180,6 @@ html[data-zhihu-enhanced-theme="dark"] {
     }
   }
 
-  /* Recommendation cards are ads with literal light colors in inline styles. */
-  &
-    :is(
-      .pc-article-answer,
-      .pc-article-answer-card,
-      .pc-article-answer-big-img,
-      .pc-article-answer-text-chain
-    ) {
-    background-color: var(--zhihu-enhanced-surface) !important;
-    color: var(--zhihu-enhanced-ink);
-
-    & :is([class$="-title"], [class$="-desc-text"]) {
-      color: var(--zhihu-enhanced-ink) !important;
-    }
-
-    & :is([class$="-name"], [class$="-tag"], [class$="-close"], [class$="-close-text"]) {
-      color: var(--zhihu-enhanced-muted) !important;
-    }
-
-    & :is([class$="-cta"], [class$="-cta"] svg) {
-      color: var(--zhihu-enhanced-accent) !important;
-    }
-  }
-
   & .QuestionHeader-main > a:has(.topicMetaTitle) {
     background-color: var(--zhihu-enhanced-raised);
     border-color: var(--zhihu-enhanced-border);

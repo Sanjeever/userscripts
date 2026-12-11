@@ -10,7 +10,11 @@ html[data-zhihu-enhanced-page]
     .Pc-feedAd-new-card,
     .Card:has(> .KfeCollection-CreateSaltCard),
     .Business-Card-PcRightBanner-link,
-    .App-downloadApp
+    .App-downloadApp,
+    .pc-article-answer,
+    .pc-article-answer-card,
+    .pc-article-answer-big-img,
+    .pc-article-answer-text-chain
   ) {
   display: none !important;
 }
