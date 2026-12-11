@@ -150,6 +150,11 @@ html[data-zhihu-enhanced-theme="dark"] {
       background-color: var(--zhihu-enhanced-surface);
     }
 
+    /* The pinned parent comment in the reply view keeps a literal white surface. */
+    & .css-34podr > [data-id]:first-child > div:first-child {
+      background-color: var(--zhihu-enhanced-raised);
+    }
+
     & .css-14zbeoe {
       background-color: var(--zhihu-enhanced-raised);
       border-color: var(--zhihu-enhanced-input);
@@ -172,6 +177,30 @@ html[data-zhihu-enhanced-theme="dark"] {
       outline: 2px solid var(--zhihu-enhanced-accent);
       outline-offset: 2px;
       box-shadow: none;
+    }
+  }
+
+  /* Recommendation cards are ads with literal light colors in inline styles. */
+  &
+    :is(
+      .pc-article-answer,
+      .pc-article-answer-card,
+      .pc-article-answer-big-img,
+      .pc-article-answer-text-chain
+    ) {
+    background-color: var(--zhihu-enhanced-surface) !important;
+    color: var(--zhihu-enhanced-ink);
+
+    & :is([class$="-title"], [class$="-desc-text"]) {
+      color: var(--zhihu-enhanced-ink) !important;
+    }
+
+    & :is([class$="-name"], [class$="-tag"], [class$="-close"], [class$="-close-text"]) {
+      color: var(--zhihu-enhanced-muted) !important;
+    }
+
+    & :is([class$="-cta"], [class$="-cta"] svg) {
+      color: var(--zhihu-enhanced-accent) !important;
     }
   }
 
