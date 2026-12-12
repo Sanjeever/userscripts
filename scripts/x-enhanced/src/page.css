@@ -6,6 +6,18 @@
   display: none !important;
 }
 
+/* X keeps the previous row height when its virtual list measures zero. */
+[data-x-enhanced-home]
+  main
+  ul
+  > li[data-index]:has(
+    [data-x-enhanced-post],
+    [data-x-enhanced-filtered-author],
+    [data-who-to-follow]
+  ) {
+  min-height: 1px;
+}
+
 /* Match destinations and controls inside X's UI landmarks. */
 [data-x-enhanced-hide-grok] {
   &
