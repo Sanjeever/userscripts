@@ -104,9 +104,74 @@ html[data-zhihu-enhanced-theme="dark"] {
     color: var(--zhihu-enhanced-muted);
   }
 
+  & .AppHeader .css-f8uegh {
+    color: var(--zhihu-enhanced-muted);
+
+    &:is(:hover, :focus-visible) {
+      color: var(--zhihu-enhanced-ink);
+    }
+  }
+
+  &[data-zhihu-enhanced-history] {
+    & .App {
+      background-color: var(--zhihu-enhanced-canvas);
+    }
+
+    & main > div > div:has(> section),
+    & main .Card > .css-1dyj6jm,
+    & main section header.Sticky {
+      background-color: var(--zhihu-enhanced-surface);
+      border-color: var(--zhihu-enhanced-border);
+    }
+
+    & main section :is(header.Sticky > div:first-child, .css-s2816x, .css-cj7w57),
+    & main .Card :is(.css-y42e6l, .css-b206rb, .css-qh746s),
+    & main footer .css-1nr5ql7 {
+      color: var(--zhihu-enhanced-ink);
+    }
+
+    & main section :is(.css-i83kfi, .css-1iqlqy4) {
+      border-color: var(--zhihu-enhanced-border);
+    }
+
+    & main section header.Sticky button::before,
+    & main .Card .css-c72cl3 {
+      background-color: var(--zhihu-enhanced-border);
+    }
+
+    & main section :is(.css-11x7ee0, button),
+    & main .Card .css-nklvh9 {
+      color: var(--zhihu-enhanced-muted);
+    }
+
+    & main section button:is(:hover, :focus-visible),
+    & main .Card .css-1xbccra {
+      color: var(--zhihu-enhanced-accent);
+    }
+  }
+
+  & .PinDetail .PinToolbar-actions {
+    background-color: inherit;
+  }
+
+  & .PinDetail .ContentItem-time + a[href*="/ring/host/"] {
+    background-color: var(--zhihu-enhanced-raised);
+    border-color: var(--zhihu-enhanced-border);
+    color: var(--zhihu-enhanced-ink);
+
+    & .ZDI--ArrowRight16 {
+      fill: currentColor;
+    }
+
+    &:is(:hover, :focus-visible) {
+      color: var(--zhihu-enhanced-accent);
+      border-color: currentColor;
+    }
+  }
+
   /* Zhihu's generated comment styles include literal light-theme colors. */
   & :is(.Comments-container, .Modal-content:has(:is(.css-tpyajk, .CommentContent))) {
-    & :is(.css-r4op92, .css-10u695f) {
+    & :is(.css-r4op92, .css-10u695f, .css-hmd01z) {
       color: var(--zhihu-enhanced-ink);
     }
 
@@ -130,20 +195,20 @@ html[data-zhihu-enhanced-theme="dark"] {
       border-color: var(--zhihu-enhanced-border);
     }
 
-    & .css-97fdvh {
+    & :is(.css-97fdvh, .css-u3vsx3) {
       background-color: var(--zhihu-enhanced-raised);
       border-color: var(--zhihu-enhanced-raised);
-    }
 
-    & .css-97fdvh > div {
-      color: var(--zhihu-enhanced-muted);
-    }
+      & > div {
+        color: var(--zhihu-enhanced-muted);
+      }
 
-    & .css-97fdvh > .css-m0zh86 {
-      background-color: var(--zhihu-enhanced-surface);
-      color: var(--zhihu-enhanced-ink);
-      outline: 1px solid var(--zhihu-enhanced-input);
-      outline-offset: -1px;
+      & > .css-m0zh86 {
+        background-color: var(--zhihu-enhanced-surface);
+        color: var(--zhihu-enhanced-ink);
+        outline: 1px solid var(--zhihu-enhanced-input);
+        outline-offset: -1px;
+      }
     }
 
     & .css-kt4t4n {

@@ -65,6 +65,10 @@ function start() {
     content.stop()
     const readerUi = supportsReaderUi(url) && !paused
     root.toggleAttribute("data-zhihu-enhanced-reader", readerUi)
+    root.toggleAttribute(
+      "data-zhihu-enhanced-history",
+      readerUi && /^\/recent-viewed\/?$/.test(url.pathname),
+    )
     updateAppearance(readerUi)
     applyBlankClickCollapse()
     if (active()) {
