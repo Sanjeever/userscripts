@@ -245,6 +245,32 @@ html[data-zhihu-enhanced-theme="dark"] {
     }
   }
 
+  & .RichText .LinkCard:not(.LinkCard--customStyle) {
+    background-color: var(--zhihu-enhanced-raised);
+
+    & .LinkCard-title {
+      color: var(--zhihu-enhanced-ink);
+    }
+
+    & :is(.LinkCard-desc, .LinkCard-excerpt) {
+      color: var(--zhihu-enhanced-muted);
+    }
+  }
+
+  & div:has(> .HoverCard-item a[href*="/topic/"]) {
+    background-color: var(--zhihu-enhanced-raised);
+    color: var(--zhihu-enhanced-ink);
+
+    & div:has(> .Avatar),
+    & .Avatar {
+      border-color: var(--zhihu-enhanced-border);
+    }
+
+    & .NumberBoard-itemName {
+      color: var(--zhihu-enhanced-muted);
+    }
+  }
+
   & .QuestionHeader-main > a:has(.topicMetaTitle) {
     background-color: var(--zhihu-enhanced-raised);
     border-color: var(--zhihu-enhanced-border);
