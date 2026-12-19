@@ -11,7 +11,7 @@ export function getPageKind(url: URL): PageKind {
     return /^\/p\/\d+\/?$/.test(path) ? "article" : "other"
   }
 
-  if (path === "/" || /^\/(follow|hot)\/?$/.test(path)) return "feed"
+  if (path === "/" || /^\/(follow|hot|column-square|ring-feeds)\/?$/.test(path)) return "feed"
   if (/^\/search\/?$/.test(path)) return "search"
   if (/^\/question\/\d+\/answer\/\d+\/?$/.test(path)) return "answer"
   if (/^\/question\/\d+\/?$/.test(path)) return "question"

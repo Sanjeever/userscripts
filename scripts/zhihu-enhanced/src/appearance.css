@@ -39,8 +39,8 @@ html[data-zhihu-enhanced-theme] {
     border-color: var(--zhihu-enhanced-border);
   }
 
-  & :is(.AppHeader, .ColumnPageHeader),
-  & .AppHeader .PageHeader {
+  & :is(.AppHeader, .LeanAppHeaderBar, .ColumnPageHeader),
+  & :is(.AppHeader, .LeanAppHeaderBar) .PageHeader {
     background-color: var(--zhihu-enhanced-surface) !important;
     color: var(--zhihu-enhanced-ink);
     border-color: var(--zhihu-enhanced-border);
@@ -104,11 +104,34 @@ html[data-zhihu-enhanced-theme="dark"] {
     color: var(--zhihu-enhanced-muted);
   }
 
-  & .AppHeader .css-f8uegh {
+  & .AppHeader .css-f8uegh,
+  & .LeanAppHeaderBar :is(nav a, button[href], a[href$="/creator"]) {
     color: var(--zhihu-enhanced-muted);
 
     &:is(:hover, :focus-visible) {
       color: var(--zhihu-enhanced-ink);
+    }
+  }
+
+  & .LeanAppHeaderBar nav a[aria-current="page"] {
+    color: var(--zhihu-enhanced-accent);
+  }
+
+  & .LeanAppHeaderBar .ColumnPageHeader-content > div:first-child > div {
+    color: var(--zhihu-enhanced-ink);
+  }
+
+  & aside nav:has(> a[href$="/column-square"]) {
+    background-color: var(--zhihu-enhanced-surface);
+    border-color: var(--zhihu-enhanced-border);
+
+    & > :is(a, button) {
+      color: var(--zhihu-enhanced-ink);
+
+      &:is(:hover, :focus-visible, [aria-current="page"]) {
+        background-color: var(--zhihu-enhanced-raised);
+        color: var(--zhihu-enhanced-accent);
+      }
     }
   }
 
@@ -150,8 +173,71 @@ html[data-zhihu-enhanced-theme="dark"] {
     }
   }
 
-  & .PinDetail .PinToolbar-actions {
+  & :is(.PinDetail, .PinItem) .PinToolbar-actions {
     background-color: inherit;
+  }
+
+  & [data-tshape-right-sidebar] :is(.css-y42e6l, .FollowButton.Button--plain) {
+    color: var(--zhihu-enhanced-ink);
+  }
+
+  & .Topstory-content {
+    & .skeleton {
+      background-color: var(--zhihu-enhanced-surface);
+    }
+
+    & .skeleton__line {
+      background-color: var(--zhihu-enhanced-raised);
+    }
+
+    /* Circles uses generated classes for its feed and carousel controls. */
+    & > .css-ksg20w {
+      background-color: var(--zhihu-enhanced-surface);
+
+      & .css-14j7hjc {
+        background-color: var(--zhihu-enhanced-raised);
+      }
+
+      & .css-14j7hjc svg {
+        fill: currentColor;
+      }
+
+      & .css-me3p27 > div > div:nth-child(2) {
+        color: var(--zhihu-enhanced-ink);
+      }
+    }
+
+    & .PinItem .ContentItem-meta a[href*="/ring/host/"] {
+      color: var(--zhihu-enhanced-ink);
+    }
+  }
+
+  & .Topstory-content .ListShortcut > div:has(a[href$="/appview/community_construction"]) {
+    &,
+    & > div > div {
+      background-color: var(--zhihu-enhanced-surface);
+      border-color: var(--zhihu-enhanced-border);
+    }
+
+    & a + a {
+      color: var(--zhihu-enhanced-ink);
+    }
+  }
+
+  & .Catalog.isCatalogV2 > div > div,
+  & .CatalogModal > div:has(> .Modal-content) {
+    background-color: var(--zhihu-enhanced-raised);
+    color: var(--zhihu-enhanced-ink);
+  }
+
+  & .CatalogModal {
+    & :is(.Modal-title, .css-dgyq7) {
+      color: var(--zhihu-enhanced-ink);
+    }
+
+    & :is(.css-15l57ee, .css-dgyq7:hover) {
+      color: var(--zhihu-enhanced-accent);
+    }
   }
 
   & .PinDetail .ContentItem-time + a[href*="/ring/host/"] {
@@ -245,14 +331,15 @@ html[data-zhihu-enhanced-theme="dark"] {
     }
   }
 
-  & .RichText .LinkCard:not(.LinkCard--customStyle) {
+  & .RichText .LinkCard:not(.LinkCard--customStyle),
+  & .PinItem .ProjectLinkCard {
     background-color: var(--zhihu-enhanced-raised);
 
     & .LinkCard-title {
       color: var(--zhihu-enhanced-ink);
     }
 
-    & :is(.LinkCard-desc, .LinkCard-excerpt) {
+    & :is(.LinkCard-desc, .LinkCard-excerpt, .ProjectLinkCard-metrics) {
       color: var(--zhihu-enhanced-muted);
     }
   }

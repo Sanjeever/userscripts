@@ -21,15 +21,27 @@ html[data-zhihu-enhanced-page]
 
 html[data-zhihu-enhanced-reader] {
   &
-    :is(.AppHeader, .ColumnPageHeader)
+    :is(.AppHeader, .LeanAppHeaderBar, .ColumnPageHeader)
     :is(
       nav a:is([href="/project-square"], [href="https://www.zhihu.com/project-square"]),
       .SearchBar a[href^="https://zhida.zhihu.com/"],
       a:is([href="/creator"], [href="https://www.zhihu.com/creator"]),
       .SearchBar-askDropdownButton
     ),
+  & aside nav > :is(a[href$="/project-square"], a[href^="https://zhida.zhihu.com/"]),
+  & aside nav > .Popover:has(> button .ZDI--PlusFill16),
+  &
+    :is(.LeanAppHeaderBar, .QuestionPage)
+    .QuestionButtonGroup
+    :is(.WriteAnswerButton, .QuestionButtonGroup-invite),
   & .CornerButtons .CornerAnimayedFlex--kanshanEntry,
-  & main :is(.Topstory .WriteArea, .GlobalSideBar-creator),
+  &
+    main
+    :is(
+      .Topstory .WriteArea,
+      .GlobalSideBar-creator,
+      .Topstory-content .css-1ytczo2:has(.css-y2hyca)
+    ),
   &
     .QuestionPage
     :is(.QuestionButtonGroup a[href$="/write"], .QuestionHeaderActions button:has(.Zi--Invite)) {
@@ -39,11 +51,108 @@ html[data-zhihu-enhanced-reader] {
   & .SearchTabs-actions .Tabs-item:has(> a:is([href$="&type=zhida"], [href*="&type=zhida&"])),
   &
     .SearchMain
+    > div:has([data-testid="Block:zhida_answer_result_block"]):not(:has(.SearchResult-Card)),
+  &
+    .SearchMain
     [data-za-detail-view-path-module="SearchResultList"]
     > div:has([data-testid="Button:zhida_message_block_jump_entrance_top"]):not(
       :has(.SearchResult-Card)
     ) {
     display: none !important;
+  }
+}
+
+/* The new desktop shell reserves space for navigation outside main and adds
+   another pair of responsive gutters inside each content column. */
+html[data-zhihu-enhanced-layout]:is(
+    [data-zhihu-enhanced-page="feed"],
+    [data-zhihu-enhanced-page="search"],
+    [data-zhihu-enhanced-page="question"],
+    [data-zhihu-enhanced-page="answer"],
+    [data-zhihu-enhanced-page="article"]
+  ) {
+  --zhihu-enhanced-column-width: min(100% - 160px, var(--zhihu-enhanced-page-width));
+
+  & div:has(> div > aside[data-tshape-right-sidebar]) {
+    display: grid;
+    min-inline-size: 0;
+    grid-template-columns: 1fr var(--zhihu-enhanced-column-width) 1fr;
+
+    & > div:empty,
+    & > div > aside[data-tshape-right-sidebar] {
+      display: none !important;
+    }
+
+    & > aside {
+      margin-inline-start: 40px;
+
+      @media (max-width: 1120px) {
+        margin-inline-start: 12px;
+      }
+    }
+
+    & > div:has(> aside[data-tshape-right-sidebar]) {
+      grid-column: 2;
+      inline-size: 100%;
+      min-inline-size: 0;
+    }
+  }
+
+  & .LeanAppHeaderBar > div:has(.PageHeader) {
+    inline-size: 100%;
+    margin-inline: 0;
+
+    & > div:has(> div > .PageHeader) {
+      inset-inline: 0;
+      inline-size: min(100% - 220px, var(--zhihu-enhanced-page-width));
+      margin-inline: auto;
+    }
+
+    & .PageHeader > div:has(> div > .QuestionButtonGroup) {
+      box-sizing: border-box;
+      padding-inline: var(--zhihu-enhanced-reader-gutter);
+    }
+  }
+
+  & div:has(> aside[data-tshape-right-sidebar]) > div > main {
+    --container-main-column-width: 100%;
+    --container-main-column-padding-x: 0px;
+
+    /* Zhihu sizes fixed answer actions against the viewport by default. */
+    & .Question-mainColumn {
+      container-type: inline-size;
+
+      & .RichContent-actions.is-fixed {
+        --container-main-column-width: 100cqi;
+      }
+    }
+
+    & :is(.Topstory-mainColumnCard, .SearchMain) {
+      box-sizing: border-box;
+      padding-inline: 20px;
+      background-color: var(--zhihu-enhanced-surface);
+    }
+
+    /* The Circles feed and the two-column ranking use fixed card widths. */
+    & .Topstory-content > .css-ksg20w {
+      inline-size: 100%;
+    }
+
+    & .hot-column .card-tshaped {
+      flex-basis: calc(50% - 10px);
+      overflow: hidden;
+    }
+
+    & .QuestionPage > [data-zop-question] {
+      box-sizing: border-box;
+      padding-inline: var(--zhihu-enhanced-reader-gutter);
+      padding-block-end: 12px;
+    }
+
+    & .QuestionPage > :is([data-zop-question], div:has(> .Question-sideColumn)),
+    & .Post-content > div:has(> div > div > .Post-Main) {
+      background-color: var(--zhihu-enhanced-surface);
+    }
   }
 }
 
@@ -82,6 +191,38 @@ html[data-zhihu-enhanced-layout]:is(
     & .SearchTabs-actions {
       min-inline-size: 0;
       max-inline-size: 100%;
+    }
+
+    & :is(.LeanAppHeaderBar, div:has(> aside[data-tshape-right-sidebar])) .SearchTabs-actions {
+      flex: 1 1 0;
+
+      & > .Tabs {
+        min-inline-size: 0;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+    }
+
+    & .SearchTabs-customFilterEntry {
+      flex-shrink: 0;
+    }
+
+    & .LeanAppHeaderBar .SearchTabs-searchBarContainer {
+      flex: 0 0 min(32%, 250px);
+      min-inline-size: 0;
+      align-items: center;
+      margin-inline-start: 10px;
+
+      & :is(form, input) {
+        min-inline-size: 0;
+        margin-block: 0;
+      }
+    }
+
+    & .LeanAppHeaderBar .SearchTabs-profile {
+      flex: 0 0 auto;
+      margin-inline: 0;
     }
 
     & .AppHeader .PageHeader > .SearchTabs {

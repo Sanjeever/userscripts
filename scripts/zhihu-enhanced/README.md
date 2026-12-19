@@ -4,7 +4,7 @@
 
 A Tampermonkey script for reading, browsing, and searching on desktop Zhihu. It covers recommendations, followed content, trending topics, search, questions, answers, and columns.
 
-- Recommendations, followed content, trending topics, and search results use a centered column.
+- Recommendations, followed content, trending topics, the Columns and Circles feeds, and search results use a centered column.
 - Questions, answers, and articles use a centered reading column with larger type and consistent spacing for paragraphs, lists, quotes, and captions. The publication date appears near the author when available. A collapsible table of contents appears when an answer or article has at least three section headings. Article recommendations remain below the article.
 - Appearance follows the system by default. Choose Light or Dark to set a fixed theme across Zhihu and Zhihu Columns, including code blocks, comments, and the script settings.
 - Enable **Collapse content on blank clicks** in settings to collapse inline comments, expanded question descriptions, answers, and article previews by clicking the page margins. This option is off by default. Comments with an unsent draft and their parent cards stay open.
