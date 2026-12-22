@@ -1,0 +1,27 @@
+{
+  "name": "@userscripts/link-cleaner",
+  "version": "1.1.6",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    "./entry": "./src/main.ts",
+    "./scope": "./scope.ts"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@userscripts/core": "workspace:*",
+    "zustand": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@userscripts/config": "workspace:*",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-monkey": "catalog:"
+  }
+}

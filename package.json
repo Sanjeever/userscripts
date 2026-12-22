@@ -12,6 +12,7 @@
     "dev:copy-unlock": "pnpm --filter @userscripts/copy-unlock dev",
     "dev:csdn-enhanced": "pnpm --filter @userscripts/csdn-enhanced dev",
     "dev:dom-screenshot": "pnpm --filter @userscripts/dom-screenshot dev",
+    "dev:link-cleaner": "pnpm --filter @userscripts/link-cleaner dev",
     "dev:show-password": "pnpm --filter @userscripts/show-password dev",
     "dev:starter-panel": "pnpm --filter @userscripts/starter-panel dev",
     "dev:x-enhanced": "pnpm --filter @userscripts/x-enhanced dev",
