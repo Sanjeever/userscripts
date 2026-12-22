@@ -1,5 +1,6 @@
 import { createAuthorMatcher, readPostAuthor } from "./author-filter"
 import { syncExactTime } from "./exact-time"
+import { syncCopyButton } from "./post-actions"
 import type { Preferences } from "./preferences"
 
 const hiddenTab = "data-x-enhanced-for-you"
@@ -89,6 +90,7 @@ export function startTimeline(readPreferences: () => Preferences) {
   const root = document.documentElement
   const rows = new Set<HTMLElement>()
   const exactTimes = new Map<HTMLElement, HTMLSpanElement>()
+  const copyButtons = new Map<HTMLElement, HTMLButtonElement>()
   let column: HTMLElement | undefined
   let tablist: HTMLElement | undefined
   let attemptedTab: HTMLElement | undefined
@@ -171,6 +173,9 @@ export function startTimeline(readPreferences: () => Preferences) {
         exactTimes.get(row)?.remove()
         exactTimes.delete(row)
       }
+      const copied = syncCopyButton(row, copyButtons.get(row))
+      if (copied) copyButtons.set(row, copied)
+      else copyButtons.delete(row)
       if (options.hideReposts || options.hideQuotes) {
         const kind = getPostKind(row)
         if (kind) row.setAttribute(postKind, kind)
@@ -189,6 +194,9 @@ export function startTimeline(readPreferences: () => Preferences) {
     for (const row of exactTimes.keys()) {
       if (!row.isConnected) exactTimes.delete(row)
     }
+    for (const row of copyButtons.keys()) {
+      if (!row.isConnected) copyButtons.delete(row)
+    }
     rows.clear()
   }
 
@@ -198,12 +206,6 @@ export function startTimeline(readPreferences: () => Preferences) {
       return
     }
     const options = readPreferences()
-    const classify =
-      matchesAuthor ||
-      options.hideReposts ||
-      options.hideQuotes ||
-      options.hideFollowSuggestions ||
-      options.showExactTime
     for (const { target, addedNodes, attributeName } of records) {
       if (!matchesAuthor && (attributeName === "href" || attributeName === "alt")) continue
       const element = target instanceof Element ? target : target.parentElement
@@ -214,12 +216,10 @@ export function startTimeline(readPreferences: () => Preferences) {
       }
       for (const node of addedNodes) {
         if (!(node instanceof Element)) continue
-        if (classify) addCandidates(node, rows)
+        addCandidates(node, rows)
       }
-      if (classify) {
-        const row = element.closest<HTMLElement>(candidate)
-        if (row) addRow(row, rows)
-      }
+      const row = element.closest<HTMLElement>(candidate)
+      if (row) addRow(row, rows)
     }
     if (tabsChanged || rows.size) schedule()
   })

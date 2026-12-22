@@ -113,6 +113,36 @@
   white-space: nowrap;
 }
 
+.x-enhanced-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: currentColor;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.x-enhanced-copy:hover {
+  background: rgb(29 155 240 / 12%);
+  color: rgb(29 155 240);
+  opacity: 1;
+}
+
+.x-enhanced-copy:focus-visible {
+  outline: 2px solid rgb(29 155 240);
+  outline-offset: 2px;
+}
+
 /* Keep both rails on desktop and let the native layout handle smaller windows. */
 @media (min-width: 1440px) {
   [data-x-enhanced-home][data-x-enhanced-wide] {

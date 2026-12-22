@@ -8,20 +8,24 @@ const formatter = new Intl.DateTimeFormat(locale, {
   timeStyle: "short",
 })
 
-function getArticle(row: HTMLElement) {
+export function getPostArticle(row: HTMLElement) {
   if (row.localName === "article") return row
   return row.querySelector('article[data-testid="tweet"]') ?? row.querySelector("article")
 }
 
-function findPostTime(article: Element): HTMLTimeElement | undefined {
+export function findPostTime(article: Element): HTMLTimeElement | undefined {
   for (const time of article.querySelectorAll<HTMLTimeElement>(postTime)) {
     if (time.closest("article") !== article || time.closest(embeddedPost)) continue
     return time
   }
 }
 
+export function formatPostDate(date: Date) {
+  return formatter.format(date)
+}
+
 export function syncExactTime(row: HTMLElement, previous?: HTMLSpanElement) {
-  const article = getArticle(row)
+  const article = getPostArticle(row)
   const time = article ? findPostTime(article) : undefined
   const date = time?.dateTime ? new Date(time.dateTime) : undefined
 
@@ -30,7 +34,7 @@ export function syncExactTime(row: HTMLElement, previous?: HTMLSpanElement) {
     return
   }
 
-  const label = formatter.format(date)
+  const label = formatPostDate(date)
   const element = previous ?? document.createElement("span")
   if (!previous) {
     element.dataset.xEnhancedTime = ""

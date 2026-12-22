@@ -12,6 +12,9 @@ type Messages = Record<PreferenceKey, string> & {
   saveAuthorRules: string
   interface: string
   appearance: string
+  copyPostMarkdown: string
+  postCopied: string
+  postCopyFailed: string
 }
 
 const messages: Translations<Messages> = {
@@ -43,6 +46,9 @@ const messages: Translations<Messages> = {
     wideTimeline: "Widen the home timeline",
     classicStyle: "Classic Twitter styling",
     showExactTime: "Show exact post time",
+    copyPostMarkdown: "Copy post as Markdown",
+    postCopied: "Copied post as Markdown",
+    postCopyFailed: "Could not copy this post",
   },
   "zh-CN": {
     settings: "X 增强设置",
@@ -71,9 +77,15 @@ const messages: Translations<Messages> = {
     wideTimeline: "加宽首页时间线",
     classicStyle: "经典 Twitter 风格",
     showExactTime: "显示精确发布时间",
+    copyPostMarkdown: "复制推文为 Markdown",
+    postCopied: "已复制为 Markdown",
+    postCopyFailed: "无法复制这条推文",
   },
 }
 
-const language = document.documentElement.lang || navigator.language
+const language =
+  (typeof document !== "undefined" && document.documentElement.lang) ||
+  (typeof navigator !== "undefined" ? navigator.language : "") ||
+  "en"
 export const locale: Locale = /^zh(?:-|$)/iu.test(language) ? "zh-CN" : "en"
 export const copy = messages[locale]
