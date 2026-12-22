@@ -1,4 +1,5 @@
 import { copy, locale } from "./messages"
+import { zhihuSelectors } from "./site"
 
 const dateFormatter = new Intl.DateTimeFormat(locale, { dateStyle: "medium" })
 
@@ -6,13 +7,15 @@ export function syncPublishedTime(
   item: HTMLElement,
   previous?: HTMLTimeElement,
 ): HTMLTimeElement | undefined {
-  const article = item.matches(".Post-Main")
-  const dateField = article ? "datePublished" : "dateCreated"
-  const source = item.querySelector<HTMLMetaElement>(`:scope > meta[itemprop="${dateField}"]`)
+  const article = item.matches(zhihuSelectors.publishedTime.articleItem)
+  const meta = article
+    ? zhihuSelectors.publishedTime.articleMeta
+    : zhihuSelectors.publishedTime.defaultMeta
+  const source = item.querySelector<HTMLMetaElement>(meta)
   const author = item.querySelector(
     article
-      ? ":scope > .Post-Header .Post-Author .AuthorInfo-content"
-      : ":scope > .ContentItem-meta .AnswerItem-authorInfo .AuthorInfo-content",
+      ? zhihuSelectors.publishedTime.articleAuthor
+      : zhihuSelectors.publishedTime.defaultAuthor,
   )
   const date = source?.content && new Date(source.content)
 

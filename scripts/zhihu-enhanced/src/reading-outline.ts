@@ -1,6 +1,7 @@
 import { mountUserscript } from "@userscripts/core/mount"
 import { copy, locale } from "./messages"
 import outlineStyle from "./reading-outline.css?style"
+import { zhihuSelectors } from "./site"
 
 interface Heading {
   element: HTMLHeadingElement
@@ -24,12 +25,10 @@ export function syncReadingOutline(
   item: HTMLElement,
   previous?: ReadingOutline,
 ): ReadingOutline | undefined {
-  const content = item.querySelector<HTMLElement>(
-    ":scope > .RichContent, :scope > .Post-RichTextContainer",
-  )
-  const body = content?.querySelector<HTMLElement>(".RichText")
+  const content = item.querySelector<HTMLElement>(zhihuSelectors.readingOutline.content)
+  const body = content?.querySelector<HTMLElement>(zhihuSelectors.readingOutline.body)
   // Keep the outline within the article header to avoid changing Zhihu's observed content region.
-  const header = item.querySelector<HTMLElement>(":scope > .Post-Header")
+  const header = item.querySelector<HTMLElement>(zhihuSelectors.readingOutline.header)
   const parent = header ?? content?.parentElement
   if (!content || !body || !parent) {
     if (previous) removeReadingOutline(previous)

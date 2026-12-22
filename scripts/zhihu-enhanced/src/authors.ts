@@ -1,5 +1,6 @@
 import { GM_xmlhttpRequest } from "$"
 import type { BlockedAuthor } from "./preferences"
+import { zhihuSelectors } from "./site"
 import { getProfilePath } from "./urls"
 
 interface Member {
@@ -22,7 +23,9 @@ export function readSiteJson<T>(value: string | null): T | undefined {
 }
 
 export function getProfile(doc: Document, path: string): BlockedAuthor | undefined {
-  const data = readSiteJson<InitialData>(doc.querySelector("#js-initialData")?.textContent ?? null)
+  const data = readSiteJson<InitialData>(
+    doc.querySelector(zhihuSelectors.initialData)?.textContent ?? null,
+  )
   const member = Object.values(data?.initialState?.entities?.users ?? {}).find(
     (user) =>
       typeof user?.urlToken === "string" &&
@@ -31,7 +34,7 @@ export function getProfile(doc: Document, path: string): BlockedAuthor | undefin
       ) === path,
   )
 
-  const heading = doc.querySelector(".ProfileHeader-name")?.textContent?.trim()
+  const heading = doc.querySelector(zhihuSelectors.profileName)?.textContent?.trim()
   const name = typeof member?.name === "string" ? member.name : heading
   if (name && typeof member?.id === "string" && member.id) {
     return { path, name, id: member.id }

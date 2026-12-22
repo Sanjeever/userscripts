@@ -7,6 +7,7 @@ import { copy } from "./messages"
 import pageCss from "./page.css?raw"
 import { usePreferences } from "./preferences"
 import { getPageKind, supportsReaderUi } from "./routes"
+import { zhihuSelectors } from "./site"
 import { createUi } from "./ui"
 import { getProfilePath } from "./urls"
 
@@ -31,12 +32,14 @@ function start() {
 
   const content = new ContentEnhancer((main, matched) => {
     searchRoot =
-      kind === "search" ? (main?.querySelector<HTMLElement>(".SearchMain") ?? null) : null
+      kind === "search"
+        ? (main?.querySelector<HTMLElement>(zhihuSelectors.searchMain) ?? null)
+        : null
     matchCount = matched
     ui.renderSearch(searchRoot, matchCount, revealed)
     ui.renderProfile(
       kind === "profile"
-        ? (main?.querySelector<HTMLElement>(".ProfileHeader-contentHead") ?? null)
+        ? (main?.querySelector<HTMLElement>(zhihuSelectors.profileHeader) ?? null)
         : null,
       kind === "profile" ? getProfilePath(url.href) : undefined,
     )

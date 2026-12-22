@@ -1,11 +1,12 @@
 import type { PageKind } from "./routes"
+import { zhihuSelectors } from "./site"
 
 export function watchAutomaticLogin() {
   let interacted = false
   let dismissed = false
   let enabled = false
   let page = location.pathname
-  const selector = ".Modal-wrapper:has(.signFlowModal)"
+  const selector = zhihuSelectors.login.modal
 
   function recordInteraction(event: Event) {
     if (event.isTrusted) {
@@ -16,7 +17,7 @@ export function watchAutomaticLogin() {
 
   function dismiss(wrapper: Element) {
     if (!enabled || interacted || dismissed) return
-    const button = wrapper.querySelector<HTMLButtonElement>("button.Modal-closeButton")
+    const button = wrapper.querySelector<HTMLButtonElement>(zhihuSelectors.login.closeButton)
     if (!button?.getClientRects().length || button.disabled) return
 
     dismissed = true

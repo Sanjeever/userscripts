@@ -3,9 +3,9 @@ import type { BlockedAuthor } from "./preferences"
 import { syncPublishedTime } from "./published-time"
 import { removeReadingOutline, syncReadingOutline, type ReadingOutline } from "./reading-outline"
 import type { PageKind } from "./routes"
+import { zhihuSelectors } from "./site"
 import { getExternalTarget } from "./urls"
 
-const wrappedLinks = 'a[href*="link.zhihu.com/"]'
 const hiddenAttribute = "data-zhihu-enhanced-hidden"
 
 interface ContentOptions {
@@ -42,7 +42,8 @@ export class ContentEnhancer {
     const cards = getCardSelector(kind)
     this.showReadingDetails =
       wideLayout && (kind === "question" || kind === "answer" || kind === "article")
-    this.itemSelector = this.showReadingDetails && kind === "article" ? ".Post-Main" : cards
+    this.itemSelector =
+      this.showReadingDetails && kind === "article" ? zhihuSelectors.articleMain : cards
     this.filter = cards ? makeCardFilter(kind, url, keywords, authors) : undefined
     if (!this.showReadingDetails) this.clearReadingDetails()
     this.refresh()
@@ -76,7 +77,7 @@ export class ContentEnhancer {
   }
 
   private getRoot() {
-    return document.querySelector<HTMLElement>("main.App-main, main")
+    return document.querySelector<HTMLElement>(zhihuSelectors.appRoot)
   }
 
   private refresh() {
@@ -100,7 +101,7 @@ export class ContentEnhancer {
         this.updateItem(item)
     }
     if (root) {
-      for (const link of root.querySelectorAll<HTMLAnchorElement>(wrappedLinks))
+      for (const link of root.querySelectorAll<HTMLAnchorElement>(zhihuSelectors.wrappedLink))
         this.updateLink(link)
     }
     this.prune()
@@ -140,8 +141,7 @@ export class ContentEnhancer {
     const current = link.getAttribute("href")
     if (this.rewritten.get(link)?.target === current) return
     this.rewritten.delete(link)
-    if (!current || link.closest(".TopstoryItem--advertCard, .ADLinkCardContainer, .MCNLinkCard"))
-      return
+    if (!current || link.closest(zhihuSelectors.nonContentLink)) return
 
     const target = getExternalTarget(current)
     if (target) {
@@ -197,12 +197,12 @@ export class ContentEnhancer {
       }
       if (
         element instanceof HTMLAnchorElement &&
-        (element.matches(wrappedLinks) || this.rewritten.has(element))
+        (element.matches(zhihuSelectors.wrappedLink) || this.rewritten.has(element))
       ) {
         links.add(element)
       }
       if (subtree) {
-        for (const link of element.querySelectorAll<HTMLAnchorElement>(wrappedLinks))
+        for (const link of element.querySelectorAll<HTMLAnchorElement>(zhihuSelectors.wrappedLink))
           links.add(link)
       }
     }
