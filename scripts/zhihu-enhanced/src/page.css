@@ -57,7 +57,8 @@ html[data-zhihu-enhanced-reader] {
     [data-za-detail-view-path-module="SearchResultList"]
     > div:has([data-testid="Button:zhida_message_block_jump_entrance_top"]):not(
       :has(.SearchResult-Card)
-    ) {
+    ),
+  & .SearchMain .HotLanding > .List-item > :not(.HotLanding-contentList) {
     display: none !important;
   }
 }
