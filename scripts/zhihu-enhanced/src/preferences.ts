@@ -55,6 +55,43 @@ function readAuthors(value: unknown): BlockedAuthor[] {
   return [...authors.values()]
 }
 
+function sameKeywords(a: string[], b: string[]) {
+  return a.length === b.length && a.every((item, index) => item === b[index])
+}
+
+function sameAuthors(a: BlockedAuthor[], b: BlockedAuthor[]) {
+  return (
+    a.length === b.length &&
+    a.every((item, index) => {
+      const other = b[index]
+      return (
+        other !== undefined &&
+        item.path === other.path &&
+        item.name === other.name &&
+        item.id === other.id
+      )
+    })
+  )
+}
+
+// Apply each change to the current stored list so concurrent tabs do not overwrite each other.
+function updateList<T>(
+  key: string,
+  read: (value: unknown) => T[],
+  update: (current: T[]) => T[],
+  same: (a: T[], b: T[]) => boolean,
+) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const current = read(GM_getValue(key))
+    const next = update(current)
+    if (same(current, next)) return current
+    GM_setValue(key, next)
+    const stored = read(GM_getValue(key))
+    if (same(stored, next)) return stored
+  }
+  return read(GM_getValue(key))
+}
+
 const keys = {
   appearance: storageKey("zhihu-enhanced", "appearance"),
   wideLayout: storageKey("zhihu-enhanced", "wideLayout"),
@@ -87,32 +124,49 @@ export function setCollapseOnBlankClick(collapseOnBlankClick: boolean) {
 }
 
 export function addKeyword(value: string) {
-  const keywords = readKeywords(GM_getValue(keys.keywords))
   const normalized = normalizeKeyword(value)
-  if (!normalized || keywords.some((keyword) => normalizeKeyword(keyword) === normalized)) return
+  if (!normalized) return
 
-  const next = [...keywords, value.trim()]
-  GM_setValue(keys.keywords, next)
-  usePreferences.setState({ keywords: next })
+  const keywords = updateList(
+    keys.keywords,
+    readKeywords,
+    (current) =>
+      current.some((keyword) => normalizeKeyword(keyword) === normalized)
+        ? current
+        : [...current, value.trim()],
+    sameKeywords,
+  )
+  usePreferences.setState({ keywords })
 }
 
 export function removeKeyword(value: string) {
-  const next = readKeywords(GM_getValue(keys.keywords)).filter((keyword) => keyword !== value)
-  GM_setValue(keys.keywords, next)
-  usePreferences.setState({ keywords: next })
+  const keywords = updateList(
+    keys.keywords,
+    readKeywords,
+    (current) => current.filter((keyword) => keyword !== value),
+    sameKeywords,
+  )
+  usePreferences.setState({ keywords })
 }
 
 export function addAuthor(author: BlockedAuthor) {
-  const authors = readAuthors(GM_getValue(keys.authors))
-  const next = [...authors.filter((item) => item.path !== author.path), author]
-  GM_setValue(keys.authors, next)
-  usePreferences.setState({ authors: next })
+  const authors = updateList(
+    keys.authors,
+    readAuthors,
+    (current) => [...current.filter((item) => item.path !== author.path), author],
+    sameAuthors,
+  )
+  usePreferences.setState({ authors })
 }
 
 export function removeAuthor(path: string) {
-  const next = readAuthors(GM_getValue(keys.authors)).filter((author) => author.path !== path)
-  GM_setValue(keys.authors, next)
-  usePreferences.setState({ authors: next })
+  const authors = updateList(
+    keys.authors,
+    readAuthors,
+    (current) => current.filter((author) => author.path !== path),
+    sameAuthors,
+  )
+  usePreferences.setState({ authors })
 }
 
 GM_addValueChangeListener(keys.appearance, (_key, _old, value, remote) => {
