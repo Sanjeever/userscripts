@@ -32,6 +32,7 @@ preferences.subscribe((options, previous) => {
     options.hideReposts !== previous.hideReposts ||
     options.hideQuotes !== previous.hideQuotes ||
     options.hideFollowSuggestions !== previous.hideFollowSuggestions ||
+    options.showExactTime !== previous.showExactTime ||
     options.filterAuthors !== previous.filterAuthors ||
     options.authorRules !== previous.authorRules ||
     authorPresetKeys.some((key) => options[key] !== previous[key])

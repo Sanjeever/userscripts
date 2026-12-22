@@ -20,7 +20,7 @@ const groups = [
     name: copy.interface,
     keys: ["hideGrok", "hidePremium", "hideFollowSuggestions", "hideViews", "hideEngagementCounts"],
   },
-  { name: copy.appearance, keys: ["wideTimeline", "classicStyle"] },
+  { name: copy.appearance, keys: ["wideTimeline", "classicStyle", "showExactTime"] },
 ] satisfies { name: string; keys: PreferenceKey[] }[]
 
 function Preference({ name, controls }: { name: PreferenceKey; controls?: string }) {

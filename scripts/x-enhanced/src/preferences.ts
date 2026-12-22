@@ -18,6 +18,7 @@ export const defaults = {
   hideEngagementCounts: false,
   wideTimeline: true,
   classicStyle: false,
+  showExactTime: true,
 }
 
 export type Preferences = typeof defaults & { authorRules: string }

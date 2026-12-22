@@ -10,6 +10,7 @@ A Tampermonkey script for reading the Following timeline on desktop X.
 - Hide Grok, Premium promotions, and follow suggestions in supported parts of the interface.
 - Hide view counts. Interaction counts are visible by default and can be hidden in settings.
 - Widen the Home timeline on large screens. The optional classic styling uses blue accents and tighter spacing.
+- Show the exact post time next to the relative timestamp. This can be turned off in settings.
 
 Open **X Enhanced settings** in the Tampermonkey menu. Changes apply immediately and persist across tabs. Classic styling is off by default.
 

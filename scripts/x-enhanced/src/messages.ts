@@ -42,6 +42,7 @@ const messages: Translations<Messages> = {
     hideEngagementCounts: "Hide interaction counts",
     wideTimeline: "Widen the home timeline",
     classicStyle: "Classic Twitter styling",
+    showExactTime: "Show exact post time",
   },
   "zh-CN": {
     settings: "X 增强设置",
@@ -69,6 +70,7 @@ const messages: Translations<Messages> = {
     hideEngagementCounts: "隐藏互动计数",
     wideTimeline: "加宽首页时间线",
     classicStyle: "经典 Twitter 风格",
+    showExactTime: "显示精确发布时间",
   },
 }
 

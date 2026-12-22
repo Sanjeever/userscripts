@@ -1,4 +1,5 @@
 import { createAuthorMatcher, readPostAuthor } from "./author-filter"
+import { syncExactTime } from "./exact-time"
 import type { Preferences } from "./preferences"
 
 const hiddenTab = "data-x-enhanced-for-you"
@@ -87,6 +88,7 @@ function addCandidates(element: Element, rows: Set<HTMLElement>) {
 export function startTimeline(readPreferences: () => Preferences) {
   const root = document.documentElement
   const rows = new Set<HTMLElement>()
+  const exactTimes = new Map<HTMLElement, HTMLSpanElement>()
   let column: HTMLElement | undefined
   let tablist: HTMLElement | undefined
   let attemptedTab: HTMLElement | undefined
@@ -161,6 +163,14 @@ export function startTimeline(readPreferences: () => Preferences) {
 
     for (const row of rows) {
       if (!column?.contains(row)) continue
+      if (options.showExactTime) {
+        const time = syncExactTime(row, exactTimes.get(row))
+        if (time) exactTimes.set(row, time)
+        else exactTimes.delete(row)
+      } else {
+        exactTimes.get(row)?.remove()
+        exactTimes.delete(row)
+      }
       if (options.hideReposts || options.hideQuotes) {
         const kind = getPostKind(row)
         if (kind) row.setAttribute(postKind, kind)
@@ -176,6 +186,9 @@ export function startTimeline(readPreferences: () => Preferences) {
         row.removeAttribute(filteredAuthor)
       }
     }
+    for (const row of exactTimes.keys()) {
+      if (!row.isConnected) exactTimes.delete(row)
+    }
     rows.clear()
   }
 
@@ -186,7 +199,11 @@ export function startTimeline(readPreferences: () => Preferences) {
     }
     const options = readPreferences()
     const classify =
-      matchesAuthor || options.hideReposts || options.hideQuotes || options.hideFollowSuggestions
+      matchesAuthor ||
+      options.hideReposts ||
+      options.hideQuotes ||
+      options.hideFollowSuggestions ||
+      options.showExactTime
     for (const { target, addedNodes, attributeName } of records) {
       if (!matchesAuthor && (attributeName === "href" || attributeName === "alt")) continue
       const element = target instanceof Element ? target : target.parentElement
@@ -219,6 +236,7 @@ export function startTimeline(readPreferences: () => Preferences) {
       "data-icon",
       "data-pinned-timeline",
       "data-slot",
+      "datetime",
       "href",
     ],
   })

@@ -107,6 +107,12 @@
   }
 }
 
+[data-x-enhanced-time] {
+  margin-inline-start: 0.35em;
+  color: inherit;
+  white-space: nowrap;
+}
+
 /* Keep both rails on desktop and let the native layout handle smaller windows. */
 @media (min-width: 1440px) {
   [data-x-enhanced-home][data-x-enhanced-wide] {
