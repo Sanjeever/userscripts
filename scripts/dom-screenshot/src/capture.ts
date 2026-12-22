@@ -1,5 +1,6 @@
 import { snapdom } from "@zumer/snapdom"
 import { redactInputs } from "@zumer/snapdom-plugins/redact-inputs"
+import { visibleSize, type EditState, type Shape } from "./edit"
 import { viewportSize, type Rectangle, type Size } from "./geometry"
 
 export const hostId = "userscripts-dom-screenshot"
@@ -127,17 +128,78 @@ export function canvasToBlob(
   })
 }
 
+function mosaicRegion(
+  context: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  block: number,
+) {
+  const columns = Math.max(1, Math.ceil(width / block))
+  const rows = Math.max(1, Math.ceil(height / block))
+  const sample = document.createElement("canvas")
+  sample.width = columns
+  sample.height = rows
+  const sampleContext = sample.getContext("2d")
+  if (!sampleContext) return
+  sampleContext.imageSmoothingEnabled = false
+  sampleContext.drawImage(context.canvas, x, y, width, height, 0, 0, columns, rows)
+  context.save()
+  context.imageSmoothingEnabled = false
+  context.drawImage(sample, 0, 0, columns, rows, x, y, width, height)
+  context.restore()
+}
+
+function drawShape(
+  context: CanvasRenderingContext2D,
+  shape: Shape,
+  crop: Rectangle,
+  scaleX: number,
+  scaleY: number,
+  width: number,
+  height: number,
+) {
+  const shapeX = (shape.rect.x - crop.x) * scaleX
+  const shapeY = (shape.rect.y - crop.y) * scaleY
+  const left = Math.max(0, shapeX)
+  const top = Math.max(0, shapeY)
+  const right = Math.min(width, shapeX + shape.rect.width * scaleX)
+  const bottom = Math.min(height, shapeY + shape.rect.height * scaleY)
+  if (right - left < 1 || bottom - top < 1) return
+
+  if (shape.kind === "mosaic") {
+    mosaicRegion(context, left, top, right - left, bottom - top, Math.max(6, 12 * scaleX))
+    return
+  }
+
+  const line = Math.max(2, Math.round(3 * scaleX))
+  const lineWidth = Math.max(1, right - left - line)
+  const lineHeight = Math.max(1, bottom - top - line)
+  const offset = line / 2
+  context.save()
+  context.lineWidth = line + 2
+  context.strokeStyle = "rgba(255, 255, 255, 0.92)"
+  context.strokeRect(left + offset, top + offset, lineWidth, lineHeight)
+  context.lineWidth = line
+  context.strokeStyle = "#e5484d"
+  context.strokeRect(left + offset, top + offset, lineWidth, lineHeight)
+  context.restore()
+}
+
 export async function renderImage(
   source: SourceImage,
+  edit: EditState,
   format: ImageFormat,
 ): Promise<RenderedImage> {
   const { width: logicalWidth, height: logicalHeight, density } = source
-  if (!fitsOutput({ width: logicalWidth, height: logicalHeight }, density)) {
+  const size = visibleSize({ width: logicalWidth, height: logicalHeight }, edit.crop)
+  if (!fitsOutput(size, density)) {
     throw new CaptureError("tooLarge")
   }
 
-  const width = Math.max(1, Math.round(logicalWidth * density))
-  const height = Math.max(1, Math.round(logicalHeight * density))
+  const width = Math.max(1, Math.round(size.width * density))
+  const height = Math.max(1, Math.round(size.height * density))
   const canvas = document.createElement("canvas")
   canvas.width = width
   canvas.height = height
@@ -147,7 +209,24 @@ export async function renderImage(
     context.fillStyle = "#ffffff"
     context.fillRect(0, 0, width, height)
   }
-  context.drawImage(source.bitmap, 0, 0, width, height)
+
+  const crop = edit.crop ?? { x: 0, y: 0, width: logicalWidth, height: logicalHeight }
+  const scaleX = source.bitmap.width / logicalWidth
+  const scaleY = source.bitmap.height / logicalHeight
+  context.drawImage(
+    source.bitmap,
+    crop.x * scaleX,
+    crop.y * scaleY,
+    crop.width * scaleX,
+    crop.height * scaleY,
+    0,
+    0,
+    width,
+    height,
+  )
+  for (const shape of edit.shapes) {
+    drawShape(context, shape, crop, scaleX, scaleY, width, height)
+  }
   return finishImage(canvas, width, height, density, format)
 }
 

@@ -14,6 +14,7 @@ import {
   type SourceImage,
   type Target,
 } from "./capture"
+import { emptyEdit } from "./edit"
 import { messages } from "./messages"
 import { Picker } from "./picker"
 import { usePreferences } from "./preferences"
@@ -61,7 +62,7 @@ export function CaptureApp({
         source.bitmap.close()
         return
       }
-      const image = await renderImage(source, "png")
+      const image = await renderImage(source, emptyEdit(), "png")
       if (active) setView({ stage: "preview", snapshot, source, image, density })
       else source.bitmap.close()
     }).catch((error: unknown) => {

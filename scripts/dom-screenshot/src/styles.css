@@ -229,12 +229,22 @@
 }
 
 .screenshot-preview-header,
+.screenshot-preview-tools,
 .screenshot-preview-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
   padding: 8px 12px;
+}
+
+.screenshot-preview-tools {
+  padding-block-end: 0;
+}
+
+.screenshot-edit-hint {
+  margin: 4px 12px 0;
+  font-size: 12px;
 }
 
 .screenshot-preview-header h1 {
@@ -268,14 +278,38 @@
 }
 
 .screenshot-image {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-height: min(32dvh, 220px);
   padding: 12px;
+  margin-block-start: 8px;
   overflow: clip;
   border-block: 1px solid var(--border);
   background: var(--secondary);
+}
+
+.screenshot-canvas {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.screenshot-image[data-editing="true"] {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.screenshot-edit-draft {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #e5484d;
+  background: rgb(229 72 77 / 16%);
+  pointer-events: none;
 }
 
 .screenshot-image canvas {
@@ -288,7 +322,7 @@
     repeating-conic-gradient(var(--shot-checker) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
 }
 
-.screenshot-image[aria-busy="true"] canvas,
+.screenshot-canvas[aria-busy="true"] canvas,
 .screenshot-actions a[aria-disabled="true"] {
   opacity: 0.55;
 }
