@@ -291,6 +291,9 @@ importers:
 
   scripts/all-in-one:
     dependencies:
+      '@userscripts/copy-unlock':
+        specifier: workspace:*
+        version: link:../copy-unlock
       '@userscripts/csdn-enhanced':
         specifier: workspace:*
         version: link:../csdn-enhanced
@@ -312,6 +315,31 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.4
+      '@userscripts/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.0(@types/node@24.19.4)(jiti@2.7.0)
+      vite-plugin-monkey:
+        specifier: 'catalog:'
+        version: 8.1.1(postcss@8.5.34)(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0))
+
+  scripts/copy-unlock:
+    dependencies:
+      '@userscripts/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      zustand:
+        specifier: 'catalog:'
+        version: 5.1.0(@types/react@19.3.3)(react@19.3.1)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'

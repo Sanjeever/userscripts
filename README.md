@@ -6,7 +6,7 @@ A collection of personal Tampermonkey scripts, available together or individuall
 
 ## Install
 
-[Install All in One](https://github.com/Sanjeever/userscripts/releases/latest/download/all-in-one.user.js) to use DOM Screenshot and Show Password on HTTPS pages and enable the CSDN, X, and Zhihu enhancements on matching pages.
+[Install All in One](https://github.com/Sanjeever/userscripts/releases/latest/download/all-in-one.user.js) to use Copy Unlock, DOM Screenshot, and Show Password on HTTPS pages and enable the CSDN, X, and Zhihu enhancements on matching pages.
 
 If you switch from individual scripts, disable their copies and reload open tabs. The combined script has its own preferences. Starter Panel is a development example available separately.
 
@@ -15,6 +15,7 @@ If you switch from individual scripts, disable their copies and reload open tabs
 | Script | Target | Download |
 | --- | --- | --- |
 | [CSDN Enhanced](scripts/csdn-enhanced/README.md) | CSDN blog and main-site articles | [`csdn-enhanced.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/csdn-enhanced.user.js) |
+| [Copy Unlock](scripts/copy-unlock/README.md) | HTTPS pages | [`copy-unlock.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/copy-unlock.user.js) |
 | [DOM Screenshot](scripts/dom-screenshot/README.md) | HTTPS pages | [`dom-screenshot.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js) |
 | [Show Password](scripts/show-password/README.md) | HTTPS pages | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | Starter Panel | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
@@ -35,6 +36,7 @@ pnpm install
 | --- | --- |
 | All in One | `pnpm dev:all-in-one` |
 | [CSDN Enhanced](scripts/csdn-enhanced/README.md) | `pnpm dev:csdn-enhanced` |
+| [Copy Unlock](scripts/copy-unlock/README.md) | `pnpm dev:copy-unlock` |
 | [DOM Screenshot](scripts/dom-screenshot/README.md) | `pnpm dev:dom-screenshot` |
 | Show Password | `pnpm dev:show-password` |
 | Starter Panel | `pnpm dev:starter-panel` |

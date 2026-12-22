@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@userscripts/copy-unlock": "workspace:*",
     "@userscripts/csdn-enhanced": "workspace:*",
     "@userscripts/dom-screenshot": "workspace:*",
     "@userscripts/show-password": "workspace:*",

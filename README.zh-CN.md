@@ -6,7 +6,7 @@
 
 ## 安装
 
-[安装用户脚本合集（All in One）](https://github.com/Sanjeever/userscripts/releases/latest/download/all-in-one.user.js)，即可在 HTTPS 网页上使用 DOM 截图和显示密码，并在匹配页面启用 CSDN、X 和知乎增强。
+[安装用户脚本合集（All in One）](https://github.com/Sanjeever/userscripts/releases/latest/download/all-in-one.user.js)，即可在 HTTPS 网页上解除复制限制、截图和显示密码，并在匹配页面启用 CSDN、X 和知乎增强。
 
 从独立版切换时，请停用已安装的同功能脚本，并刷新已打开的标签页。合集单独保存偏好设置。脚本设置示例供开发参考，可以单独安装。
 
@@ -15,6 +15,7 @@
 | 脚本 | 适用网站 | 下载 |
 | --- | --- | --- |
 | [CSDN 增强](scripts/csdn-enhanced/README.zh-CN.md) | CSDN 博客与主站文章 | [`csdn-enhanced.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/csdn-enhanced.user.js) |
+| [解除复制限制](scripts/copy-unlock/README.zh-CN.md) | HTTPS 网页 | [`copy-unlock.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/copy-unlock.user.js) |
 | [DOM 截图](scripts/dom-screenshot/README.zh-CN.md) | HTTPS 网页 | [`dom-screenshot.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js) |
 | [显示密码](scripts/show-password/README.zh-CN.md) | HTTPS 网页 | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | 脚本设置示例 | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
@@ -35,6 +36,7 @@ pnpm install
 | --- | --- |
 | 用户脚本合集 | `pnpm dev:all-in-one` |
 | [CSDN 增强](scripts/csdn-enhanced/README.zh-CN.md) | `pnpm dev:csdn-enhanced` |
+| [解除复制限制](scripts/copy-unlock/README.zh-CN.md) | `pnpm dev:copy-unlock` |
 | [DOM 截图](scripts/dom-screenshot/README.zh-CN.md) | `pnpm dev:dom-screenshot` |
 | 显示密码 | `pnpm dev:show-password` |
 | 脚本设置示例 | `pnpm dev:starter-panel` |

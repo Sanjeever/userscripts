@@ -1,0 +1,7 @@
+html[data-copy-unlock] *,
+html[data-copy-unlock] *::before,
+html[data-copy-unlock] *::after {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
