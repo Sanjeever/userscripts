@@ -4,6 +4,7 @@ import { readPostMarkdown } from "./post-markdown"
 import { xSelectors } from "./site"
 
 const timers = new WeakMap<HTMLButtonElement, number>()
+const statuses = new WeakMap<HTMLButtonElement, HTMLSpanElement>()
 
 function findActionGroup(article: Element) {
   for (const group of article.querySelectorAll('[role="group"]')) {
@@ -13,18 +14,21 @@ function findActionGroup(article: Element) {
   }
 }
 
-function setLabel(button: HTMLButtonElement, text: string, label: string) {
-  button.textContent = text
-  button.title = label
-  button.setAttribute("aria-label", label)
+function setSymbol(button: HTMLButtonElement, symbol: string) {
+  const label = button.querySelector("span")
+  if (label) label.textContent = symbol
 }
 
 function reset(button: HTMLButtonElement) {
-  setLabel(button, "MD", copy.copyPostMarkdown)
+  setSymbol(button, "MD")
+  const status = statuses.get(button)
+  if (status) status.textContent = ""
 }
 
-function flash(button: HTMLButtonElement, text: string, label: string) {
-  setLabel(button, text, label)
+function report(button: HTMLButtonElement, symbol: string, message: string) {
+  setSymbol(button, symbol)
+  const status = statuses.get(button)
+  if (status) status.textContent = message
   window.clearTimeout(timers.get(button))
   timers.set(
     button,
@@ -37,14 +41,14 @@ function flash(button: HTMLButtonElement, text: string, label: string) {
 async function copyRow(row: HTMLElement, button: HTMLButtonElement) {
   const markdown = readPostMarkdown(row)
   if (!markdown) {
-    flash(button, "!", copy.postCopyFailed)
+    report(button, "!", copy.postCopyFailed)
     return
   }
   try {
     await navigator.clipboard.writeText(markdown)
-    flash(button, "✓", copy.postCopied)
+    report(button, "✓", copy.postCopied)
   } catch {
-    flash(button, "!", copy.postCopyFailed)
+    report(button, "!", copy.postCopyFailed)
   }
 }
 
@@ -52,7 +56,10 @@ export function syncCopyButton(row: HTMLElement, previous?: HTMLButtonElement) {
   const article = getPostArticle(row)
   const group = article ? findActionGroup(article) : undefined
   if (!group) {
-    previous?.remove()
+    if (previous) {
+      previous.remove()
+      statuses.get(previous)?.remove()
+    }
     return
   }
 
@@ -61,13 +68,29 @@ export function syncCopyButton(row: HTMLElement, previous?: HTMLButtonElement) {
     button.type = "button"
     button.className = "x-enhanced-copy"
     button.dataset.xEnhancedCopy = ""
-    reset(button)
+    button.title = copy.copyPostMarkdown
+    button.setAttribute("aria-label", copy.copyPostMarkdown)
+    const symbol = document.createElement("span")
+    symbol.setAttribute("aria-hidden", "true")
+    symbol.textContent = "MD"
+    button.append(symbol)
     button.addEventListener("click", (event) => {
       event.preventDefault()
       event.stopPropagation()
       void copyRow(row, button)
     })
   }
-  if (button.parentElement !== group) group.append(button)
+
+  let status = statuses.get(button)
+  if (!status) {
+    status = document.createElement("span")
+    status.className = "x-enhanced-copy-status"
+    status.setAttribute("role", "status")
+    statuses.set(button, status)
+  }
+  if (button.parentElement !== group) {
+    status.remove()
+    group.append(button, status)
+  }
   return button
 }

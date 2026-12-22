@@ -143,6 +143,17 @@
   outline-offset: 2px;
 }
 
+.x-enhanced-copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Keep both rails on desktop and let the native layout handle smaller windows. */
 @media (min-width: 1440px) {
   [data-x-enhanced-home][data-x-enhanced-wide] {
