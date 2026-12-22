@@ -2,15 +2,15 @@
 
 [简体中文](README.zh-CN.md)
 
-Capture a page element, the visible page, or a custom region as a 1× or 2× PNG. [Install DOM Screenshot](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js).
+Capture a page element, the visible page, or a custom region as a 1× or 2× image. [Install DOM Screenshot](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js).
 
 1. On an HTTPS page, open **Take screenshot** from the Tampermonkey menu.
 2. Choose **Element**, **Visible page**, or **Region**. In Element mode, use the up and down arrow keys to change the selection level. In Region mode, drag to select, then move or resize the box. The arrow keys move it, and Shift plus an arrow key resizes it.
-3. Check the preview and choose **Copy image** or **Download PNG**. Select **Reselect** to return to the page, or press Esc to close.
+3. Check the preview, then choose **Copy image** or download it as PNG, JPEG, or WebP. Select **Reselect** to return to the page, or press Esc to close.
 
 The picker’s settings menu lets you change the language and enable the **Alt+Shift+X** shortcut. The script generates images locally and masks input and textarea values in the capture. Page text, selected options, and images may still contain sensitive information.
 
-Cross-origin frames appear as placeholders. Some images, fonts, or video frames may be unavailable because of browser or site policy. If the browser declines clipboard access, use **Download PNG**. Pages with a strict image policy may prevent PNG export.
+Cross-origin frames appear as placeholders. Some images, fonts, or video frames may be unavailable because of browser or site policy. If the browser declines clipboard access, download the image. Copying always uses PNG. Pages with a strict image policy may prevent image export.
 
 ## Develop
 

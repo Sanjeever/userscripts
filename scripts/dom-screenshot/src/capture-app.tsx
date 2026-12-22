@@ -3,25 +3,35 @@ import { useEffect, useRef, useState } from "react"
 import {
   capture,
   CaptureError,
+  createSource,
   fitsOutput,
-  renderPng,
+  renderImage,
   runCaptureJob,
   snapshotSize,
   type Density,
-  type Png,
+  type RenderedImage,
   type Snapshot,
+  type SourceImage,
   type Target,
 } from "./capture"
-import { messages, type Messages } from "./messages"
+import { messages } from "./messages"
 import { Picker } from "./picker"
 import { usePreferences } from "./preferences"
 import { Preview } from "./preview"
 
+type CaptureMessage = "targetLost" | "tooLarge" | "decodeFailed" | "busy" | "captureFailed"
+
 type View =
   | { stage: "pick" }
   | { stage: "capture"; target: Target; density: Density }
-  | { stage: "preview"; snapshot: Snapshot; png: Png; density: Density }
-  | { stage: "error"; message: keyof Omit<Messages, "pixels"> }
+  | {
+      stage: "preview"
+      snapshot: Snapshot
+      source: SourceImage
+      image: RenderedImage
+      density: Density
+    }
+  | { stage: "error"; message: CaptureMessage }
 
 export function CaptureApp({
   initialFocus,
@@ -46,8 +56,14 @@ export function CaptureApp({
       const snapshot = await capture(request.target)
       if (!active) return
       const density = fitsOutput(snapshotSize(snapshot), request.density) ? request.density : 1
-      const png = await renderPng(snapshot, density)
-      if (active) setView({ stage: "preview", snapshot, png, density })
+      const source = await createSource(snapshot, density)
+      if (!active) {
+        source.bitmap.close()
+        return
+      }
+      const image = await renderImage(source, "png")
+      if (active) setView({ stage: "preview", snapshot, source, image, density })
+      else source.bitmap.close()
     }).catch((error: unknown) => {
       if (active)
         setView({
@@ -91,7 +107,16 @@ export function CaptureApp({
       {(view.stage === "preview" || view.stage === "error") && (
         <Preview
           copy={copy}
-          result={view.stage === "preview" ? view : undefined}
+          result={
+            view.stage === "preview"
+              ? {
+                  snapshot: view.snapshot,
+                  source: view.source,
+                  image: view.image,
+                  density: view.density,
+                }
+              : undefined
+          }
           error={view.stage === "error" ? copy[view.message] : undefined}
           reselect={() => setView({ stage: "pick" })}
           close={close}

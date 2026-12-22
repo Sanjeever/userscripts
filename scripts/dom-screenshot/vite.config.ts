@@ -8,8 +8,8 @@ export default defineUserscript({
   version: manifest.version,
   name: { en: "DOM Screenshot", "zh-CN": "DOM 截图" },
   description: {
-    en: "Capture an element, the visible page, or a region and copy or save a PNG.",
-    "zh-CN": "截取网页元素、可见区域或框选范围，并复制或下载 PNG。",
+    en: "Capture an element, the visible page, or a region and save it as PNG, JPEG, or WebP.",
+    "zh-CN": "截取网页元素、可见区域或框选范围，保存为 PNG、JPEG 或 WebP。",
   },
   icon: { file: new URL("./icon.svg", import.meta.url), type: "image/svg+xml" },
 })

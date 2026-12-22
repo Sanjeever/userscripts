@@ -1,22 +1,35 @@
 import { Button } from "@userscripts/ui/components/button"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import {
+  canvasToBlob,
+  createSource,
   fitsOutput,
-  renderPng,
+  renderImage,
   runCaptureJob,
-  snapshotSize,
   type Density,
-  type Png,
+  type ImageFormat,
+  type RenderedImage,
   type Snapshot,
+  type SourceImage,
 } from "./capture"
 import type { Messages } from "./messages"
 import { usePreferences } from "./preferences"
 
 interface Result {
   snapshot: Snapshot
-  png: Png
+  source: SourceImage
+  image: RenderedImage
   density: Density
 }
+
+interface PreviewState {
+  source: SourceImage
+  output: RenderedImage
+  density: Density
+  format: ImageFormat
+}
+
+const formats = ["png", "jpeg", "webp"] as const
 
 function warningMessages(snapshot: Snapshot | undefined, copy: Messages) {
   const descriptions = new Set<string>()
@@ -46,13 +59,18 @@ export function Preview({
   const image = useRef<HTMLDivElement>(null)
   const download = useRef<HTMLAnchorElement>(null)
   const active = useRef(false)
-  const [output, setOutput] = useState(result)
-  const [encoding, setEncoding] = useState<Density>()
+  const sourceRef = useRef<SourceImage | undefined>(undefined)
+  const [current, setCurrent] = useState<PreviewState | undefined>(
+    result
+      ? { source: result.source, output: result.image, density: result.density, format: "png" }
+      : undefined,
+  )
+  const [encoding, setEncoding] = useState(false)
   const [clipboard, setClipboard] = useState<"idle" | "writing" | "copied" | "failed">("idle")
   const [exportFailed, setExportFailed] = useState(false)
   const setDensity = usePreferences((state) => state.setDensity)
-  const [filename] = useState(
-    () => `screenshot-${new Date().toISOString().slice(0, 19).replaceAll(":", "-")}.png`,
+  const [basename] = useState(
+    () => `screenshot-${new Date().toISOString().slice(0, 19).replaceAll(":", "-")}`,
   )
 
   useLayoutEffect(() => {
@@ -66,13 +84,24 @@ export function Preview({
     }
   }, [])
 
+  useEffect(() => {
+    sourceRef.current = current?.source
+  }, [current])
+
+  useEffect(
+    () => () => {
+      sourceRef.current?.bitmap.close()
+    },
+    [],
+  )
+
   useLayoutEffect(() => {
-    if (!output) return
-    image.current?.replaceChildren(output.png.thumbnail)
-    const url = URL.createObjectURL(output.png.blob)
+    if (!current) return
+    image.current?.replaceChildren(current.output.thumbnail)
+    const url = URL.createObjectURL(current.output.blob)
     if (download.current) download.current.href = url
     return () => URL.revokeObjectURL(url)
-  }, [output])
+  }, [current])
 
   useEffect(() => {
     if (clipboard !== "copied") return
@@ -81,41 +110,77 @@ export function Preview({
   }, [clipboard])
 
   async function chooseDensity(density: Density) {
-    if (!output || output.density === density || encoding) return
-    setEncoding(density)
+    if (!result || !current || current.density === density || encoding) return
+    setEncoding(true)
     setClipboard("idle")
     setExportFailed(false)
     try {
-      const png = await runCaptureJob(() => renderPng(output.snapshot, density))
+      const next = await runCaptureJob(async () => {
+        const source = await createSource(result.snapshot, density)
+        try {
+          const output = await renderImage(source, current.format)
+          return { source, output }
+        } catch (error) {
+          source.bitmap.close()
+          throw error
+        }
+      })
       if (active.current) {
+        current.source.bitmap.close()
         setDensity(density)
-        setOutput({ ...output, density, png })
+        setCurrent({ ...current, source: next.source, output: next.output, density })
+      } else {
+        next.source.bitmap.close()
       }
     } catch {
       if (active.current) setExportFailed(true)
     } finally {
-      if (active.current) setEncoding(undefined)
+      if (active.current) setEncoding(false)
+    }
+  }
+
+  async function chooseFormat(format: ImageFormat) {
+    if (!current || current.format === format || encoding) return
+    setEncoding(true)
+    setClipboard("idle")
+    setExportFailed(false)
+    try {
+      const output = await runCaptureJob(() => renderImage(current.source, format))
+      if (active.current) setCurrent({ ...current, output, format })
+    } catch {
+      if (active.current) setExportFailed(true)
+    } finally {
+      if (active.current) setEncoding(false)
     }
   }
 
   async function copyImage() {
-    if (!output || encoding || clipboard === "writing") return
+    if (!current || encoding || clipboard === "writing") return
     setClipboard("writing")
     try {
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": output.png.blob })])
+      const blob =
+        current.format === "png"
+          ? current.output.blob
+          : await canvasToBlob(current.output.canvas, "image/png")
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })])
       if (active.current) setClipboard("copied")
     } catch {
       if (active.current) setClipboard("failed")
     }
   }
 
-  const warnings = warningMessages(output?.snapshot, copy)
+  const warnings = warningMessages(result?.snapshot, copy)
   const status = clipboard === "failed" ? copy.copyFailed : exportFailed ? copy.captureFailed : ""
-  const canDouble = output && fitsOutput(snapshotSize(output.snapshot), 2)
-  if (output && !canDouble) warnings.unshift(copy.reducedDensity)
-  const frameWidth = output
-    ? Math.min(832, Math.max(540, snapshotSize(output.snapshot).width + 26))
-    : 420
+  const visibleWidth = current ? current.output.width / current.density : undefined
+  const visibleHeight = current ? current.output.height / current.density : undefined
+  const canDouble =
+    !!result &&
+    !!visibleWidth &&
+    !!visibleHeight &&
+    fitsOutput({ width: visibleWidth, height: visibleHeight }, 2)
+  if (current && !canDouble) warnings.unshift(copy.reducedDensity)
+  const frameWidth = visibleWidth ? Math.min(832, Math.max(540, visibleWidth + 26)) : 420
+  const extension = current?.format === "jpeg" ? "jpg" : (current?.format ?? "png")
 
   return (
     <dialog
@@ -142,18 +207,38 @@ export function Preview({
           ×
         </Button>
       </header>
-      {output ? (
+      {current ? (
         <>
           <div
             ref={image}
             className="screenshot-image"
             role="img"
             aria-label={copy.preview}
-            aria-busy={!!encoding}
+            aria-busy={encoding}
           />
           <div className="screenshot-preview-footer">
             <div className="screenshot-output">
-              <output aria-live="polite">{copy.pixels(output.png.width, output.png.height)}</output>
+              <output aria-live="polite">
+                {copy.pixels(current.output.width, current.output.height)}
+              </output>
+              <select
+                className="screenshot-format focus-ring"
+                aria-label={copy.format}
+                value={current.format}
+                disabled={encoding || clipboard === "writing"}
+                onChange={(event) => {
+                  const value = event.currentTarget.value
+                  if (value === "png" || value === "jpeg" || value === "webp") {
+                    void chooseFormat(value)
+                  }
+                }}
+              >
+                {formats.map((format) => (
+                  <option key={format} value={format}>
+                    {copy.formatOptions[format]}
+                  </option>
+                ))}
+              </select>
               <div className="screenshot-density" role="group" aria-label={copy.resolution}>
                 {([1, 2] as const).map((density) => (
                   <Button
@@ -161,10 +246,8 @@ export function Preview({
                     key={density}
                     size="sm"
                     variant="ghost"
-                    aria-pressed={output.density === density}
-                    disabled={
-                      !!encoding || clipboard === "writing" || (density === 2 && !canDouble)
-                    }
+                    aria-pressed={current.density === density}
+                    disabled={encoding || clipboard === "writing" || (density === 2 && !canDouble)}
                     title={density === 2 && !canDouble ? copy.reducedDensity : undefined}
                     onClick={() => void chooseDensity(density)}
                   >
@@ -180,9 +263,9 @@ export function Preview({
               <Button asChild size="sm" variant="outline">
                 <a
                   ref={download}
-                  aria-disabled={!!encoding}
+                  aria-disabled={encoding}
                   tabIndex={encoding ? -1 : undefined}
-                  download={filename}
+                  download={`${basename}.${extension}`}
                   onClick={(event) => {
                     if (encoding) event.preventDefault()
                   }}
@@ -194,7 +277,7 @@ export function Preview({
                 ref={initialAction}
                 type="button"
                 size="sm"
-                disabled={!!encoding || clipboard === "writing"}
+                disabled={encoding || clipboard === "writing"}
                 onClick={() => void copyImage()}
               >
                 {clipboard === "copied"
