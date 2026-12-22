@@ -1,12 +1,12 @@
 import { isLocale, localeLabels } from "@userscripts/core/i18n"
 import { Button } from "@userscripts/ui/components/button"
+import { SettingsSelect } from "@userscripts/ui/components/settings"
 import { useId, useState } from "react"
 import { messages } from "./messages"
 import { usePreferences } from "./preferences"
 
 export function SettingsPanel() {
   const panelId = useId()
-  const languageId = useId()
   const [open, setOpen] = useState(false)
   const locale = usePreferences((state) => state.locale)
   const setLocale = usePreferences((state) => state.setLocale)
@@ -28,28 +28,19 @@ export function SettingsPanel() {
           {copy.settings}
         </Button>
         <div id={panelId} hidden={!open} className="w-72 max-w-full">
-          <div className="flex items-center justify-between gap-4 rounded-lg border border-solid border-border bg-background p-4">
-            <label htmlFor={languageId} className="text-sm font-medium">
-              {copy.language}
-            </label>
-            <select
-              id={languageId}
+          <div className="rounded-lg border border-solid border-border bg-background p-4">
+            <SettingsSelect
+              label={copy.language}
               value={locale}
-              onChange={(event) => {
-                const value = event.currentTarget.value
-
-                if (isLocale(value)) {
-                  setLocale(value)
-                }
+              options={Object.entries(localeLabels).map(([value, label]) => ({
+                value,
+                label,
+                lang: value,
+              }))}
+              onChange={(value) => {
+                if (isLocale(value)) setLocale(value)
               }}
-              className="focus-ring h-10 rounded-md border border-solid border-input bg-background px-2 text-sm"
-            >
-              {Object.entries(localeLabels).map(([value, label]) => (
-                <option key={value} lang={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
+            />
           </div>
         </div>
       </div>

@@ -1,5 +1,10 @@
 import { mountUserscript } from "@userscripts/core/mount"
 import { Button } from "@userscripts/ui/components/button"
+import {
+  SettingsDialog,
+  SettingsSection,
+  SettingsToggle,
+} from "@userscripts/ui/components/settings"
 import { useId, useState } from "react"
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
@@ -21,17 +26,13 @@ const groups = [
 function Preference({ name, controls }: { name: PreferenceKey; controls?: string }) {
   const enabled = useStore(preferences, (state) => state[name])
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-3 px-1 text-sm">
-      <input
-        type="checkbox"
-        name={name}
-        aria-controls={controls}
-        className="focus-ring size-4 shrink-0 cursor-pointer accent-primary"
-        checked={enabled}
-        onChange={(event) => setPreference(name, event.currentTarget.checked)}
-      />
-      {copy[name]}
-    </label>
+    <SettingsToggle
+      name={name}
+      label={copy[name]}
+      controls={controls}
+      checked={enabled}
+      onChange={(checked) => setPreference(name, checked)}
+    />
   )
 }
 
@@ -109,38 +110,20 @@ function AuthorFilter() {
 }
 
 function Settings() {
-  const title = useId()
   return (
-    <dialog
-      lang={locale}
-      aria-labelledby={title}
-      className="settings-dialog m-auto overflow-auto rounded-lg border border-solid border-border bg-background p-0 text-foreground"
-    >
-      <div className="flex items-center justify-between gap-3 border-b border-solid border-border px-5 py-3">
-        <h1 id={title} className="text-base font-semibold">
-          {copy.settings}
-        </h1>
-        <form method="dialog">
-          <Button type="submit" variant="ghost" size="sm" autoFocus>
-            {copy.close}
-          </Button>
-        </form>
-      </div>
-      <div className="grid gap-3 px-5 py-4">
-        {groups.map(({ name, keys }) => (
-          <fieldset key={name} className="min-w-0 border-0">
-            <legend className="px-1 pt-1 pb-0.5 text-xs font-semibold">{name}</legend>
-            {keys.map((key) =>
-              key === "filterAuthors" ? (
-                <AuthorFilter key={key} />
-              ) : (
-                <Preference key={key} name={key} />
-              ),
-            )}
-          </fieldset>
-        ))}
-      </div>
-    </dialog>
+    <SettingsDialog title={copy.settings} closeLabel={copy.close} lang={locale}>
+      {groups.map(({ name, keys }) => (
+        <SettingsSection key={name} title={name}>
+          {keys.map((key) =>
+            key === "filterAuthors" ? (
+              <AuthorFilter key={key} />
+            ) : (
+              <Preference key={key} name={key} />
+            ),
+          )}
+        </SettingsSection>
+      ))}
+    </SettingsDialog>
   )
 }
 

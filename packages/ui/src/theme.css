@@ -56,6 +56,23 @@
     text-align: start;
   }
 
+  .settings-dialog {
+    box-sizing: border-box;
+    width: min(30rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    font: inherit;
+  }
+
+  .settings-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .settings-dialog::backdrop {
+    background: var(--userscript-ui-backdrop, rgb(0 0 0 / 45%));
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
   @media (prefers-color-scheme: dark) {
     .userscript-root {
       --background: var(--userscript-ui-background, #171717);
