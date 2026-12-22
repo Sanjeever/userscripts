@@ -1,7 +1,7 @@
 import { locale } from "./messages"
+import { xSelectors } from "./site"
 
-const embeddedPost = '[data-slot="embedded-tweet-frame"]'
-const postTime = "time[datetime]"
+const timeline = xSelectors.timeline
 
 const formatter = new Intl.DateTimeFormat(locale, {
   dateStyle: "medium",
@@ -10,12 +10,12 @@ const formatter = new Intl.DateTimeFormat(locale, {
 
 export function getPostArticle(row: HTMLElement) {
   if (row.localName === "article") return row
-  return row.querySelector('article[data-testid="tweet"]') ?? row.querySelector("article")
+  return row.querySelector(timeline.article) ?? row.querySelector(timeline.articleAny)
 }
 
 export function findPostTime(article: Element): HTMLTimeElement | undefined {
-  for (const time of article.querySelectorAll<HTMLTimeElement>(postTime)) {
-    if (time.closest("article") !== article || time.closest(embeddedPost)) continue
+  for (const time of article.querySelectorAll<HTMLTimeElement>(timeline.postTime)) {
+    if (time.closest("article") !== article || time.closest(timeline.embeddedPost)) continue
     return time
   }
 }

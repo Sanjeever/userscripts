@@ -2,12 +2,14 @@ import { createAuthorMatcher, readPostAuthor } from "./author-filter"
 import { syncExactTime } from "./exact-time"
 import { syncCopyButton } from "./post-actions"
 import type { Preferences } from "./preferences"
+import { xSelectors } from "./site"
 
 const hiddenTab = "data-x-enhanced-for-you"
 const postKind = "data-x-enhanced-post"
 const filteredAuthor = "data-x-enhanced-filtered-author"
 const followSuggestions = "data-x-enhanced-follow-suggestions"
-const cell = '[data-testid="cellInnerDiv"]'
+const timeline = xSelectors.timeline
+const cell = timeline.cell
 const candidate = `${cell}, [data-href]:has(> article), article[data-testid="tweet"], [${postKind}], [${filteredAuthor}]`
 const legacyQuote = /^(?:quote|quote tweet|quoted post|引用|引用推文|引用帖子|引用貼文)$/iu
 const suggestionHeading = /^(?:who to follow|推荐关注|为你推荐关注|推薦關注|跟隨誰)$/iu
@@ -15,9 +17,9 @@ const legacyRepost =
   /(?:\b(?:reposted|retweeted)|已?(?:转发|转帖|轉發|轉貼|轉推)(?:了|过|過)?(?:这条推文|此貼文)?)$/iu
 
 function getTimelineTabs(main: HTMLElement) {
-  const tablists = main.querySelectorAll<HTMLElement>('[role="tablist"]')
+  const tablists = main.querySelectorAll<HTMLElement>(timeline.tablist)
   for (const tablist of tablists) {
-    const tabs = [...tablist.querySelectorAll<HTMLElement>('[role="tab"]')]
+    const tabs = [...tablist.querySelectorAll<HTMLElement>(timeline.tab)]
     const following =
       tabs.find((tab) => tab.dataset.pinnedTimeline === "following") ??
       tabs.find((tab) =>
@@ -33,37 +35,34 @@ function getTimelineTabs(main: HTMLElement) {
 }
 
 function isFollowSuggestion(row: HTMLElement) {
-  if (!row.matches(cell) || row.querySelector("article")) return false
-  const heading = row.querySelector("h2, [role=heading]")
+  if (!row.matches(cell) || row.querySelector(timeline.articleAny)) return false
+  const heading = row.querySelector(timeline.heading)
   return !!heading && suggestionHeading.test(heading.textContent.trim())
 }
 
 function getPostKind(row: HTMLElement) {
-  if (row.matches("[data-href]")) {
+  if (row.matches(timeline.statusHref)) {
     if (!/^\/[\w]+\/status\/\d+(?:[/?#]|$)/u.test(row.getAttribute("data-href") ?? "")) return
-    const article = row.querySelector(":scope > article")
+    const article = row.querySelector(`:scope > ${timeline.articleAny}`)
     if (!article) return
 
     const context = article.firstElementChild
-    const repost = context?.querySelector(
-      '[data-icon="icon-repost-fill"], use[href="#icon-repost-fill"]',
-    )
+    const repost = context?.querySelector(timeline.repostIcon)
     return postKinds(
       repost?.closest("article") === article,
-      !!article.querySelector('[data-slot="embedded-tweet-frame"]'),
+      !!article.querySelector(timeline.embeddedPost),
     )
   }
 
-  const article =
-    row.localName === "article" ? row : row.querySelector('article[data-testid="tweet"]')
+  const article = row.localName === "article" ? row : row.querySelector(timeline.article)
   if (!article) return
-  const context = article.querySelector('[data-testid="socialContext"]')
-  const quote = [...article.querySelectorAll('div[id^="id__"] > div[dir] > span')].some((label) =>
+  const context = article.querySelector(timeline.socialContext)
+  const quote = [...article.querySelectorAll(timeline.quotedLabel)].some((label) =>
     legacyQuote.test(label.textContent.trim()),
   )
   return postKinds(
     !!context && legacyRepost.test(context.textContent.trim()),
-    quote || !!article.querySelector("article"),
+    quote || !!article.querySelector(timeline.articleAny),
   )
 }
 
@@ -137,11 +136,11 @@ export function startTimeline(readPreferences: () => Preferences) {
     frame = 0
     const options = readPreferences()
     const home = location.pathname === "/home" || location.pathname === "/"
-    const main = home ? document.querySelector<HTMLElement>("main") : null
+    const main = home ? document.querySelector<HTMLElement>(timeline.main) : null
     // X changes the URL while its photo viewer overlays the mounted timeline.
     const photo = /^\/[\w]+\/status\/\d+\/photo\/\d+\/?$/u.test(location.pathname)
     const next = main
-      ? (main.querySelector<HTMLElement>('[data-testid="primaryColumn"]') ?? main)
+      ? (main.querySelector<HTMLElement>(timeline.primaryColumn) ?? main)
       : photo && column?.isConnected
         ? column
         : undefined

@@ -1,9 +1,8 @@
 import { findPostTime, formatPostDate, getPostArticle } from "./exact-time"
 import { readPostAuthor } from "./author-filter"
+import { xSelectors } from "./site"
 
-const embeddedPost = '[data-slot="embedded-tweet-frame"]'
-const statusLink = 'a[href*="/status/"]'
-const tweetText = '[data-testid="tweetText"]'
+const timeline = xSelectors.timeline
 
 export interface PostMarkdown {
   displayName: string
@@ -49,8 +48,8 @@ function readPostBody(element: Element) {
 }
 
 function findPostText(article: Element) {
-  for (const element of article.querySelectorAll(tweetText)) {
-    if (element.closest("article") !== article || element.closest(embeddedPost)) continue
+  for (const element of article.querySelectorAll(timeline.tweetText)) {
+    if (element.closest("article") !== article || element.closest(timeline.embeddedPost)) continue
     return element
   }
 }
@@ -60,7 +59,9 @@ export function readPostMarkdown(row: HTMLElement): string | undefined {
   if (!article) return
 
   const time = findPostTime(article)
-  const link = time?.closest<HTMLAnchorElement>(statusLink) ?? article.querySelector(statusLink)
+  const link =
+    time?.closest<HTMLAnchorElement>(timeline.statusLink) ??
+    article.querySelector(timeline.statusLink)
   const href = link?.getAttribute("href")
   if (!href) return
 

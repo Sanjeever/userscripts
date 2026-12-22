@@ -1,13 +1,14 @@
 import { getPostArticle } from "./exact-time"
 import { copy } from "./messages"
 import { readPostMarkdown } from "./post-markdown"
+import { xSelectors } from "./site"
 
-const embeddedPost = '[data-slot="embedded-tweet-frame"]'
 const timers = new WeakMap<HTMLButtonElement, number>()
 
 function findActionGroup(article: Element) {
   for (const group of article.querySelectorAll('[role="group"]')) {
-    if (group.closest("article") !== article || group.closest(embeddedPost)) continue
+    if (group.closest("article") !== article || group.closest(xSelectors.timeline.embeddedPost))
+      continue
     return group
   }
 }

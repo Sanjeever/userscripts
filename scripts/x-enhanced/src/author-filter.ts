@@ -1,4 +1,5 @@
 import type { PreferenceKey, Preferences } from "./preferences"
+import { xSelectors } from "./site"
 
 export const authorPresets = {
   authorPresetMtf: /\b(?:mtf|male[ -]+to[ -]+female)\b/u,
@@ -12,8 +13,8 @@ export const authorPresetKeys = Object.keys(authorPresets) as (keyof typeof auth
 const handlePattern = /^[a-z0-9_]{1,15}$/iu
 const profilePath = /^\/([a-z0-9_]{1,15})$/iu
 const statusPath = /^\/([a-z0-9_]{1,15})\/status\/\d+(?:[/?#]|$)/iu
-const legacyAuthor = '[data-testid="User-Name"]'
-const embeddedPost = '[data-slot="embedded-tweet-frame"]'
+const legacyAuthor = xSelectors.timeline.legacyAuthor
+const embeddedPost = xSelectors.timeline.embeddedPost
 const emoji = /\p{Extended_Pictographic}/u
 
 type PostAuthor = { handle: string; displayName: string }
