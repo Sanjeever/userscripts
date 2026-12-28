@@ -1,0 +1,17 @@
+@import "tailwindcss" source(none);
+@import "@userscripts/ui/theme.css";
+
+@source ".";
+@source "../../../packages/ui/src";
+
+.settings-dialog > header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--background);
+}
+
+.settings-dialog fieldset + fieldset {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
