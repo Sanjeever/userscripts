@@ -4,6 +4,7 @@ import { features } from "./src/features.ts"
 
 export default defineUserscript({
   id: "all-in-one",
+  author: "Sanjeever, zebulmace",
   version: manifest.version,
   name: { en: "All in One", "zh-CN": "用户脚本合集" },
   description: {

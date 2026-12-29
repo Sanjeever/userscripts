@@ -6,7 +6,7 @@ Watch videos on [Douyin](https://www.douyin.com/) at the highest available quali
 
 ## Install one copy
 
-With [Tampermonkey](https://www.tampermonkey.net/) enabled, choose [Douyin Evolved](https://github.com/Sanjeever/userscripts/releases/latest/download/douyin-evolved.user.js) for Douyin alone or [All in One](https://github.com/Sanjeever/userscripts/releases/latest/download/all-in-one.user.js) for the full collection. If the [latest release](https://github.com/Sanjeever/userscripts/releases/latest) predates Douyin support, follow the local build steps below.
+[@zebulmace](https://github.com/zebulmace) contributed [both the standalone script and its All in One integration](https://github.com/Sanjeever/userscripts/pull/1). If the [latest release](https://github.com/Sanjeever/userscripts/releases/latest) includes `douyin-evolved.user.js`, open that file or `all-in-one.user.js` with [Tampermonkey](https://www.tampermonkey.net/) enabled. For v1.2.0 and earlier, build from the `main` branch as described below.
 
 From the repository root, use the versions of [Node.js](../../.node-version) and [pnpm](../../package.json) specified by the project.
 

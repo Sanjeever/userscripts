@@ -19,6 +19,7 @@ export interface ScriptScope {
 interface ScriptConfig extends ScriptScope {
   id: string
   version: string
+  author?: string
   name: { en: string; "zh-CN": string }
   description: { en: string; "zh-CN": string }
   icon: { file: URL; type: `image/${string}` }
@@ -51,7 +52,7 @@ export function defineUserscript(script: ScriptConfig) {
           },
           namespace: repository,
           version: script.version,
-          author: "Sanjeever",
+          author: script.author ?? "Sanjeever",
           license: "MIT",
           icon,
           homepageURL: repository,

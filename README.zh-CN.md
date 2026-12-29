@@ -8,7 +8,9 @@
 
 [用户脚本合集（All in One）](https://github.com/Sanjeever/userscripts/releases/latest/download/all-in-one.user.js)可在 HTTPS 网页上解除复制限制、净化外链、截图和显示密码。CSDN、抖音、X 和知乎增强仅在各自对应的网站上运行。
 
-启用 [Tampermonkey](https://www.tampermonkey.net/) 后打开 `.user.js` 链接，或在管理面板中导入本地文件。下载链接指向[最新稳定版](https://github.com/Sanjeever/userscripts/releases/latest)。如果该版本还未包含抖音增强，可[在本地生成独立版或合集](#生成可安装脚本)。
+启用 [Tampermonkey](https://www.tampermonkey.net/) 后打开 `.user.js` 链接，或在管理面板中导入本地文件。
+
+v1.2.0 发布后，[@zebulmace](https://github.com/zebulmace) 贡献了[抖音增强独立版并将其接入合集](https://github.com/Sanjeever/userscripts/pull/1)。如果[最新稳定版](https://github.com/Sanjeever/userscripts/releases/latest)中还没有 `douyin-evolved.user.js`，可[在本地生成独立版或合集](#生成可安装脚本)。
 
 从独立版切换时，请停用已安装的同功能脚本，并刷新已打开的标签页。合集单独保存偏好设置。脚本设置示例供开发参考，可以单独安装。
 
@@ -19,7 +21,7 @@
 | [CSDN 增强](scripts/csdn-enhanced/README.zh-CN.md) | CSDN 博客与主站文章 | [`csdn-enhanced.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/csdn-enhanced.user.js) |
 | [解除复制限制](scripts/copy-unlock/README.zh-CN.md) | HTTPS 网页 | [`copy-unlock.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/copy-unlock.user.js) |
 | [DOM 截图](scripts/dom-screenshot/README.zh-CN.md) | HTTPS 网页 | [`dom-screenshot.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js) |
-| [抖音增强](scripts/douyin-evolved/README.zh-CN.md) | `www.douyin.com`、`live.douyin.com` | [`douyin-evolved.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/douyin-evolved.user.js) |
+| [抖音增强](scripts/douyin-evolved/README.zh-CN.md) | `www.douyin.com`、`live.douyin.com` | [本地生成](#生成可安装脚本) |
 | [外链净化](scripts/link-cleaner/README.zh-CN.md) | HTTPS 网页 | [`link-cleaner.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/link-cleaner.user.js) |
 | [显示密码](scripts/show-password/README.zh-CN.md) | HTTPS 网页 | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | 脚本设置示例 | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |

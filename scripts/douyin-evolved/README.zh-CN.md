@@ -6,7 +6,7 @@
 
 ## 选择一种安装方式
 
-启用 [Tampermonkey](https://www.tampermonkey.net/) 后，选择[抖音增强独立版](https://github.com/Sanjeever/userscripts/releases/latest/download/douyin-evolved.user.js)或[用户脚本合集](https://github.com/Sanjeever/userscripts/releases/latest/download/all-in-one.user.js)。如果[最新稳定版](https://github.com/Sanjeever/userscripts/releases/latest)还未包含抖音增强，请按下方步骤在本地生成。
+[@zebulmace](https://github.com/zebulmace) 贡献了[抖音增强独立版并将其接入合集](https://github.com/Sanjeever/userscripts/pull/1)。如果[最新稳定版](https://github.com/Sanjeever/userscripts/releases/latest)中已有 `douyin-evolved.user.js`，启用 [Tampermonkey](https://www.tampermonkey.net/) 后，打开该文件或合集 `all-in-one.user.js` 即可安装。v1.2.0 及更早版本尚未包含抖音增强，请按下方步骤从 `main` 分支构建。
 
 使用项目指定的 [Node.js](../../.node-version) 和 [pnpm](../../package.json) 版本，在仓库根目录执行以下命令。
 

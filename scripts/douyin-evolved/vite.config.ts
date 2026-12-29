@@ -4,6 +4,7 @@ import manifest from "./package.json" with { type: "json" }
 
 export default defineUserscript({
   id: "douyin-evolved",
+  author: "zebulmace",
   ...scope,
   version: manifest.version,
   name: { en: "Douyin Evolved", "zh-CN": "抖音增强" },

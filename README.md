@@ -8,7 +8,9 @@ A collection of personal Tampermonkey scripts, available together or individuall
 
 [All in One](https://github.com/Sanjeever/userscripts/releases/latest/download/all-in-one.user.js) combines Copy Unlock, Link Cleaner, DOM Screenshot, and Show Password on HTTPS pages. It loads the CSDN, Douyin, X, and Zhihu enhancements only on their respective sites.
 
-Open a `.user.js` link with [Tampermonkey](https://www.tampermonkey.net/) enabled or import the local file from its dashboard. If the [latest release](https://github.com/Sanjeever/userscripts/releases/latest) predates Douyin support, [build the standalone script or All in One locally](#build-installable-scripts).
+Open a `.user.js` link with [Tampermonkey](https://www.tampermonkey.net/) enabled or import the local file from its dashboard.
+
+[@zebulmace](https://github.com/zebulmace) contributed [Douyin Evolved and its All in One integration](https://github.com/Sanjeever/userscripts/pull/1) after v1.2.0. If the [latest release](https://github.com/Sanjeever/userscripts/releases/latest) has no `douyin-evolved.user.js` asset, [build the standalone script or All in One locally](#build-installable-scripts).
 
 If you switch from individual scripts, disable their copies and reload open tabs. The combined script has its own preferences. Starter Panel is a development example available separately.
 
@@ -19,7 +21,7 @@ If you switch from individual scripts, disable their copies and reload open tabs
 | [CSDN Enhanced](scripts/csdn-enhanced/README.md) | CSDN blog and main-site articles | [`csdn-enhanced.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/csdn-enhanced.user.js) |
 | [Copy Unlock](scripts/copy-unlock/README.md) | HTTPS pages | [`copy-unlock.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/copy-unlock.user.js) |
 | [DOM Screenshot](scripts/dom-screenshot/README.md) | HTTPS pages | [`dom-screenshot.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/dom-screenshot.user.js) |
-| [Douyin Evolved](scripts/douyin-evolved/README.md) | `www.douyin.com` and `live.douyin.com` | [`douyin-evolved.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/douyin-evolved.user.js) |
+| [Douyin Evolved](scripts/douyin-evolved/README.md) | `www.douyin.com` and `live.douyin.com` | [Build locally](#build-installable-scripts) |
 | [Link Cleaner](scripts/link-cleaner/README.md) | HTTPS pages | [`link-cleaner.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/link-cleaner.user.js) |
 | [Show Password](scripts/show-password/README.md) | HTTPS pages | [`show-password.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/show-password.user.js) |
 | Starter Panel | `example.com` | [`starter-panel.user.js`](https://github.com/Sanjeever/userscripts/releases/latest/download/starter-panel.user.js) |
