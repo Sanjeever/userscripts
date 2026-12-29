@@ -31,6 +31,8 @@ export const blockMessages: Translations<BlockMessages> = {
       alreadyBlocked: (name) => `@${name} is already blocked.`,
       changed: () => "Block canceled because the author changed or quick blocking was turned off.",
       following: (name) => `You follow @${name}. Block canceled.`,
+      unknownFollowStatus: (name) =>
+        `Could not verify whether you follow @${name}. Block canceled.`,
       success: (name) => `Blocked @${name}.`,
       failed: (_, reason) =>
         reason
@@ -56,6 +58,7 @@ export const blockMessages: Translations<BlockMessages> = {
       alreadyBlocked: (name) => `@${name} 已在黑名单中。`,
       changed: () => "当前作者已变化或功能已关闭，已取消拉黑。",
       following: (name) => `已关注 @${name}，已取消拉黑。`,
+      unknownFollowStatus: (name) => `无法核实你是否关注了 @${name}，已取消拉黑。`,
       success: (name) => `已拉黑 @${name}`,
       failed: (_, reason) =>
         reason ? `拉黑未完成，${reason}` : "拉黑未完成，请检查抖音登录状态后重试。",

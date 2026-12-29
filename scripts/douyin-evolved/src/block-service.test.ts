@@ -32,6 +32,10 @@ describe("quick block", () => {
     [{ is_block: "1" }, "alreadyBlocked"],
     [{ follow_status: 1 }, "following"],
     [{ follow_status: "2" }, "following"],
+    [{ follow_status: undefined }, "unknownFollowStatus"],
+    [{ follow_status: null }, "unknownFollowStatus"],
+    [{ follow_status: "" }, "unknownFollowStatus"],
+    [{ follow_status: 3 }, "unknownFollowStatus"],
   ] as const)("does not submit when the profile reports %j", async (overrides, status) => {
     const profile = async () => ({ status_code: 0, user: { ...user, ...overrides } })
     const block = vi.fn()
@@ -71,7 +75,7 @@ describe("quick block", () => {
   })
 
   it("requires an explicit success status and never retries an uncertain request", async () => {
-    const profile = async () => ({ status_code: 0, user })
+    const profile = async () => ({ status_code: 0, user: { ...user, follow_status: "0" } })
     const block = vi
       .fn()
       .mockResolvedValueOnce({ status_code: 0 })

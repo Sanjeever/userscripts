@@ -42,7 +42,7 @@ The main site and live site share your preferences within the same installation.
 
 **Confirming a block changes the blocklist of the signed-in Douyin account.** Open **TA的作品** on the main site, click **Block**, and check the name in the dialog. Press `Esc` or cancel to close it without sending a request. The button is disabled for creators you follow.
 
-After confirmation, the script checks the creator's identity and follow status through Douyin. If the block succeeds and the same video is still active, the script uses the player's next button when available. If the result is uncertain, check your Douyin blocklist before trying again. The script never retries the request automatically.
+After confirmation, the script checks the creator's identity and follow status through Douyin. If either check is inconclusive, it cancels the block. If the block succeeds and the same video is still active, the script uses the player's next button when available. If the result is uncertain, check your Douyin blocklist before trying again. The script never retries the request automatically.
 
 ## Scope and permissions
 

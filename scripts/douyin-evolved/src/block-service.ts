@@ -127,6 +127,7 @@ export type BlockStatus =
   | "alreadyBlocked"
   | "changed"
   | "following"
+  | "unknownFollowStatus"
   | "success"
   | "failed"
   | "profileFailed"
@@ -163,9 +164,17 @@ export async function blockAuthor(
     }
     const current = recheck()
     if (current === "changed") return { status: current }
-    if (current === "following" || [1, 2].includes(Number(user.follow_status))) {
+    const follow = user.follow_status
+    if (
+      current === "following" ||
+      follow === 1 ||
+      follow === 2 ||
+      follow === "1" ||
+      follow === "2"
+    ) {
       return { status: "following" }
     }
+    if (follow !== 0 && follow !== "0") return { status: "unknownFollowStatus" }
     submitted = true
     const result = await waitForResult(service.block(String(uid), secUid, 1, 0))
     if (typeof result?.status_code !== "number") return { status: "unconfirmed" }
